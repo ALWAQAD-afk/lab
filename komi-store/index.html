@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Komi Store — مستودعات ALWAQAD-afk</title>
+<style>
+  :root{
+    --bg:#171d26;
+    --panel:#2b3440;
+    --panel-2:#262f3b;
+    --card:#303a48;
+    --line:#d8dde3;
+    --muted:#93a0af;
+    --text:#eef1f5;
+    --red:#e11d2e;
+    --red-soft:#ff5a67;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',system-ui,Tahoma,sans-serif;
+    min-height:100vh;
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace}
+  .rtl{dir:rtl}
+
+  /* ---------- title bar ---------- */
+  .titlebar{
+    height:36px;background:#14181f;border-bottom:1px solid #05070a;
+    display:flex;align-items:center;gap:24px;padding:0 14px;
+    font-size:13px;color:#d6dbe2;user-select:none;
+  }
+  .titlebar .brand{display:flex;align-items:center;gap:9px;font-weight:600}
+  .titlebar .brand .mini{
+    width:16px;height:16px;border-radius:50%;background:var(--red);
+    display:grid;place-items:center;color:#fff;font-size:10px;font-weight:900;
+  }
+  .titlebar nav{display:flex;gap:20px;color:#c3cbd5}
+  .titlebar .win{margin-left:auto;display:flex;gap:18px;color:#aeb7c2;font-size:14px}
+
+  /* ---------- layout ---------- */
+  .app{display:flex;align-items:stretch;min-height:calc(100vh - 36px)}
+  .sidebar{
+    width:336px;flex:0 0 336px;background:var(--panel);
+    border-right:2px solid #0f1319;padding:20px 16px 40px;
+    position:sticky;top:0;height:calc(100vh - 36px);overflow-y:auto;
+  }
+  .sidebar::-webkit-scrollbar{width:8px}
+  .sidebar::-webkit-scrollbar-thumb{background:#45505e;border-radius:8px}
+  .sec-title{
+    font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+    color:#94a0af;margin:22px 0 10px;display:flex;justify-content:space-between;
+  }
+  .sec-title:first-child{margin-top:4px}
+  .sec-title .jp{letter-spacing:0;color:#6c7887;font-weight:600;font-size:12px}
+  .nav{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:transparent;color:#dfe4ea;border:2px solid transparent;border-radius:2px;
+    padding:11px 13px;cursor:pointer;font:inherit;font-size:15px;font-weight:600;
+    text-align:left;transition:background .15s,border-color .15s;
+  }
+  .nav + .nav{margin-top:2px}
+  .nav:hover{background:rgba(255,255,255,.055)}
+  .nav .label{display:flex;align-items:center;gap:12px}
+  .nav .jp{font-size:13px;color:#7d8998;font-weight:500}
+  .nav.active{
+    background:var(--red);color:#fff;border-color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+  }
+  .nav.active .jp{color:#fff}
+  .nav svg{width:18px;height:18px;flex:0 0 18px}
+  .box{
+    width:17px;height:17px;border:2px solid #cfd6de;display:grid;place-items:center;
+    font-size:13px;line-height:1;color:transparent;flex:0 0 17px;
+  }
+  .nav.checked .box{color:var(--red)}
+  .nav.checked{color:#fff}
+  .nav .diamond{color:#9aa5b3;font-size:15px;width:18px;text-align:center}
+  .nav.checked .diamond{color:var(--red)}
+
+  /* ---------- main ---------- */
+  main{flex:1;min-width:0;background:linear-gradient(155deg,#1d2530,#151a22 70%)}
+  .hero{
+    position:relative;overflow:hidden;padding:34px 42px 28px;
+    background:linear-gradient(100deg,rgba(255,255,255,.025),transparent 60%);
+    border-bottom:2px solid #0d1117;
+  }
+  .sunburst{
+    position:absolute;top:-190px;right:-90px;width:520px;height:520px;pointer-events:none;
+    background:repeating-conic-gradient(from 215deg at 50% 50%,rgba(255,255,255,.085) 0deg 1.1deg,transparent 1.1deg 6deg);
+    -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 8%,transparent 68%);
+    mask-image:radial-gradient(circle at 50% 50%,#000 8%,transparent 68%);
+    opacity:.7;
+  }
+  .logo{position:relative;font-size:46px;font-weight:900;letter-spacing:.5px;line-height:1}
+  .logo .k{color:#fff}
+  .logo .s{color:var(--red)}
+  .tagline{position:relative;margin-top:10px;font-size:13px;color:#a4b0bf;letter-spacing:.4px}
+  .tagline b{color:#cfd7e1;font-weight:700}
+  .barline{height:6px;margin:12px 0 0;border:1px solid #0e1319;background:#232c37;max-width:980px}
+
+  .toolbar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:18px 42px 4px;max-width:1720px;
+  }
+  .toolbar h2{font-size:15px;font-weight:700;color:#cdd5df}
+  .toolbar h2 span{color:var(--muted);font-weight:500}
+  .count{font-size:12px;color:#7c8897;font-family:ui-monospace,monospace}
+  .searchbox{
+    margin-right:auto;display:flex;align-items:center;gap:8px;background:#212a35;
+    border:1.5px solid #46515f;padding:8px 12px;min-width:250px;max-width:380px;
+  }
+  .searchbox:focus-within{border-color:var(--red-soft)}
+  .searchbox input{
+    background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:13px;width:100%;
+  }
+  .searchbox input::placeholder{color:#727e8d}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;padding:18px 42px 50px;max-width:1720px;
+  }
+  .card{
+    border:2px solid var(--line);background:var(--card);padding:18px;
+    display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;
+    color:var(--text);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+  .icon{
+    width:76px;height:76px;background:#f2f4f6;border:2px solid #cbd2da;
+    display:grid;place-items:center;font-size:38px;color:#1d2530;line-height:1;
+  }
+  .body{min-width:0}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .name{font-size:21px;font-weight:800;letter-spacing:-.3px;word-break:break-word;line-height:1.15}
+  .stampwrap{text-align:right;flex:0 0 auto}
+  .stamp{
+    display:inline-block;background:var(--red);color:#fff;border:2px solid var(--red-soft);
+    font-family:ui-monospace,monospace;font-size:10px;font-weight:800;letter-spacing:.6px;
+    padding:3px 6px;transform:rotate(-2deg);white-space:nowrap;
+  }
+  .version{display:block;margin-top:5px;font-size:12px;color:#cbd3dc}
+  .handle{font-size:12.5px;color:#95a1b0;margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .status{
+    font-family:inherit;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;
+    background:#243040;border:1px solid #46566a;color:#a9c1dc;
+  }
+  .status.live{background:#1d3a2b;border-color:#3d7a57;color:#8fe0ae}
+  .status.wip{background:#3a3020;border-color:#7a6235;color:#f0cf87}
+  .status.soon{background:#3a2229;border-color:#7a3d4a;color:#f3a3b2}
+  .desc{
+    margin-top:13px;font-size:14px;line-height:1.6;color:#e0e6ed;
+    text-align:right;
+  }
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+  .tag{
+    border:1.5px solid #aab5c1;color:#dbe2ea;font-size:11.5px;font-weight:600;
+    padding:4px 8px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .divider{height:1px;background:#4a5663;margin:15px 0 11px}
+  .meta{display:flex;align-items:center;gap:16px;font-size:12px;color:#98a4b3}
+  .meta .s{color:var(--red-soft);font-size:15px}
+  .meta b{color:#e8edf3;font-weight:700}
+  .read{margin-left:auto;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+  .card:hover .read{color:var(--red-soft)}
+
+  /* ---------- about panel ---------- */
+  .about{padding:22px 42px 60px;max-width:1100px;display:none}
+  .about-card{border:2px solid var(--line);background:var(--card);padding:26px}
+  .about-card h3{font-size:26px;margin-bottom:6px}
+  .about-card p{color:#b8c3d0;line-height:1.8;font-size:14px;margin:10px 0}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .stat{border:1.5px solid #485565;padding:14px 18px;min-width:120px;background:#293341}
+  .stat b{display:block;font-size:26px;color:#fff}
+  .stat span{font-size:12px;color:#93a0af}
+  .links{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .links a{
+    border:2px solid #cfd6de;padding:9px 14px;color:#fff;text-decoration:none;
+    font-weight:700;font-size:13px;
+  }
+  .links a:hover{border-color:var(--red);color:var(--red-soft)}
+
+  .empty{grid-column:1/-1;text-align:center;color:#7f8b99;padding:60px 20px;font-size:14px}
+  .foot{padding:0 42px 40px;color:#6d7988;font-size:12px;max-width:1720px}
+
+  @media(max-width:1050px){
+    .grid{grid-template-columns:1fr}
+    .sidebar{width:290px;flex-basis:290px}
+    .hero,.toolbar,.grid,.foot,.about{padding-left:22px;padding-right:22px}
+  }
+  @media(max-width:720px){
+    .app{display:block}
+    .sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:2px solid #0f1319}
+    .titlebar nav,.titlebar .win{display:none}
+    .logo{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="brand"><span class="mini">K</span> Komi Store <span class="mono" style="color:#7b8795;font-size:11px">/ repositories</span></div>
+  <nav><span>File</span><span>Go</span><span>Help</span></nav>
+  <div class="win"><span>&#8722;</span><span>&#9633;</span><span>&times;</span></div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="sec-title">Browse <span class="jp">航行</span></div>
+    <button class="nav active" data-view="explore">
+      <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</span><span class="jp">発見</span>
+    </button>
+    <button class="nav" data-view="charts">
+      <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Top Charts</span><span class="jp">ランキング</span>
+    </button>
+    <button class="nav" data-view="search">
+      <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</span><span class="jp">検索</span>
+    </button>
+    <button class="nav" data-view="profile">
+      <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>Profile</span><span class="jp">あなた</span>
+    </button>
+
+    <div class="sec-title">Platform <span class="jp">対応</span></div>
+    <button class="nav checked" data-platform="All"><span class="label"><span class="box">&#10003;</span>All</span></button>
+    <button class="nav" data-platform="Web"><span class="label"><span class="box">&#10003;</span>Web</span></button>
+    <button class="nav" data-platform="Python"><span class="label"><span class="box">&#10003;</span>Python</span></button>
+    <button class="nav" data-platform="Colab"><span class="label"><span class="box">&#10003;</span>Colab</span></button>
+    <button class="nav" data-platform="Telegram"><span class="label"><span class="box">&#10003;</span>Telegram</span></button>
+
+    <div class="sec-title">Categories <span class="jp">部門</span></div>
+    <button class="nav checked" data-cat="All"><span class="label"><span class="diamond">&#9670;</span>All</span></button>
+    <button class="nav" data-cat="AI"><span class="label"><span class="diamond">&#9670;</span>AI</span></button>
+    <button class="nav" data-cat="Privacy"><span class="label"><span class="diamond">&#9670;</span>Privacy</span></button>
+    <button class="nav" data-cat="Networking"><span class="label"><span class="diamond">&#9670;</span>Networking</span></button>
+    <button class="nav" data-cat="Media"><span class="label"><span class="diamond">&#9670;</span>Media</span></button>
+    <button class="nav" data-cat="Social"><span class="label"><span class="diamond">&#9670;</span>Social</span></button>
+    <button class="nav" data-cat="Reading"><span class="label"><span class="diamond">&#9670;</span>Reading</span></button>
+    <button class="nav" data-cat="Tools"><span class="label"><span class="diamond">&#9670;</span>Tools</span></button>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="sunburst"></div>
+      <div class="logo"><span class="k">KOMI</span><span class="s"> STORE</span></div>
+      <div class="tagline mono">発見 · DISCOVER REPOS <b class="rtl">— مستودعات الحساب ووظائفها وحالتها الحالية</b></div>
+      <div class="barline"></div>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <h2 id="viewTitle">Explore <span>/ جميع المستودعات</span></h2>
+      <span class="count" id="count"></span>
+      <label class="searchbox"><span class="mono" style="color:#8a96a5">⌕</span><input id="q" type="search" placeholder="ابحث بالاسم أو الوصف أو الوسم…" aria-label="بحث" /></label>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <section class="about" id="about">
+      <div class="about-card">
+        <h3 class="rtl">حساب <span class="mono" style="font-size:20px">@ALWAQAD-afk</span></h3>
+        <p class="rtl">هذا «المتجر» هو دليل تفاعلي لما أنشأه الحساب: كل بطاقة تمثّل مستودعًا حقيقيًا على GitHub، مع شرح وظيفته، لغته، حالته الحالية، ووقت آخر تحديث. اضغط <b>Read</b> على أي بطاقة لفتح المستودع.</p>
+        <p class="rtl">المحتوى مُحدَّث من بيانات GitHub API، والمشروع نفسه هو ثالث تجربة داخل مستودع <span class="mono">lab</span>.</p>
+        <div class="stats">
+          <div class="stat"><b>14</b><span>مستودع عام</span></div>
+          <div class="stat"><b>2</b><span>مستودع خاص</span></div>
+          <div class="stat"><b>1</b><span>نجمة (waqqad-transcriber)</span></div>
+          <div class="stat"><b>2026</b><span>سنة الإنشاء</span></div>
+        </div>
+        <div class="links">
+          <a href="https://github.com/ALWAQAD-afk" target="_blank" rel="noopener">GitHub Profile</a>
+          <a href="https://github.com/ALWAQAD-afk/lab" target="_blank" rel="noopener">lab repository</a>
+          <a href="https://alwaqad-afk.github.io/lab/" target="_blank" rel="noopener">Lab gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot mono">Komi Store · UI inspired by Komi Store (Android) · content: ALWAQAD-afk repositories</div>
+  </main>
+</div>
+
+<script>
+const repos = [
+  {name:'Naqi-Colab', icon:'🎬', lang:'Swift', handle:'ALWAQAD-afk', updated:'2026-11-28', stars:0, size:12, types:['Colab'], cats:['AI','Media'], tags:['Colab','T4 GPU','فيديو'], status:'نشط', statusClass:'live',
+   desc:'دفتر Google Colab لتشغيل فلتر «نقي» للفيديو على بطاقة T4 مجانية: فصل الصوت وإزالة الموسيقى بلا خادم خارجي أو تطبيق أندرويد.',
+   link:'https://github.com/ALWAQAD-afk/Naqi-Colab'},
+
+  {name:'tahweel-pwa', icon:'📄', lang:'HTML', handle:'ALWAQAD-afk', updated:'2026-11-22', stars:0, size:640, types:['Web'], cats:['Tools','Reading'], tags:['PWA','GitHub Pages','OCR','عربي'], status:'متاح', statusClass:'live',
+   desc:'واجهة عربية PWA تحوّل PDF والصور إلى DOCX/TXT سحابيًا عبر GitHub Actions وأداة tahweel-rs، بدون تثبيت أي شيء على الهاتف.',
+   link:'https://github.com/ALWAQAD-afk/tahweel-pwa'},
+
+  {name:'quizzes', icon:'📝', lang:'JavaScript', handle:'ALWAQAD-afk', updated:'2026-11-21', stars:0, size:158, types:['Web'], cats:['Reading'], tags:['Web','عربي','اختبارات'], status:'متاح', statusClass:'live',
+   desc:'مستودع ثابت للاختبارات القصيرة وبنوك الأسئلة لمختلف المواد، مع فهرس ودليل مشاركة منشورين على GitHub Pages.',
+   link:'https://github.com/ALWAQAD-afk/quizzes'},
+
+  {name:'final-exam-notes-2026', icon:'🎭', lang:'HTML', handle:'ALWAQAD-afk', updated:'2026-11-20', stars:0, size:312, types:['Web'], cats:['Reading'], tags:['Web','سخرية','عربي'], status:'متاح', statusClass:'live',
+   desc:'بوابة أكاديمية ساخرة لـ«ملخص الامتحان النهائي 2026»؛ موقع ثابت بلا خادم ينتهي بمفاجأة بعد سلسلة تحقّق وتحميل متعمّدة.',
+   link:'https://github.com/ALWAQAD-afk/final-exam-notes-2026'},
+
+  {name:'rafii-demos', icon:'📚', lang:'HTML', handle:'ALWAQAD-afk', updated:'2026-11-12', stars:0, size:126, types:['Web'], cats:['Reading'], tags:['Web','أدب','عربي'], status:'متاح', statusClass:'live',
+   desc:'معاينة ومقارنة نسختين لواجهة عرض مختارات مصطفى صادق الرافعي: التصميم الأرشيفي الشامل والتصميم الأدبي الهادئ.',
+   link:'https://github.com/ALWAQAD-afk/rafii-demos'},
+
+  {name:'daily-agent', icon:'🤖', lang:'Python', handle:'ALWAQAD-afk', updated:'2026-11-12', stars:0, size:48, types:['Python','Telegram'], cats:['AI','Social'], tags:['Python','Telegram','Actions'], status:'قيد التطوير', statusClass:'wip',
+   desc:'وكيل يومي يعمل على GitHub Actions ويرسل رسائل تحفيزية عبر تليجرام؛ يعمل حاليًا باتجاه واحد والذاكرة جاهزة للتوسع.',
+   link:'https://github.com/ALWAQAD-afk/daily-agent'},
+
+  {name:'waqqad-transcriber', icon:'🎙️', lang:'Python', handle:'ALWAQAD-afk', updated:'2026-11-11', stars:1, size:2048, types:['Python','Telegram'], cats:['AI','Media','Social'], tags:['Flask','Cohere','Gemini','بوت'], status:'يعمل', statusClass:'live',
+   desc:'خدمة Flask تفرّغ الصوت والفيديو إلى نص عربي (Cohere مع Deepgram احتياطيًا وتنقية بـ Gemini)، بجانب بوت «الورّاق» على تليجرام.',
+   link:'https://github.com/ALWAQAD-afk/waqqad-transcriber'},
+
+  {name:'OCR', icon:'🔎', lang:'Jupyter', handle:'ALWAQAD-afk', updated:'2026-11-10', stars:0, size:820, types:['Colab'], cats:['AI','Tools'], tags:['Colab','Qwen2-VL','مخطوطات'], status:'متاح', statusClass:'live',
+   desc:'دفتر Colab مجاني 100% لاستخراج النص من المخطوطات العربية باستخدام Qwen2-VL-2B مع الحفاظ على التشكيل، دون مفاتيح API.',
+   link:'https://github.com/ALWAQAD-afk/OCR'},
+
+  {name:'waqqad-transcriber-web', icon:'🌐', lang:'HTML', handle:'ALWAQAD-afk', updated:'2026-11-04', stars:0, size:34, types:['Web'], cats:['Media'], tags:['Web','واجهة','تفريغ'], status:'واجهة فقط', statusClass:'',
+   desc:'الواجهة الأمامية الويب لمشروع «مفرّغ الوقّاد»: صفحة واحدة للتفاعل مع خدمة التفريغ. بلا ملف README بعد.',
+   link:'https://github.com/ALWAQAD-afk/waqqad-transcriber-web'},
+
+  {name:'tadabbur-alquran', icon:'☪️', lang:'HTML', handle:'ALWAQAD-afk', updated:'2026-10-30', stars:0, size:96, types:['Web'], cats:['Reading'], tags:['Web','قرآن','عربي'], status:'غير منشور بعد', statusClass:'soon',
+   desc:'تحويل مخطط «المهارات التطبيقية لتدبر القرآن» إلى صفحة تفاعلية: مفاتيح وأقسام وسور وبحث في النصوص. رابط النشر لم يُضف بعد.',
+   link:'https://github.com/ALWAQAD-afk/tadabbur-alquran'},
+
+  {name:'black-hole-sim', icon:'🕳️', lang:'HTML', handle:'ALWAQAD-afk', updated:'2026-10-16', stars:0, size:54, types:['Web'], cats:[], tags:['Web','فيزياء','تجربة'], status:'تجريبي', statusClass:'',
+   desc:'محاكاة بصرية تجريبية للثقوب السوداء — «الثقوب السوداء، لم؟ لم لا!»',
+   link:'https://github.com/ALWAQAD-afk/black-hole-sim'},
+
+  {name:'Epub2docx', icon:'📦', lang:'HTML', handle:'ALWAQAD-afk', updated:'2026-10-16', stars:0, size:380, types:['Web'], cats:['Privacy','Tools'], tags:['متصفح','EPUB','DOCX'], status:'متاح', statusClass:'live',
+   desc:'محوّل EPUB إلى DOCX يعمل 100% داخل المتصفح بتنسيق طباعي تراثي، دون رفع الكتاب إلى أي خادم.',
+   link:'https://github.com/ALWAQAD-afk/Epub2docx'},
+
+  {name:'turath2docx', icon:'📖', lang:'HTML', handle:'ALWAQAD-afk', updated:'2026-10-14', stars:0, size:420, types:['Web'], cats:['Privacy','Tools'], tags:['Node','EPUB','DOCX'], status:'متاح', statusClass:'live',
+   desc:'تحويل كتب التراث إلى Word: تحليل EPUB محليًا في المتصفح، ومصدر تراث عبر وكيل خفيف، وتوليد DOCX محليًا.',
+   link:'https://github.com/ALWAQAD-afk/turath2docx'},
+];
+
+/* helpers */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TODAY = new Date();
+function daysAgo(date){
+  return Math.max(0, Math.floor((TODAY - new Date(date+'T00:00:00Z'))/86400000));
+}
+function timeAgo(date){
+  const d = daysAgo(date);
+  if(d===0) return 'اليوم';
+  if(d===1) return 'أمس';
+  if(d<7) return 'قبل '+d+' أيام';
+  if(d<30) return 'قبل '+Math.floor(d/7)+' أسبوع';
+  return 'قبل '+Math.floor(d/30)+' شهر';
+}
+function sizeLabel(kb){
+  return kb>=1024 ? (kb/1024).toFixed(1)+' MB' : kb+' KB';
+}
+const version = d => 'v'+d.replaceAll('-','.');
+
+let state = {view:'explore', platform:'All', cat:'All', q:''};
+
+function cardHTML(r){
+  const days = daysAgo(r.updated);
+  const stamp = days<=14 ? '<span class="stamp">NEW RELEASE</span>' : '';
+  const ver = days<=14 ? '<span class="version mono">'+esc(version(r.updated))+'</span>' : '';
+  const tags = r.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
+  return '<a class="card" href="'+esc(r.link)+'" target="_blank" rel="noopener">'
+    + '<div class="icon">'+esc(r.icon)+'</div>'
+    + '<div class="body">'
+    +   '<div class="top"><div class="name">'+esc(r.name)+'</div>'
+    +     (stamp?'<div class="stampwrap">'+stamp+ver+'</div>':'')+'</div>'
+    +   '<div class="handle mono"><span>@'+esc(r.handle)+' &diamond; '+esc(r.lang)+'</span>'
+    +     '<span class="status '+r.statusClass+'" dir="rtl">'+esc(r.status)+'</span></div>'
+    +   '<div class="desc rtl">'+esc(r.desc)+'</div>'
+    +   '<div class="tags">'+tags+'</div>'
+    +   '<div class="divider"></div>'
+    +   '<div class="meta"><span><span class="s">&#9733;</span> <b>'+r.stars+'</b></span>'
+    +     '<span title="حجم المستودع">&#8595; <b>'+sizeLabel(r.size)+'</b></span>'
+    +     '<span>&#9202; <b>'+timeAgo(r.updated)+'</b></span>'
+    +     '<span class="read">Read &rsaquo;</span></div>'
+    + '</div></a>';
+}
+
+function render(){
+  const titles = {
+    explore:'Explore <span>/ جميع المستودعات</span>',
+    charts:'Top Charts <span>/ حسب النجوم ثم الحداثة</span>',
+    search:'Search <span>/ نتائج البحث</span>',
+    profile:'Profile <span>/ الحساب</span>'
+  };
+  $('#viewTitle').innerHTML = titles[state.view];
+  const aboutVisible = state.view==='profile';
+  $('#about').style.display = aboutVisible?'block':'none';
+  $('#grid').style.display = aboutVisible?'none':'grid';
+  $('#toolbar').style.display = aboutVisible?'none':'flex';
+
+  let list = repos.slice();
+  if(state.platform!=='All') list = list.filter(r=>r.types.includes(state.platform));
+  if(state.cat!=='All') list = list.filter(r=>r.cats.includes(state.cat));
+  if(state.q) {
+    const q = state.q.toLowerCase();
+    list = list.filter(r=>(r.name+' '+r.lang+' '+r.desc+' '+r.tags.join(' ')+' '+r.status).toLowerCase().includes(q));
+  }
+  if(state.view==='charts') list.sort((a,b)=> b.stars-a.stars || b.updated.localeCompare(a.updated));
+
+  $('#count').textContent = list.length+' / '+repos.length+' repos';
+  $('#grid').innerHTML = list.length ? list.map(cardHTML).join('')
+    : '<div class="empty rtl">لا توجد نتائج مطابقة. جرّب تغيير الفلاتر أو كلمة البحث.</div>';
+}
+
+/* nav: views */
+document.querySelectorAll('[data-view]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    state.view = b.dataset.view;
+    if(state.view==='search'){ $('#toolbar').style.display='flex'; setTimeout(()=>$('#q').focus(),0); }
+    render();
+  });
+});
+/* platform checkboxes (single select, like radio) */
+document.querySelectorAll('[data-platform]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-platform]').forEach(x=>x.classList.remove('checked'));
+    b.classList.add('checked');
+    state.platform = b.dataset.platform;
+    render();
+  });
+});
+/* categories */
+document.querySelectorAll('[data-cat]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('checked'));
+    b.classList.add('checked');
+    state.cat = b.dataset.cat;
+    render();
+  });
+});
+/* search */
+$('#q').addEventListener('input', e=>{
+  state.q = e.target.value.trim();
+  if(state.q && state.view!=='search'){
+    document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));
+    document.querySelector('[data-view="search"]').classList.add('active');
+    state.view='search';
+  }
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
