@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس تفاعلي: السيرة النبوية من يوم الرجيع إلى عمرة القضاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F5F6F3; --side:#FBFBFA; --card:#FFFFFF; --soft:#F1F2EF; --ink:#1D2320; --muted:#5E6862; --line:#DFE3DD; --line2:#EEF0EC;
+  --accent:#1E6B62; --accent-ink:#FFFFFF; --accent-soft:#E3EFEC; --accent-line:#9FC3BC; --ar-bg:#F7FBFA;
+  --amber:#A8661B; --amber-dot:#D9A35B; --amber-soft:#FBF4EA; --amber-line:#EBD6B8; --amber-ink:#8A5414;
+  --good:#2F7A4B; --good-soft:#E4F2E9; --good-line:#BFDCC9; --bad:#B0432F; --bad-soft:#F8E4DF; --bad-line:#EBC7BC; --track:#E6EAE4;
+  --f-head:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-body:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121614; --side:#161B19; --card:#1B211F; --soft:#222927; --ink:#E6ECE9; --muted:#9BA7A1; --line:#2E3733; --line2:#262E2B;
+  --accent:#6CC3B6; --accent-ink:#0E1513; --accent-soft:#1E3632; --accent-line:#2F5D56; --ar-bg:#18282A;
+  --amber:#E0A458; --amber-dot:#C78B3E; --amber-soft:#2C2418; --amber-line:#4A3A22; --amber-ink:#E8B676;
+  --good:#6CCB92; --good-soft:#1A3326; --good-line:#2E5A41; --bad:#EE8C78; --bad-soft:#3A221D; --bad-line:#5E342B; --track:#2A322F; color-scheme:dark }}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body)}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0} ul,ol{margin:0;padding-right:22px} li+li{margin-top:6px} b{font-weight:700}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}
+pre.code{margin:0;font:14px/1.6 var(--f-mono);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left}
+pre.code .hl{display:block;background:var(--accent-soft);margin:0 -14px;padding:0 14px;box-shadow:inset 3px 0 var(--accent)}
+.mono{font-family:var(--f-mono)} .muted{color:var(--muted)}
+.lbl{font:600 12px/1.4 var(--f-body);color:var(--muted)}
+.eyebrow{font:600 12px/1.4 var(--f-body);color:var(--accent)}
+.eyebrow.amber{color:var(--amber)}
+
+.top{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.top .title{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.top .title .crumb{font:500 12px var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .title .name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:10px}
+.prog .bar{width:150px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog .n{font:500 13px var(--f-mono);color:var(--muted);white-space:nowrap}
+.pill{height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.only-phone{display:none}
+@media (max-width:899px){
+  .top{flex-wrap:wrap;gap:10px}
+  .prog{order:5;width:100%} .prog .bar{flex:1;width:auto}
+  .only-phone{display:inline-flex} .pill .wide{display:none}
+}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 66px)}
+@media (max-width:899px){.layout{grid-template-columns:1fr}}
+.side{padding:18px 14px 110px;display:flex;flex-direction:column;gap:12px}
+.side-wrap{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;background:var(--side);border-left:1px solid var(--line)}
+@media (max-width:899px){.side-wrap{display:none}}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.search input{border:0;outline:none;background:transparent;width:100%;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.sec{border-radius:10px}
+.sec.cur{background:var(--card);border:1px solid var(--line)}
+.sec-h{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:14px;font-weight:600}
+.sec-h .c{margin-right:auto;font:500 12px var(--f-mono);color:var(--muted)}
+.item{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 38px 4px 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:13px;color:var(--muted);border-radius:6px}
+.item:hover{color:var(--ink)}
+.item[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.item .t{margin-right:auto;font-size:11px;color:var(--amber);white-space:nowrap}
+.item .seen{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;margin-right:-14px;margin-left:8px}
+.marked{border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-line);padding:12px;display:flex;flex-direction:column;gap:4px}
+.marked .lbl{color:var(--amber-ink)}
+.marked button{border:0;background:none;text-align:right;padding:6px 0;cursor:pointer;color:var(--ink);font-size:13px}
+.empty{font-size:13px;color:var(--muted);padding:6px 10px}
+
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between}
+.sheet-h h2{font:700 22px var(--f-head)}
+
+.main{padding:32px clamp(16px,4vw,52px) 120px;display:flex;justify-content:center;min-width:0}
+.slide{width:100%;max-width:820px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.slide.anim{animation:in .25s ease-out} @keyframes in{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slide h1{font:700 clamp(26px,4vw,38px)/1.25 var(--f-head)}
+.slide h1.hero{font-size:clamp(32px,5.5vw,48px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .body{font-size:17px;line-height:1.75}
+.ex-card .lbl{color:var(--amber)}
+.grid2,.grid3{display:grid;gap:12px} .grid2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.box.hi{background:var(--accent-soft)} .box .k{font-weight:700} .box.hi .k{color:var(--accent)}
+.def{background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.steps{display:grid;gap:10px;counter-reset:s}.steps>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps>div::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:700 13px var(--f-body)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px} th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font:600 12px var(--f-body);color:var(--muted);background:var(--soft)} tr:last-child td{border-bottom:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.ctl button:disabled{opacity:.4;cursor:default}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;min-height:46px;font-size:15px}
+
+.qwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:899px){.qwrap{grid-template-columns:1fr}}
+.qwrap h1{font-size:clamp(22px,3.2vw,28px);line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:right;cursor:pointer;font-size:16px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .let{width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;font:700 14px var(--f-body);background:var(--soft)}
+.opt .tg{margin-right:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.opt.right{border:2px solid var(--good);background:var(--good-soft)} .opt.right .let{background:var(--good);color:var(--card)} .opt.right .tg{color:var(--good)}
+.opt.wrong{border:2px solid var(--bad);background:var(--bad-soft)} .opt.wrong .let{background:var(--bad);color:var(--card)} .opt.wrong .tg{color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.hint{border:1px dashed var(--line);background:var(--side);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.fb{border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.fb.ok{background:var(--good-soft);border:1px solid var(--good-line)} .fb.no{background:var(--bad-soft);border:1px solid var(--bad-line)}
+.fb .h{font-size:18px;font-weight:700} .fb.ok .h{color:var(--good)} .fb.no .h{color:var(--bad)}
+.fb .others{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:899px){.fin{grid-template-columns:1fr}}
+.score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.score svg text{font:700 26px var(--f-body);fill:var(--ink)}
+.mast{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px 14px;align-items:center;font-size:14px}
+.mast .b{height:8px;border-radius:4px;background:var(--track);overflow:hidden} .mast .b i{display:block;height:100%;background:var(--accent)} .mast .b i.mid{background:var(--amber-dot)}
+.rev{background:var(--amber-soft);border:1px solid var(--amber-line)} .rev .lbl{color:var(--amber-ink)}
+.rev button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:right;border:0;border-radius:10px;background:var(--card);padding:12px 14px;cursor:pointer}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+@media (min-width:900px){.nav{right:300px}}
+.btn{height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav .mid{flex:1;text-align:center;font-size:13px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){.nav .btn{flex:1}.nav .btn.primary{flex:1.6}.nav .mid{display:none}}
+@media (prefers-reduced-motion:reduce){.slide.anim{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="pill only-phone" id="openContents" aria-label="الفهرس"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5h12M3 9h12M3 13.5h8"/></svg></button>
+  <div class="title"><span class="crumb" id="crumb"></span><span class="name" id="lname"></span></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="n" id="pnum"></span></div>
+</header>
+<div class="layout">
+  <div class="side-wrap"><nav class="side" id="side" aria-label="فهرس الدرس"></nav></div>
+  <main class="main"><article class="slide" id="slide" aria-live="polite"></article></main>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="محتويات الدرس">
+  <div class="sheet-h"><h2>محتويات الدرس</h2><button class="pill" id="closeContents">إغلاق</button></div>
+  <div id="sheetBody" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+<div class="nav"><div class="in">
+  <button class="btn" id="prev">السابق ←</button><span class="mid" id="nextName"></span><button class="btn primary" id="next">→ التالي</button>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+/* ==================== LESSON CONTENT ==================== */
+var LESSON={"key": "sirah-lesson-raji-to-qada-v1", "crumb": "فقه السيرة النبوية · من يوم الرجيع إلى عمرة القضاء", "name": "درس تفاعلي شامل (شرائح متسلسلة)", "sections": ["البداية", "يوم الرجيع وبئر معونة", "غزوة بني النضير", "غزوة بني المصطلق والإفك", "غزوة الخندق (الأحزاب)", "غزوة بني قريظة", "غزوة وصلح الحديبية", "عمرة القضاء", "مقارنة شاملة", "النهاية"], "keyPoints": ["تسلسل الأحداث من 4 هـ إلى 7 هـ يبرز التحول الاستراتيجي من الدفاع (الخندق) إلى المبادرة والفتح السياسي (الحديبية وعمرة القضاء).", "يوم الرجيع وبئر معونة كشفا ثبات الصحابة ووفاءهم، وقادت نجاة عمرو بن أمية الضمري مباشرة إلى أحداث بني النضير.", "في بني المصطلق والأحزاب كشف القرآن أساليب المنافقين في التفريق والتشكيك وتشويه القيادة، وحسمها النبي بالحكمة والقدوة.", "في الخندق وبني قريظة تضافرت الأسباب المادية (الخندق، خدعة نعيم، استطلاع حذيفة) مع النصر الإلهي والعدل في الجزاء.", "صلح الحديبية كان فتحاً مبيناً انتزع اعتراف قريش وفتح باب مكاتبة الملوك والتفرغ لخيبر، وتوّج بعمرة القضاء."], "reading": "دروس في السيرة النبوية وعبرها (فقه السيرة) — د. أحمد محمد العليمي، ص 186–242"};
+var S=[{"s": 0, "t": "مدخل الوحدة · ص 186–242", "h": "السيرة النبوية: من يوم الرجيع إلى عمرة القضاء", "hero": true, "idea": "<p>رحلة تفاعلية منظمة تغطي ثمانية أحداث مفصلية بين السنة <b>4 هـ</b> والسنة <b>7 هـ</b> من كتاب <b>دروس في السيرة النبوية وعبرها</b> للدكتور أحمد محمد العليمي، مع أمثلة تطبيقية، وجداول مقارنة، ومشغّلات خطوة بخطوة، وأسئلة تحقق سريعة.</p><div class='grid2' style='margin-top:10px'><div class='box hi'><span class='k'>المرحلة الأولى (4–5 هـ)</span><span class='muted'>يوم الرجيع، بئر معونة، بني النضير، بني المصطلق، الخندق، بني قريظة.</span></div><div class='box'><span class='k'>المرحلة الثانية (6–7 هـ)</span><span class='muted'>غزوة وصلح الحديبية، ثم عمرة القضاء وتكريس المبادرة الإسلامية.</span></div></div>"}, {"s": 0, "t": "خريطة الترابط", "h": "كيف تترابط هذه الأحداث الثمانية؟", "idea": "<p>ليست أحداث السيرة في هذه المرحلة معزولة؛ بل يقود كل حدث منها إلى الذي يليه في سلسلة سببية واضحة. تتبّع الخطوات التالية لفهم الخيط الناظم بينها:</p>", "b": "<div class='card'><span class='lbl'>تتبّع تفاعلي · خطوة بخطوة</span><div id='trace-chain'></div></div>", "after": "chain"}, {"s": 1, "t": "يوم الرجيع · ص 186–187", "h": "غدر عضل والقارة وثبات عاصم بن ثابت", "idea": "<p>جاء وفد من قبيلتي <b>عضل والقارة</b> وادّعوا أن فيهم إسلاماً، فبعث النبي صلى الله عليه وسلم معهم <b>10 رجال</b> بقيادة <b>عاصم بن ثابت الأنصاري</b>. فلما وصلوا بين عسفان ومكة تتبّعهم <b>بنو لحيان</b> من هذيل (قرابة <b>100 رجل رامٍ</b>) وغدروا بهم. رفض عاصم النزول في ذمة كافر واستشهد، بينما نزل ثلاثة منهم <b>خبيب بن عدي</b> و<b>زيد بن الدثنة</b> ورجل ثالث رفض الغدر حين ربطوهم فرُجم بالحجارة حتى استشهد.</p>", "ex": "<p><b>كرامة الله لعاصم بن ثابت:</b> نذرت كافرة بمكة أن تشرب الخمر في قحف رأسه وجعلت جائزة لمن يأتي به، فبعث الله <b>الدَّبْر</b> (ذكور النحل أو الزنابير) تحميه نهاراً، ثم أرسل المطر ليلاً في غير وقته فسال الوادي واحتمله فلم يصلوا إليه.</p>"}, {"s": 1, "t": "يوم الرجيع · مواقف الأسيرين", "h": "خبيب بن عدي وزيد بن الدثنة في مكة", "idea": "<p>باع بنو لحيان خبيباً وزيداً لقريش ثأراً لقتلى بدر، فضربا أروع أمثلة الثبات والأخلاق وحب النبي صلى الله عليه وسلم:</p><ul><li><b>خبيب بن عدي:</b> كان من نصيب بني الحارث بن عامر (قتَل الحارث يوم بدر). طمأن المرأة التي حُبس عندها حين جاء غلامها بالموسى أن المسلم لا يقتل طفلاً، وشهدت عنده <b>قطف عنب</b> في غير أوانه. صلى ركعتين قبل قتله خارج الحرم ولم يزد لئلا يُظن به جزع.</li><li><b>زيد بن الدثنة:</b> سألوه عند القتل: أيسرك أن يكون محمد مكانك وأنت بين أهلك؟ فأجاب: <i>«والله ما يسرني أن أكون بين أهلي ورسول الله صلى الله عليه وسلم يُشاك شوكة في مكانه»</i>.</li></ul>"}, {"s": 1, "t": "سرية بئر معونة · ص 187–188", "h": "سرية القراء ونجاة عمرو بن أمية الضمري", "idea": "<p>في نفس توقيت قدوم عضل والقارة، جاء أناس يطلبون معلمين للقرآن والسنة في نجد، فأرسل النبي صلى الله عليه وسلم <b>70 من خيار الصحابة</b> عُرفوا بـ <b>القراء</b>. نزلوا ببئر معونة بين أرض عامر وحرة بني سليم، فغدر بهم <b>عامر بن الطفيل</b> واستنفر <b>رِعْل وذكوان</b> من بني سليم فاستُشهدوا جميعاً إلا <b>عمرو بن أمية الضمري</b> الذي أعتقه عامر برقبة كانت على أمه.</p>", "ex": "<p><b>موقف حرام بن ملحان:</b> حمل كتاب النبي صلى الله عليه وسلم إلى عامر بن الطفيل، فأمر عامر رجلاً فطعنه بالحربة من خلفه، فلما رأى الدم قال: <b>«الله أكبر فزتُ وربّ الكعبة»</b>.</p>"}, {"s": 1, "t": "تحقق سريع 1", "q": "أيّ المقارنات الآتية صحيحة بين يوم الرجيع وسرية بئر معونة؟", "o": ["المستنفَرون في الرجيع هم رعل وذكوان، وفي بئر معونة بنو لحيان", "في الرجيع أُرسل 10 صحابة بقيادة عاصم بن ثابت، وفي بئر معونة أُرسل 70 من القراء ونجا عمرو بن أمية الضمري", "حرام بن ملحان استشهد في الرجيع، وعاصم بن ثابت في بئر معونة", "في الرجيع أُرسل 70 من القراء، وفي بئر معونة أُرسل 10 صحابة"], "a": 1, "why": "يوم الرجيع ضمّ 10 صحابة بأمرة عاصم بن ثابت وتتبّعهم بنو لحيان، أما بئر معونة فضمّت 70 قارئاً واستنفر فيها عامر بن الطفيل رعل وذكوان ونجا عمرو بن أمية الضمري.", "whyNot": {"0": "القبائل معكوسة؛ بنو لحيان في الرجيع ورعل وذكوان في بئر معونة.", "2": "حرام بن ملحان استشهد في بئر معونة وعاصم بن ثابت في يوم الرجيع.", "3": "الأعداد معكوسة بين السريتين."}, "hint": "تذكّر أن القراء هم السبعون، وعاصم أمير العشرة."}, {"s": 2, "t": "غزوة بني النضير · ص 189–190", "h": "سبب الغزوة ومحاولة الاغتيال", "idea": "<p>قتل عمرو بن أمية الضمري في طريق عودته من بئر معونة رجلين من بني عامر خطأً دون علم بعهدهما، فخرج النبي صلى الله عليه وسلم إلى بني النضير يستعينهم في ديتهما ومعه أبو بكر وعمر وعلي. تآمر اليهود على إلقاء صخرة عليه من فوق البيت وانتدب لذلك الشقي <b>عمرو بن جحاش</b>، فأتى الخبر من السماء فرجع النبي إلى المدينة.</p>", "ex": "<p><b>الإنذار ودور المنافقين:</b> أرسل النبي <b>محمد بن مسلمة</b> يمهلهم <b>10 أيام</b> للخروج، فحرّضهم رسل عبد الله بن أبيّ على الثبات وعدوهم بالنصرة، فحمي زعيمهم <b>حيي بن أخطب</b> ونقضوا العهد، فنزل قوله تعالى: ﴿ألم تر إلى الذين نافقوا يقولون لإخوانهم الذين كفروا من أهل الكتاب لئن أخرجتم لنخرجن معكم...﴾ (الحشر: 11–13).</p>"}, {"s": 2, "t": "غزوة بني النضير · ص 190–192", "h": "الحصار، قطع النخيل، الجلاء، والفيء", "idea": "<p>استخلف النبي صلى الله عليه وسلم <b>ابن أم مكتوم</b> وسار إليهم في <b>ربيع الأول 4 هـ</b> فحاصرهم <b>6 ليالٍ (وقيل 15 ليلة)</b>. وأمر بقطع نخيلهم وتحريقها وسيلةً لتسليمهم وتقليل إراقة الدماء بأمر الله. وخذلهم ابن أبيّ كعادته ﴿كمثل الشيطان إذ قال للإنسان اكفر...﴾ (الحشر: 16–17).</p>", "b": "<div class='tbl'><table><thead><tr><th>البند</th><th>التفصيل الدقيق من الكتاب</th></tr></thead><tbody><tr><td><b>شرط الجلاء</b></td><td>تأمين دمائهم، ولكل 3 منهم بعير يحملون عليه ما شاؤوا إلا <b>الحَلْقة</b> (السلاح).</td></tr><tr><td><b>تخريب البيوت</b></td><td>خرّبوها بأيديهم ليحملوا ما يحرصون عليه ولكيلا ينتفع بها المسلمون.</td></tr><tr><td><b>وجهة الجلاء</b></td><td>إلى <b>خيبر</b> (حيي بن أخطب، سلام بن أبي الحقيق، كنانة بن الربيع) وإلى <b>أذرعات</b> بالشام، وأسلم رجلان فقط.</td></tr><tr><td><b>حكم الأموال (الفيء)</b></td><td>أُخذت صلحاً بلا قتال فكانت فيئاً قُسّم على المهاجرين، ولم يأخذ من الأنصار إلا 3 فقراء: <b>أبو دجانة، سهل بن حنيف، الحارث بن الصمة</b>.</td></tr></tbody></table></div>"}, {"s": 2, "t": "الدروس والعبر · ص 192", "h": "الدروس الأربعة من غزوة بني النضير", "idea": "<div class='steps'><div><b>غدر اليهود المستمر:</b> ينقضون العهود ويخلفون الوعود في كل زمن وحين.</div><div><b>حماية الله لعباده:</b> يحميهم من كيد اليهود ومكرهم متى تمسكوا بالإسلام وجاهدوا.</div><div><b>عصمة النبي صلى الله عليه وسلم:</b> يحفظه الله من كيد البشر ﴿والله يعصمك من الناس﴾ (المائدة: 67).</div><div><b>عقوبة نقض العهد:</b> يُعلن المسلمون الحرب على من نقض عهده وينزلون به ما يستحق.</div></div>"}, {"s": 2, "t": "تحقق سريع 2", "q": "لماذا عُدّت أموال بني النضير «فيئاً» قُسّم على المهاجرين دون الأنصار إلا ثلاثة فقراء؟", "o": ["لأن الأنصار لم يشاركوا في حصار بني النضير", "لأنها خُصصت لسداد دية الرجلين العامريين", "لأن المسلمين أخذوها صلحاً بدون حرب ولا قتال فكانت من حق رسول الله صلى الله عليه وسلم يتصرف فيها كيف شاء", "لأن بني النضير اشترطوا ذلك في وثيقة الجلاء"], "a": 2, "why": "ما أُخذ من الأعداء صلحاً بلا قتال يُعد فيئاً لرسول الله صلى الله عليه وسلم يتصرف فيه كيف شاء، فأغنى به المهاجرين وخصّ 3 فقراء من الأنصار.", "whyNot": {"0": "شارك المسلمون جميعاً في الحصار.", "1": "لم تُصرف للدية بل للمهاجرين وذوي القربى والفقراء والمساكين.", "3": "لم يشترط اليهود كيفية توزيع أموالهم المتروكة."}, "hint": "فرّق بين الغنيمة (بقتال) والفيء (صلحاً بلا قتال)."}, {"s": 3, "t": "غزوة بني المصطلق · ص 193–194", "h": "الموقع، العداء، الاستطلاع، والإغارة", "idea": "<p><b>بنو المصطلق</b> بطن من خزاعة يسكنون <b>قُديداً</b> (120 كيلاً عن مكة) و<b>عسفان</b> (80 كيلاً عن مكة). شاركوا ضمن الأحابيش في غزوة أحد، وتجهّزوا بزعامة <b>الحارث بن أبي ضرار</b> لحرب المسلمين وحماية طريق قريش التجاري.</p><p>أرسل النبي <b>بريدة بن الحصيب الأسلمي</b> للاستطلاع فعرف نيتهم، وخرج إليهم في <b>شعبان 5 هـ</b> (قبل الأحزاب) فأغار عليهم وهم غارّون لبلوغ الدعوة وحالة الحرب القائمة وتجهزهم للهجوم.</p>"}, {"s": 3, "t": "دور المنافقين · الأمر الأول", "h": "محاولة التفريق بين المهاجرين والأنصار", "idea": "<p>كشف المنافقون حقدهم في محورين: <b>وحدة المسلمين</b>، و<b>القيادة (النبي وأبو بكر)</b>. في المحور الأول، استغل عبد الله بن أبيّ مشاجرة مهاجري وأنصاري فقال: <i>«لئن رجعنا إلى المدينة ليخرجن الأعز منها الأذل»</i>، فسمعه <b>زيد بن أرقم</b> وأنزل الله سورة المنافقين تصديقاً له.</p>", "ex": "<p><b>حكمة القيادة النبوية:</b> نهى النبي عن قتل ابن أبيّ قائلاً: <b>«دعه لا يتحدث الناس أن محمداً يقتل أصحابه»</b>، وأمر بالرحيل المتواصل يوماً وليلة وصدر يوم حتى نام الناس فشغلهم عن الفتنة. واستأذن ابنه <b>عبد الله</b> في قتل أبيه فنهاه وأمره ببرّه، ومنع الابن أباه من دخول المدينة حتى يأذن النبي.</p>"}, {"s": 3, "t": "دور المنافقين · الأمر الثاني (ص 197–201)", "h": "حادثة الإفك وبراءة أم المؤمنين عائشة رضي الله عنها", "idea": "<p>تخلفت عائشة للبحث عن عقدها من جزع ظفار، فحمل الرهط هودجها لخفتها، فمر بها <b>صفوان بن المعطل</b> فأناخ راحلته ولم يكلمها غير الاسترجاع حتى لحقا بالجيش. تولى كِبر الإفك <b>عبد الله بن أبيّ</b>، وخاض فيه <b>حسان بن ثابت</b> و<b>مسطح بن أثاثة</b> و<b>حمنة بنت جحش</b>.</p><ul><li>علمت عائشة بعد شهر من مرضها حين خرجت مع <b>أم مسطح</b> إلى المناصع.</li><li>استشار النبي <b>أسامة بن زيد</b> (شهد ببراءتها) و<b>علياً</b> (أشار بسؤال الجارية <b>بريرة</b> فشهدت بالخير)، وسأل <b>زينب بنت جحش</b> فعصمها الله بالورع.</li><li>أنزل الله براءتها في <b>سورة النور (11–20)</b>، وأنزل في أبي بكر حين حلف ألا ينفق على مسطح آية العفو والصفح (النور: 22) فأعاد النفقة.</li></ul>"}, {"s": 3, "t": "بركة جويرية · ص 201–204", "h": "زواج النبي من جويرية وإسلام بني المصطلق", "idea": "<p>كاتبت <b>جويرية بنت الحارث</b> ثابت بن قيس بن الشماس، فقضى النبي عنها كتابتها وتزوجها وجعل عتقها صداقها، فأطلق المسلمون السبي قائلين: «أصهار رسول الله»، فأُعتق <b>100 أهل بيت</b> فكانت أعظم امرأة بركةً على قومها.</p>", "ex": "<p><b>ثبات إسلامهم لاحقاً:</b> أسلم أبوها الحارث وقومه وجعله النبي يلي صدقاتهم. وبعد فتح مكة أُرسل <b>الوليد بن عقبة</b> لقبض صدقاتهم فخاف ورجع وزعم أنهم منعوها، فجاء الحارث وبان صدقه فنزلت آية التثبت: ﴿يا أيها الذين آمنوا إن جاءكم فاسق بنبأ فتبينوا...﴾ (الحجرات: 6).</p>"}, {"s": 3, "t": "تحقق سريع 3", "q": "ما الموقف الذي عصم الله به زينب بنت جحش رضي الله عنها في حادثة الإفك رغم أنها كانت تسامي عائشة؟", "o": ["شهدت ضد صفوان بن المعطل وحده", "شاركت أختها حمنة في الخوض في الإفك", "امتنعت عن الإجابة حتى ينزل الوحي", "قالت: «أحمي سمعي وبصري، والله ما علمت إلا خيراً» فعصمها الله بالورع"], "a": 3, "why": "شهدت زينب بنت جحش بالخير وقالت: «يا رسول الله أحمي سمعي وبصري، والله ما علمت إلا خيراً»، فعصمها الله بالورع بعكس أختها حمنة.", "whyNot": {"0": "لم تشهد ضد صفوان، بل برّأت ساحة الجميع.", "1": "لم تشارك أختها حمنة، بل عصمها الله بالورع.", "2": "بل أجابت بصراحة وشهدت بالخير."}, "hint": "قارن بين ورع زينب وبين اندفاع أختها حمنة."}, {"s": 4, "t": "غزوة الخندق · ص 205–207", "h": "الأسباب، مشورة سلمان، وجغرافية المدينة", "idea": "<p>وقعت في <b>شوال 5 هـ</b> بتحريض وفد بني النضير من خيبر (سلام بن أبي الحقيق، حيي بن أخطب، كنانة بن أبي الحقيق) الذين حرّضوا قريشاً وأغروا غطفان بزعيمها <b>عيينة بن حصن الفزاري</b> ببعض تمر خيبر.</p><p>أشار <b>سلمان الفارسي</b> بحفر الخندق شمال المدينة، وساعدت الطبيعة: <b>الحرّتان</b> (صخور بركانية) شرقاً وغرباً، و<b>النخيل والبساتين</b> جنوباً، و<b>بنو قريظة</b> بعهدهم في الجنوب الشرقي (العوالي).</p>"}, {"s": 4, "t": "دلائل النبوة في الخندق · ص 207–210", "h": "طعام جابر، الصخرة، وخطة المواجهة", "idea": "<p>شارك النبي صلى الله عليه وسلم بنفسه في الحفر وسط جوع شديد، وظهرت دلائل نبوة عظيمة ثبّتت القلوب:</p><div class='grid2'><div class='box hi'><span class='k'>طعام جابر رضي الله عنه</span><span>بهيمة داجن وصاع شعير بارك فيهما النبي فأكل وشبع منهما <b>1000</b> من أهل الخندق والبرمة تغطّ والعجين يُخبز.</span></div><div class='box'><span class='k'>ضربات الصخرة الثلاث</span><span>بشّر النبي بمفاتيح <b>الشام</b> (قصورها الحمر)، ثم <b>فارس</b> (قصر المدائن الأبيض)، ثم <b>اليمن</b> (أبواب صنعاء).</span></div></div>", "ex": "<p><b>خطة المواجهة:</b> جعل المسلمون ظهورهم إلى <b>جبل سلع</b>، وأقاموا نقاط مراقبة لحماية الخندق من الردم ورمي المقتربين بالنبل، وجمعوا النساء والأطفال في حصن. واقتحم <b>عمرو بن ودّ</b> (فارس قريش) الخندق فبارزه <b>علي بن أبي طالب</b> وقتله.</p>"}, {"s": 4, "t": "المنافقون في الأحزاب · ص 210–212", "h": "الأساليب الخمسة للمنافقين في سورة الأحزاب", "idea": "<p>رسمت سورة الأحزاب صورة دقيقة لنفسية المنافقين وموقفهم الانهزامي يوم الخندق في خمسة مظاهر:</p>", "b": "<div class='tbl'><table><thead><tr><th>المظهر</th><th>الشاهد القرآني في سورة الأحزاب</th></tr></thead><tbody><tr><td><b>1. التكذيب بوعد النصر</b></td><td>﴿ما وعدنا الله ورسوله إلا غروراً﴾ (آية 12)</td></tr><tr><td><b>2. زرع اليأس والخذلان</b></td><td>﴿يا أهل يثرب لا مقام لكم فارجعوا﴾ (آية 13)، ﴿قد يعلم الله المعوقين منكم...﴾ (آية 18)</td></tr><tr><td><b>3. الاستئذان والتولي</b></td><td>﴿يقولون إن بيوتنا عورة وما هي بعورة إن يريدون إلا فراراً﴾ (آية 13)</td></tr><tr><td><b>4. الفصام في السلم والحرب</b></td><td>﴿فإذا جاء الخوف... تدور أعينهم... فإذا ذهب الخوف سلقوكم بألسنة حداد﴾ (آية 19)</td></tr><tr><td><b>5. تمني مغادرة الموقع</b></td><td>﴿يودوا لو أنهم بادون في الأعراب يسألون عن أنبائكم﴾ (آية 20)</td></tr></tbody></table></div>"}, {"s": 4, "t": "اشتداد البلاء · ص 212–215", "h": "نقض بني قريظة وشورى مصالحة غطفان", "idea": "<p>أقنع <b>حيي بن أخطب</b> زعيم بني قريظة <b>كعب بن أسد</b> بنقض العهد فمزقوا الصحيفة إلا <b>بني سعنة</b> (أسد وأسيد وثعلبة). أرسل النبي السعدين وعبد الله بن رواحة وخوات بن جبير فأخبروه باللحن: <b>«عضل والقارة»</b>، فأرسل <b>مسلمة بن أسلم</b> في 200 و<b>زيد بن حارثة</b> في 300 لحراسة المدينة.</p>", "ex": "<p><b>عزة المؤمن في الشورى:</b> ساوم النبي قائدي غطفان (عيينة بن حصن والحارث بن عوف) على ثلث ثمار المدينة للرجوع، فاستشار السعدين؛ ولما علما أنه ليس وحياً قال <b>سعد بن معاذ</b>: <i>«والله لا نعطيهم إلا السيف»</i>، فأقره النبي صلى الله عليه وسلم.</p>"}, {"s": 4, "t": "الحرب خدعة · ص 215–217", "h": "خطة نعيم بن مسعود الأشجعي (خطوة بخطوة)", "idea": "<p>أسلم نعيم بن مسعود سراً ووجّهه النبي صلى الله عليه وسلم: <b>«خذّل عنا ما استطعت فإن الحرب خدعة»</b>. تتبّع مراحل تنفيذ الخطة المحكمة:</p>", "b": "<div class='card'><span class='lbl'>مشغّل الخطوات · الحرب خدعة</span><div id='trace-nuaym'></div></div>", "after": "nuaym"}, {"s": 4, "t": "نصر الله والأوبة · ص 217–218", "h": "الدعاء، الريح، استطلاع حذيفة، وبداية المبادرة", "idea": "<p>دعا النبي صلى الله عليه وسلم: <i>«اللهم منزل الكتاب سريع الحساب اهزم الأحزاب وزلزلهم»</i>، فأرسل الله <b>ريحاً شديدة</b> في ليلة باردة هدمت خيامهم وكفأت قدورهم وأطفأت نيرانهم وجنوداً لم يروها.</p><p>أرسل النبي <b>حذيفة بن اليمان</b> واشترط: <b>«ولا تحدثن شيئاً حتى تأتينا»</b>، فبادر بسؤال جليسه حين نادى أبو سفيان بالتثبت، وسمع <b>طليحة بن خويلد</b> وأبا سفيان يناديان بالرحيل لهلاك الكُراع والخُفّ، ثم عاد فغطاه النبي بكسائه اليمني من شدة البرد.</p>", "ex": "<p><b>تحول تاريخي:</b> بعد عودة قريش خائبة قال النبي صلى الله عليه وسلم: <b>«الآن نغزوهم ولا يغزوننا، نحن نسير إليهم»</b>، وقد كان كما قال.</p>"}, {"s": 4, "t": "تحقق سريع 4", "q": "كيف تفادى حذيفة بن اليمان انكشاف أمره وسط معسكر قريش حين نادى أبو سفيان: «لينظر كل امرئ من جليسه»؟", "o": ["أخذ بيد الرجل الذي بجنبه وبادره بالسؤال: «من أنت؟» فأجابه الرجل دون أن يسأل حذيفة", "تغطى بكساء يمني وتظاهر بالنوم", "ادّعى أنه مبعوث من كعب بن أسد القرظي", "تسلل سريعاً خارج المعسكر قبل أن يلتفت أحد"], "a": 0, "why": "استبق حذيفة الموقف بذكاء فأخذ بيد جليسه وسأله: «من أنت؟» فأجابه: فلان بن فلان، وانصرفت الشبهة عن حذيفة.", "whyNot": {"1": "الكساء اليمني غطاه به النبي صلى الله عليه وسلم بعد عودته.", "2": "لم يدّعِ أنه مبعوث من بني قريظة.", "3": "بقي حتى سمع إعلان الرحيل من طليحة وأبي سفيان."}, "hint": "المبادرة بالسؤال كانت أذكى وسيلة لإبعاد الشبهة."}, {"s": 5, "t": "غزوة بني قريظة · ص 222–223", "h": "نداء العصر، الحصار، وخيارات كعب بن أسد", "idea": "<p>فور رجوع النبي من الأحزاب جاء جبريل عليه السلام يأمره بالمسير إلى بني قريظة، فنادى المنادي: <b>«من كان يؤمن بالله واليوم الآخر فلا يصلينّ العصر إلا في بني قريظة»</b>. اجتهد الصحابة بين من صلّى في الطريق نظراً للمقصد ومن أخّرها أخذاً بالظاهر فلم يعنّف النبي واحداً منهم.</p><p>امتد الحصار <b>25 ليلة</b>، وعرض كعب بن أسد على قومه 3 خيارات: الإسلام، أو قتل نسائهم وأبنائهم والخروج مستميتين، أو مفاجأة المسلمين ليلة السبت؛ فأبوا جميعها فرماهم بقلة الحزم.</p>"}, {"s": 5, "t": "أبو لبابة وسعد بن معاذ · ص 223–226", "h": "توبة أبي لبابة وحكم سعد بن معاذ العدل", "idea": "<p>استشار اليهود <b>أبا لبابة بن عبد المنذر</b> (حليفهم من الأوس) فأشار بيده إلى حلقه (يعني الذبح)، فندم وربط نفسه بسارية المسجد <b>6 ليالٍ أو أكثر</b> حتى نزلت توبته (التوبة: 102)، وأبى أن يحلّه أحد حتى حلّه النبي عند صلاة الصبح.</p><p>ثم رضي اليهود بحكم <b>سعد بن معاذ</b> طمعاً في عطفه لكونهم مواليه في الجاهلية، وكان دعا يوم الخندق حين أُصيب في أكحله ألا يميته الله حتى تقر عينه منهم فوقف الدم.</p>", "ex": "<p><b>الحكم العدل:</b> جيء بسعد محمولاً فقال النبي: <b>«قوموا إلى سيدكم»</b>، فحكم سعد بقتل مقاتلتهم (حوالي <b>400</b> في أخاديد بسوق المدينة، وبينهم <b>حيي بن أخطب</b>)، وسبي ذراريهم، وقسمة أموالهم؛ فقال النبي صلى الله عليه وسلم: <b>«قضيت فيهم بحكم الله تعالى»</b> (الأحزاب: 26–27).</p>"}, {"s": 5, "t": "تحقق سريع 5", "q": "ما مدة حصار بني قريظة، وما عدد مقاتلتهم الذين نُفّذ فيهم حكم سعد بن معاذ في سوق المدينة؟", "o": ["6 ليالٍ، وحوالي 100 مقاتل", "15 ليلة، وحوالي 200 مقاتل", "25 ليلة، وحوالي 400 مقاتل", "20 يوماً، وحوالي 700 مقاتل"], "a": 2, "why": "امتد حصار بني قريظة 25 ليلة، ونُفّذ الحكم في مقاتلتهم وهم حوالي 400 في أخاديد بسوق المدينة.", "whyNot": {"0": "6 ليالٍ الرواية الأخرى لحصار بني النضير أو مدة ربط أبي لبابة.", "1": "15 ليلة إحدى روايتي حصار بني النضير.", "3": "20 يوماً مدة مكث النبي صلى الله عليه وسلم في الحديبية."}, "hint": "كان الحصار أطول من حصار بني النضير، والعدد قرابة أربعمائة."}, {"s": 6, "t": "غزوة الحديبية · ص 227–229", "h": "الرؤيا، الخروج، تغيير الطريق، وبروك القصواء", "idea": "<p>خرج النبي صلى الله عليه وسلم يوم الاثنين مستهل <b>ذي القعدة 6 هـ</b> مع <b>1400 مقاتل</b> إثر رؤيا الطواف بالبيت (ورؤيا الأنبياء وحي حق)، فأحرموا من ذي الحليفة وقلّد النبي <b>70 بدنة</b>. وبعد خبر <b>بسر بن سفيان</b> عند عسفان بخروج قريش وخالد بن الوليد بكراع الغميم، أشار أبو بكر بالتوجه للبيت فقط، فغيّر النبي الطريق غرباً نحو الساحل حتى نزل بئر الحديبية (الشميسي اليوم، 22 كيلاً شمال غرب مكة) فكثر ماؤها بغرز سهم من كنانته.</p>", "ex": "<p><b>بروك القصواء:</b> قال النبي صلى الله عليه وسلم: <b>«ما خلأت القصواء وما هو لها بخلق، ولكن حبسها حابس الفيل، والذي نفسي بيده لا يسألونني خطة يعظمون فيها حرمات الله إلا أعطيتهم إياها»</b>.</p>"}, {"s": 6, "t": "الرسل وبيعة الرضوان · ص 229–232", "h": "تبادل الوفود وبيعة الرضوان تحت الشجرة", "idea": "<p>تبادل الطرفان الرسل لتوضيح مقصد الزيارة السلمي:</p><ul><li><b>الحُليس بن علقمة</b> (سيد الأحابيش): بعث النبي الهدي في وجهه فرجع لقريش معظّماً للبيت.</li><li><b>بديل بن ورقاء</b> في وفد خزاعة (عيبة نصح للنبي) و<b>عروة بن مسعود الثقفي</b> (شهد بتعظيم الصحابة للنبي بما لم يره عند قيصر وكسرى والنجاشي) و<b>مكرز بن حفص</b>.</li><li><b>عثمان بن عفان:</b> نزل في جوار <b>أبان بن سعيد بن العاص الأموي</b>، ولما احتبسته قريش وأُشيع قتله دعا النبي لـ <b>بيعة الرضوان</b> تحت <b>شجرة سمرة</b> على الموت، ووضع يده عن عثمان، ونزلت آية الرضوان (الفتح: 18–19)، ثم عاد عثمان.</li></ul>"}, {"s": 6, "t": "مفاوضات الصلح ونتائجه · ص 232–237", "h": "مسار صلح الحديبية وتهاوي شرط الرد (خطوة بخطوة)", "idea": "<p>تفاءل النبي صلى الله عليه وسلم بمجيء <b>سهيل بن عمرو</b>: <i>«لقد سهل لكم أمركم»</i>. تتبّع شروط الصلح وأحداثه الستة وكيف تحولت بنوده إلى فتح مبين:</p>", "b": "<div class='card'><span class='lbl'>مشغّل الخطوات · صلح الحديبية</span><div id='trace-hudaybiyah'></div></div>", "after": "hudaybiyah"}, {"s": 6, "t": "العودة ونتائج الصلح · ص 235–239", "h": "معجزات العودة، سورة الفتح، والنتائج السبع", "idea": "<p>مكث النبي صلى الله عليه وسلم <b>20 يوماً</b> بالحديبية، وفي طريق العودة وقعت معجزتا تكثير أزواد الجيش (لم تتجاوز ربضة العنز وهم 1400) ونطفة الماء في القدح، ونزلت <b>سورة الفتح</b> فأكد النبي لعمر: <b>«نعم والذي نفسي بيده إنه لفتح»</b>.</p><div class='steps'><div>اعتراف قريش بالمسلمين قوةً سياسية وعسكرية تتفاوض معها.</div><div>حلف <b>خزاعة</b> مع النبي (الذي قاد لاحقاً لفتح مكة بعد نقض قريش بإعانة بني بكر).</div><div>فرصة الدعوة العالمية بـ <b>مكاتبة الملوك والأمراء ومشائخ القبائل</b>، والتفرغ ليهود <b>خيبر</b>.</div><div>تهاوي شرط ردّ المسلمين بقصة <b>أبي بصير</b> وأبي جندل في <b>العيص</b> (60–70 رجلاً) حتى طلبت قريش التنازل عنه.</div></div>"}, {"s": 6, "t": "تحقق سريع 6", "q": "من التي أشارت على النبي صلى الله عليه وسلم أن يبدأ بنفسه في النحر والحلق حين تردّد الصحابة عقب توقيع صلح الحديبية؟", "o": ["أم المؤمنين عائشة رضي الله عنها", "أم المؤمنين جويرية رضي الله عنها", "أم المؤمنين زينب بنت جحش رضي الله عنها", "أم المؤمنين أم سلمة رضي الله عنها"], "a": 3, "why": "دخل النبي صلى الله عليه وسلم على أم سلمة رضي الله عنها فأشارت عليه أن يخرج فيحلق وينحر دون أن يكلم أحداً، فلما فعل قام الصحابة فنحروا وحلقوا.", "whyNot": {"0": "عائشة كانت حاضرة في غزوة بني المصطلق، أما صاحبة المشورة في الحديبية فأم سلمة.", "1": "جويرية لم تكن صاحبة هذه المشورة.", "2": "زينب بنت جحش لم تكن صاحبة هذه المشورة."}, "hint": "مشورة حكيمة استعملت مبدأ «القدوة العملية»."}, {"s": 7, "t": "عمرة القضاء · ص 240–242", "h": "تحقق الرؤيا، الرمل في الطواف، والوفاء بالعهد", "idea": "<p>تنفيذاً لصلح الحديبية خرج المسلمون في <b>ذي القعدة 7 هـ</b> وبلغ عددهم <b>2000 رجل</b> سوى النساء والصبيان. وحين أشاعت قريش أن <b>حمّى يثرب</b> وهنتهم (حرب نفسية)، أمر النبي أصحابه بـ <b>الرمل في الأشواط الثلاثة الأولى</b> من الطواف والسعي بين الصفا والمروة لإظهار قوتهم، فتعجبت قريش وقالت: <i>«هؤلاء أجلد من كذا وكذا»</i>.</p>", "ex": "<p><b>ذروة العزة والوفاء:</b> دخل النبي صلى الله عليه وسلم الكعبة ومكث بها إلى الظهر، وأمر <b>بلالاً</b> فأذّن من فوق ظهر الكعبة، ثم وفّى بالعهد وخرج بعد <b>3 ليالٍ</b> مع أن قريشاً لم تكن تقدر على إخراجه، ليثبت أن الدعوة علاج للنفوس وفتح للقلوب قبل فتح الأرض.</p>"}, {"s": 7, "t": "تحقق سريع 7", "q": "كم كان عدد من شهد عمرة القضاء (7 هـ)، وكم ليلة أقاموا في مكة وفاءً بصلح الحديبية؟", "o": ["2000 رجل سوى النساء والصبيان، وأقاموا 3 ليالٍ", "2000 رجل، وأقاموا 10 ليالٍ", "1400 رجل، وأقاموا 20 يوماً", "1000 رجل، وأقاموا 7 ليالٍ"], "a": 0, "why": "بلغ عددهم 2000 رجل سوى النساء والصبيان، وأقاموا 3 ليالٍ ثم خرجوا وفاءً بشرط صلح الحديبية.", "whyNot": {"1": "الإقامة كانت 3 ليالٍ لا 10 ليالٍ.", "2": "1400 و20 يوماً تخصان غزوة الحديبية في السنة 6 هـ.", "3": "1000 هو عدد من أكلوا طعام جابر يوم الخندق."}, "hint": "قارن بين أرقام الحديبية (1400 و20 يوماً) وعمرة القضاء (2000 و3 ليالٍ)."}, {"s": 8, "t": "جدول المراجعة النهائية", "h": "مقارنة شاملة للأحداث الثمانية (ص 186–242)", "idea": "<p>راجع هذا الجدول الجامع لترسيخ التواريخ والأعداد والآيات قبل دخول الامتحان:</p>", "b": "<div class='tbl'><table><thead><tr><th>الحدث</th><th>التاريخ</th><th>العدد / المدة</th><th>أبرز الآيات / العبر</th></tr></thead><tbody><tr><td><b>يوم الرجيع</b></td><td>4 هـ</td><td>10 صحابة / ~100 رامٍ</td><td>حماية عاصم بالدبر والسيل، ثبات خبيب وزيد</td></tr><tr><td><b>بئر معونة</b></td><td>4 هـ</td><td>70 من القراء</td><td>«فزت ورب الكعبة»، نجاة عمرو بن أمية</td></tr><tr><td><b>بني النضير</b></td><td>ربيع الأول 4 هـ</td><td>مهلة 10 / حصار 6 أو 15</td><td>الحشر (11–13، 16–17)، الجلاء بلا سلاح، الفيء</td></tr><tr><td><b>بني المصطلق</b></td><td>شعبان 5 هـ</td><td>عتق 100 أهل بيت</td><td>المنافقون، النور (11–22)، الحجرات (6)</td></tr><tr><td><b>الخندق</b></td><td>شوال 5 هـ</td><td>1000 طعام جابر / 500 حراسة</td><td>الأحزاب (9–25)، «الآن نغزوهم ولا يغزوننا»</td></tr><tr><td><b>بني قريظة</b></td><td>5 هـ</td><td>حصار 25 ليلة / ~400</td><td>التوبة (102)، الأحزاب (26–27)، حكم سعد</td></tr><tr><td><b>الحديبية</b></td><td>ذو القعدة 6 هـ</td><td>1400 / 70 بدنة / 20 يوماً</td><td>الفتح (18–19)، الممتحنة (10)، الهدنة 10 سنين</td></tr><tr><td><b>عمرة القضاء</b></td><td>ذو القعدة 7 هـ</td><td>2000 / 3 ليالٍ / 3 أشواط</td><td>الرمل لرد الحرب النفسية، أذان بلال، الوفاء بالعهد</td></tr></tbody></table></div>"}, {"s": 8, "t": "تحقق ختامي 8", "q": "أيّ الآيات الآتية نُسبت إلى حادثتها الصحيحة بدقة وفقاً للكتاب؟", "o": ["سورة التوبة (102) في براءة عائشة، وسورة النور (22) في غزوة بني النضير", "سورة التوبة (102) في توبة أبي لبابة، وسورة الممتحنة (10) في استثناء المؤمنات يوم الحديبية، وسورة الحجرات (6) في قصة الوليد بن عقبة وبني المصطلق", "سورة الأحزاب (26–27) في غزوة بني المصطلق، وسورة المنافقين في غزوة الخندق", "سورة الحشر (11–13) في غزوة بني قريظة، وسورة الفتح (18–19) في عمرة القضاء"], "a": 1, "why": "الربط الدقيق: التوبة (102) في توبة أبي لبابة ببني قريظة، والممتحنة (10) في استثناء المؤمنات المهاجرات بالحديبية، والحجرات (6) في قصة الوليد بن عقبة وبني المصطلق.", "whyNot": {"0": "براءة عائشة في سورة النور (11–20)، وآية النور (22) في أبي بكر ومسطح.", "2": "الأحزاب (26–27) في بني قريظة، وسورة المنافقين نزلت في طريق العودة من بني المصطلق.", "3": "الحشر (11–13) في بني النضير، والفتح (18–19) في بيعة الرضوان بالحديبية."}, "hint": "طابق كل سورة مع موضعها الصحيح: التوبة، الممتحنة، الحجرات."}, {"s": 9, "t": "النهاية", "finish": true}];
+var AFTER={
+  chain: function(){
+    stepPlayer(document.getElementById('trace-chain'), [
+      {show: '<b>1. بئر معونة (4 هـ):</b> استشهاد القراء السبعين ونجاة <b>عمرو بن أمية الضمري</b> وحده.', why: 'في طريق عودته قتل رجلين من بني عامر خطأً ولهما عهد من النبي صلى الله عليه وسلم.'},
+      {show: '<b>2. غزوة بني النضير (ربيع الأول 4 هـ):</b> خرج النبي يستعينهم في الدية فتآمروا لقتله فأُجلوا إلى <b>خيبر</b> والشام.', why: 'من خيبر انطلق زعماؤهم (حيي بن أخطب وسلام بن أبي الحقيق وكنانة) لتحزيب العرب ضد المدينة.'},
+      {show: '<b>3. بني المصطلق (شعبان 5 هـ) ثم الخندق (شوال 5 هـ):</b> كشف المنافقين داخلياً، ثم صدّ تحالف الأحزاب خارجياً.', why: 'أثناء الخندق نقض بنو قريظة عهدهم بتحريض حيي بن أخطب فعرّضوا المدينة للإبادة.'},
+      {show: '<b>4. غزوة بني قريظة (5 هـ):</b> حوصِروا 25 ليلة فحكم سعد بن معاذ فيهم بحكم الله، وتطهرت المدينة من الغدر الداخلي.', why: 'بعدها أعلن النبي: «الآن نغزوهم ولا يغزوننا»، فبدأ زمن المبادرة.'},
+      {show: '<b>5. الحديبية (6 هـ) ثم عمرة القضاء (7 هـ):</b> انتزاع اعتراف قريش، حلف خزاعة، التفرغ لخيبر، مكاتبة الملوك، ثم أداء العمرة بعزة ووفاء.', why: 'وبنقض قريش لصلح الحديبية بإعانة بني بكر على خزاعة تهيأ الطريق لفتح مكة.'}
+    ]);
+  },
+  nuaym: function(){
+    stepPlayer(document.getElementById('trace-nuaym'), [
+      {show: '<b>الخطوة 1 (إسلام سري وتوجيه نبوي):</b> أسلم <b>نعيم بن مسعود الأشجعي</b> (من غطفان) سراً، فأمره النبي: «خذّل عنا ما استطعت فإن الحرب خدعة».', why: 'استثمر نعيم صداقته القديمة لقريش واليهود وعدم علمهم بإسلامه.'},
+      {show: '<b>الخطوة 2 (إقناع بني قريظة بطلب الرهائن):</b> نصحهم ألا يقاتلوا حتى يأخذوا <b>70 شريفاً رهائن</b> من قريش وغطفان ضماناً لعدم انصرافهم وترك قريظة وحدها أمام محمد.', why: 'استحسن بنو قريظة رأيه لأنه لامس خوفهم الحقيقي على مصيرهم.'},
+      {show: '<b>الخطوة 3 (تحذير قريش وغطفان):</b> أخبرهما أن قريظة ندمت وتريد أخذ أشرافهم رهائن لتسليمهم لمحمد فتُضرب أعناقهم، وحذرهم من إعطاء أي رجل.', why: 'صدّقته قريش وغطفان لثقتهم القديمة فيه ولأنه من عشيرة غطفان.'},
+      {show: '<b>الخطوة 4 (ليلة السبت ونجاح التدبير):</b> أرسل أبو سفيان وفد <b>عكرمة بن أبي جهل</b> لدعوة قريظة للقتال، فاعتذروا بالسبت وطلبوا الرهائن؛ فرفضت قريش وتبادل الطرفان الشك فتفرقت كلمتهم.', why: 'انهارت الجبهة الداخلية للأحزاب قبل أن تهبّ الريح الإلهية فتقتلع خيامهم.'}
+    ]);
+  },
+  hudaybiyah: function(){
+    stepPlayer(document.getElementById('trace-hudaybiyah'), [
+      {show: '<b>1. كتابة الصحيفة:</b> اعترض سهيل على «البسملة» فكُتبت <b>باسمك اللهم</b>، واعترض على «رسول الله» فاعتذر عليّ ومحاها النبي بيده الشريفة.', why: 'مرونة نبوية في الصياغة الشكلية حفاظاً على المصلحة العليا للصلح.'},
+      {show: '<b>2. البنود الأربعة:</b> هدنة <b>10 سنين</b> (لا إسلال ولا إغلال)، والعودة العام القادم <b>3 ليالٍ</b> بسلاح الراكب، وحرية التحالف (خزاعة للنبي وبنو بكر لقريش)، وردّ من جاء مسلماً من مكة.', why: 'بدا الشرط الرابع قاسياً ظاهرياً لكنه حمل في طياته نصراً استراتيجياً.'},
+      {show: '<b>3. اختبار الوفاء (أبو جندل):</b> جاء أبو جندل يرسف في قيوده، فرفض سهيل استثناءه رغم موافقة مكرز بن حفص، فردّه النبي ووصّاه بالصبر والاحتساب.', why: 'ثبّت النبي مصداقية العهد مع استثناء النساء المؤمنات لاحقاً بآية الممتحنة (10).'},
+      {show: '<b>4. النحر والحلق بمشورة أم سلمة:</b> بدأ النبي بنفسه فبادر الصحابة، وزال تذمرهم بنزول <b>سورة الفتح</b> في طريق العودة.', why: 'القدوة العملية حسمت الموقف دون تعنيف، والوحي شرح الصدور.'},
+      {show: '<b>5. تهاوي شرط الرد (أبو بصير):</b> فرّ أبو بصير إلى <b>العيص</b> ولحق به أبو جندل و60–70 مستضعفاً وقطعوا طريق قوافل قريش للشام، فأرسلت قريش تتنازل عن الشرط وتطلب من النبي إيواءهم.', why: 'تحقق وعد النبي لأبي جندل: «سيجعل الله له فرجاً ومخرجاً».'}
+    ]);
+  }
+};
+/* ======================================================== */
+
+var LETTERS=['أ','ب','ج','د','هـ','و'];
+function stepPlayer(host,steps){
+  var k=0;host.innerHTML='<div class="box" data-body style="gap:8px"></div><p class="note" data-why></p><div class="ctl"><button data-a="back">الخطوة السابقة</button><button data-a="step">الخطوة التالية</button><button data-a="reset">إعادة</button><span class="muted" data-n></span></div>';
+  var body=host.querySelector('[data-body]'),why=host.querySelector('[data-why]'),n=host.querySelector('[data-n]');
+  function draw(){var h='';for(var j=0;j<=k;j++){var st=steps[j];h+='<div>'+(typeof st.show==='function'?st.show(j):st.show)+'</div>'}
+    body.innerHTML=h;why.innerHTML=steps[k].why||'';n.textContent='خطوة '+(k+1)+' من '+steps.length;
+    host.querySelector('[data-a=back]').disabled=k===0;host.querySelector('[data-a=step]').disabled=k===steps.length-1}
+  host.querySelector('[data-a=back]').onclick=function(){if(k>0){k--;draw()}};
+  host.querySelector('[data-a=step]').onclick=function(){if(k<steps.length-1){k++;draw()}};
+  host.querySelector('[data-a=reset]').onclick=function(){k=0;draw()};draw();
+}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plain(h){return String(h||'').replace(/<[^>]*>/g,' ')}
+var store={get:function(k,d){try{var v=localStorage.getItem(LESSON.key+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(LESSON.key+':'+k,JSON.stringify(v))}catch(e){}}};
+
+var $=function(id){return document.getElementById(id)};
+var slideEl=$('slide'),side=$('side'),sheet=$('sheet'),sheetBody=$('sheetBody');
+var answers=store.get('ans',{}),seen=store.get('seen',{}),marked=store.get('marked',{}),i=store.get('pos',0);
+if(!(i>=0&&i<S.length))i=0;
+var query='',filter='all';
+var checks=S.map(function(s,k){return s.q?k:-1}).filter(function(k){return k>=0});
+$('crumb').textContent=LESSON.crumb;$('lname').textContent=LESSON.name;
+function title(s){return s.q?(s.t||'سؤال'):s.finish?'النهاية':(s.h||s.t)}
+
+function outline(withChips){
+  var q=query.toLowerCase(),cur=S[i].s,h='';
+  h+='<label class="lbl" for="find'+(withChips?'2':'')+'">ابحث في المحتوى</label><div class="search"><input id="find'+(withChips?'2':'')+'" placeholder="ابحث عن غزوة أو مصطلح..." value="'+esc(query)+'"></div>';
+  if(withChips){var nUnseen=S.filter(function(s,k){return !seen[k]}).length,nM=Object.keys(marked).length;
+    h+='<div class="chips">'+[['all','الكل'],['unseen','غير مقروء · '+nUnseen],['checks','التحقق السريع · '+checks.length],['marked','للمراجعة · '+nM]].map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(filter===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>'}
+  var any=false;
+  LESSON.sections.forEach(function(name,si){
+    var idx=S.map(function(s,k){return s.s===si?k:-1}).filter(function(k){return k>=0});
+    var vis=idx.filter(function(k){var s=S[k];
+      if(filter==='unseen'&&seen[k])return false;if(filter==='checks'&&!s.q)return false;if(filter==='marked'&&!marked[k])return false;
+      return !q||(title(s)+' '+plain(s.idea)+' '+plain(s.b)+' '+plain(s.ex)+' '+(s.q||'')+' '+(s.o||[]).join(' ')).toLowerCase().indexOf(q)>=0});
+    if(!vis.length)return;any=true;
+    var done=idx.filter(function(k){return seen[k]}).length,open=si===cur||q||filter!=='all';
+    h+='<div class="sec'+(si===cur?' cur':'')+'"><button class="sec-h" data-go="'+idx[0]+'"><span>'+esc(name)+'</span><span class="c">'+done+'/'+idx.length+'</span></button>';
+    if(open)vis.forEach(function(k){var s=S[k];h+='<button class="item" data-go="'+k+'" aria-current="'+(k===i)+'">'+(seen[k]&&k!==i?'<span class="seen" aria-hidden="true"></span>':'')+'<span>'+esc(plain(title(s)))+'</span>'+(s.q?'<span class="t">تحقق</span>':marked[k]?'<span class="t">مراجعة</span>':'')+'</button>'});
+    h+='</div>';
+  });
+  if(!any)h+='<p class="empty">لا توجد نتائج مطابقة.</p>';
+  var mk=Object.keys(marked).map(Number).sort(function(a,b){return a-b});
+  if(mk.length&&!withChips)h+='<div class="marked"><span class="lbl">مُعلَّم للمراجعة</span>'+mk.map(function(k){return '<button data-go="'+k+'">'+esc(plain(title(S[k])))+'</button>'}).join('')+'</div>';
+  return h;
+}
+function bindOutline(host,isSheet){
+  host.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(isSheet)closeSheet();go(+b.dataset.go)})});
+  host.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.f;drawSheet()})});
+  var inp=host.querySelector('input');inp.addEventListener('input',function(){query=inp.value;var pos=inp.selectionStart;isSheet?drawSheet():drawSide();var n=host.querySelector('input');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+}
+function drawSide(){side.innerHTML=outline(false);bindOutline(side,false)}
+function drawSheet(){sheetBody.innerHTML=outline(true);bindOutline(sheetBody,true)}
+function openSheet(){filter='all';drawSheet();sheet.hidden=false;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
+$('openContents').onclick=openSheet;$('closeContents').onclick=closeSheet;
+
+function markBtn(){return '<button class="pill" id="markBtn" aria-pressed="'+!!marked[i]+'">'+(marked[i]?'مُعلَّم للمراجعة':'علِّم للمراجعة')+'</button>'}
+function bindMark(){var m=$('markBtn');if(m)m.onclick=function(){if(marked[i])delete marked[i];else marked[i]=1;store.set('marked',marked);render()}}
+
+function renderCheck(s){
+  var n=checks.indexOf(i)+1,ans=i in answers?answers[i]:null;
+  var h='<div class="slide-top"><span class="eyebrow amber">تحقق سريع '+n+' من '+checks.length+' · '+esc(LESSON.sections[s.s])+'</span></div><div class="qwrap"><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><h1>'+esc(s.q)+'</h1><div class="opts" role="group" aria-label="الخيارات">';
+  s.o.forEach(function(o,j){var cls=ans===null?'':j===s.a?' right':j===ans?' wrong':'';var tg=ans===null?'':j===s.a?'الإجابة الصحيحة':j===ans?'اختيارك':'';
+    h+='<button class="opt'+cls+'" data-j="'+j+'"'+(ans!==null?' disabled':'')+'><span class="let">'+(LETTERS[j]||j+1)+'</span><span>'+esc(o)+'</span><span class="tg">'+tg+'</span></button>'});
+  h+='</div>'+(ans===null?'<p class="muted" style="font-size:14px">اختر إجابة لعرض التعليل.</p>':'')+'</div><aside aria-live="polite" style="display:flex;flex-direction:column;gap:12px;min-width:0">';
+  if(ans===null)h+=s.hint?'<div class="hint"><span class="lbl">تلميح</span><p>'+esc(s.hint)+'</p></div>':'';
+  else{var ok=ans===s.a,wn=s.whyNot||{};
+    h+='<div class="fb '+(ok?'ok':'no')+'"><span class="h">'+(ok?'إجابة صحيحة.':'إجابة غير صحيحة. الصواب هو ('+(LETTERS[s.a]||s.a+1)+').')+'</span><p>'+esc(s.why)+'</p>';
+    var others=Object.keys(wn).filter(function(k){return +k!==s.a});
+    if(others.length)h+='<div class="others"><span class="lbl">لماذا بقية الخيارات خاطئة؟</span>'+others.map(function(k){return '<span style="font-size:14px"><b>'+(LETTERS[+k]||+k+1)+'</b>: '+esc(wn[k])+'</span>'}).join('')+'</div>';
+    h+='</div><div class="ctl"><button id="retry">أعد المحاولة</button>'+markBtn()+'<button id="cont" style="margin-right:auto;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">التالي ←</button></div>'}
+  h+='</aside></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answers[i]=+b.dataset.j;store.set('ans',answers);render()}});
+  if($('retry'))$('retry').onclick=function(){delete answers[i];store.set('ans',answers);render()};
+  if($('cont'))$('cont').onclick=function(){go(i+1)};
+  bindMark();
+}
+function renderFinish(s){
+  var got=checks.filter(function(k){return answers[k]===S[k].a}).length,tot=checks.length,C=2*Math.PI*56;
+  var missed=checks.filter(function(k){return k in answers&&answers[k]!==S[k].a}),mk=Object.keys(marked).map(Number).filter(function(k){return missed.indexOf(k)<0}),items=missed.concat(mk).sort(function(a,b){return a-b});
+  var h='<div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">اكتمل الدرس التفاعلي</span><h1 class="hero">'+(tot&&got===tot?'أحسنت! أتقنت جميع أسئلة التحقق السريع.':'عمل ممتاز، إليك ملخص ما يحتاج إلى مراجعة.')+'</h1></div><div class="fin"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  h+='<div class="card score"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--track)" stroke-width="12"/><circle cx="66" cy="66" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="'+(got?'round':'butt')+'" stroke-dasharray="'+(tot?C*got/tot:0).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 66 66)"/><text x="66" y="75" text-anchor="middle">'+got+'/'+tot+'</text></svg><div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:200px"><span style="font-size:19px;font-weight:700">أجبت عن '+got+' من '+tot+' إجابة صحيحة</span><span class="muted">'+(items.length?'لديك '+items.length+' عنصر للمراجعة.':'لا يوجد ما يحتاج إلى مراجعة.')+'</span><div class="ctl">'+(items.length?'<button id="revAll" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">راجع ('+items.length+')</button>':'')+'<button id="restart">ابدأ من جديد</button></div></div></div>';
+  var rows='';LESSON.sections.forEach(function(name,si){var c=checks.filter(function(k){return S[k].s===si});if(!c.length)return;var g=c.filter(function(k){return answers[k]===S[k].a}).length;
+    rows+='<span>'+esc(name)+'</span><div class="b"><i class="'+(g<c.length?'mid':'')+'" style="width:'+(100*g/c.length)+'%"></i></div><span class="mono muted" style="font-size:13px">'+g+'/'+c.length+'</span>'});
+  if(rows)h+='<div class="card"><span class="lbl">الأداء حسب القسم</span><div class="mast">'+rows+'</div></div>';
+  h+='</div><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  if(items.length)h+='<div class="card rev"><span class="lbl">للمراجعة قبل الامتحان</span>'+items.map(function(k){var s=S[k];return '<button data-go="'+k+'"><span style="font-weight:600">'+esc(s.q||plain(title(s)))+'</span>'+(s.q&&k in answers&&answers[k]!==s.a?'<span class="muted" style="font-size:14px">اختيارك: '+esc(s.o[answers[k]])+' | الصواب: <b style="color:var(--accent)">'+esc(s.o[s.a])+'</b></span>':'<span style="font-size:13px;color:var(--amber-ink)">مُعلَّم للمراجعة</span>')+'</button>'}).join('')+'</div>';
+  h+='<div class="card"><span class="lbl">أبرز النقاط</span><ul>'+LESSON.keyPoints.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>'+(LESSON.reading?'<span class="muted" style="font-size:14px">المرجع: '+esc(LESSON.reading)+'</span>':'')+'</div></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+  if($('revAll'))$('revAll').onclick=function(){go(items[0])};
+  $('restart').onclick=function(){answers={};seen={};store.set('ans',{});store.set('seen',{});go(0)};
+}
+function renderSlide(s){
+  var h='<div class="slide-top"><span class="eyebrow">'+(s.t||'')+'</span>'+(s.hero?'':markBtn())+'</div><h1'+(s.hero?' class="hero"':'')+'>'+(s.h||'')+'</h1>';
+  if(s.idea)h+='<section class="card" aria-label="الفكرة">'+(s.hero?'':'<span class="lbl">الفكرة الأساسية</span>')+'<div class="body">'+s.idea+'</div></section>';
+  if(s.b)h+=s.b;
+  if(s.ex)h+='<section class="card ex-card" aria-label="مثال وموقف"><span class="lbl">موقف وتطبيق من السيرة</span><div class="body" style="font-size:16px">'+s.ex+'</div></section>';
+  slideEl.innerHTML=h;bindMark();
+  if(s.after&&AFTER[s.after])AFTER[s.after](s);
+}
+function render(){
+  var s=S[i];seen[i]=1;store.set('seen',seen);store.set('pos',i);
+  slideEl.className='slide anim';
+  if(s.q)renderCheck(s);else if(s.finish)renderFinish(s);else renderSlide(s);
+  $('pbar').style.width=(100*(i+1)/S.length)+'%';$('pnum').textContent=(i+1)+' / '+S.length;
+  $('prev').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=i===S.length-2?'النتيجة ←':'التالي ←';
+  $('nextName').textContent=i<S.length-1?'التالي: '+plain(title(S[i+1])):'';
+  drawSide();if(!sheet.hidden)drawSheet();
+  var cur=side.querySelector('[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest'});
+}
+function go(k){if(k<0||k>=S.length)return;i=k;render();window.scrollTo({top:0})}
+$('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='Escape'&&!sheet.hidden)closeSheet();if(e.key==='ArrowLeft')go(i+1);if(e.key==='ArrowRight')go(i-1)});
+render();
+})();
+</script>
+</body>
+</html>
