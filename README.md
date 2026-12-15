@@ -12,10 +12,11 @@ lab/
 ├── komi-store/         ← متجر Komi يعرض مستودعات الحساب ووظائفها وحالتها
 ├── soft-skills/        ← المهارات الناعمة للنجاح في مكان العمل (مادة الميد الكاملة)
 ├── soft-skills-quiz/   ← اختبار تفاعلي من 100 سؤال على نفس المادة
-└── seerah-rajee-qada/  ← درس تفاعلي في السيرة: من يوم الرجيع إلى عمرة القضاء
+├── seerah-rajee-qada/  ← درس تفاعلي في السيرة: من يوم الرجيع إلى عمرة القضاء
+└── seerah-rajee-qada-quiz/ ← اختبار تفاعلي من 100 سؤال على نفس الدرس
 ```
 
-مشروع مرتبط: `seerah-rajee-qada/` — درس تفاعلي في السيرة النبوية.
+مشروع مرتبط: `soft-skills/` + `soft-skills-quiz/`، و`seerah-rajee-qada/` + `seerah-rajee-qada-quiz/`.
 
 ## 🌐 GitHub Pages
 
