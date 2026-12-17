@@ -13,7 +13,9 @@ lab/
 ├── soft-skills/        ← المهارات الناعمة للنجاح في مكان العمل (مادة الميد الكاملة)
 ├── soft-skills-quiz/   ← اختبار تفاعلي من 100 سؤال على نفس المادة
 ├── seerah-rajee-qada/  ← درس تفاعلي في السيرة: من يوم الرجيع إلى عمرة القضاء
-└── seerah-rajee-qada-quiz/ ← اختبار تفاعلي من 100 سؤال على نفس الدرس
+├── seerah-rajee-qada-quiz/ ← اختبار تفاعلي من 100 سؤال على نفس الدرس
+└── شروح الألفية/       ← شروح تفاعلية على ألفية ابن مالك
+    └── ibn-aqil-af-al-muqaraba/ ← شرح ابن عقيل · باب أفعال المقاربة
 ```
 
 مشروع مرتبط: `soft-skills/` + `soft-skills-quiz/`، و`seerah-rajee-qada/` + `seerah-rajee-qada-quiz/`.

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شرح ابن عقيل · باب أفعال المقاربة (كاد وأخواتها)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F5F6F3; --side:#FBFBFA; --card:#FFFFFF; --soft:#F1F2EF; --ink:#1D2320; --muted:#5E6862; --line:#DFE3DD; --line2:#EEF0EC;
+  --accent:#1E6B62; --accent-ink:#FFFFFF; --accent-soft:#E3EFEC; --accent-line:#9FC3BC; --ar-bg:#F7FBFA;
+  --amber:#A8661B; --amber-dot:#D9A35B; --amber-soft:#FBF4EA; --amber-line:#EBD6B8; --amber-ink:#8A5414;
+  --good:#2F7A4B; --good-soft:#E4F2E9; --good-line:#BFDCC9; --bad:#B0432F; --bad-soft:#F8E4DF; --bad-line:#EBC7BC; --track:#E6EAE4;
+  --f-head:"Amiri",Georgia,serif; --f-body:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-mono:"IBM Plex Sans Arabic",monospace; --f-ar:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121614; --side:#161B19; --card:#1B211F; --soft:#222927; --ink:#E6ECE9; --muted:#9BA7A1; --line:#2E3733; --line2:#262E2B;
+  --accent:#6CC3B6; --accent-ink:#0E1513; --accent-soft:#1E3632; --accent-line:#2F5D56; --ar-bg:#18282A;
+  --amber:#E0A458; --amber-dot:#C78B3E; --amber-soft:#2C2418; --amber-line:#4A3A22; --amber-ink:#E8B676;
+  --good:#6CCB92; --good-soft:#1A3326; --good-line:#2E5A41; --bad:#EE8C78; --bad-soft:#3A221D; --bad-line:#5E342B; --track:#2A322F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#121614; --side:#161B19; --card:#1B211F; --soft:#222927; --ink:#E6ECE9; --muted:#9BA7A1; --line:#2E3733; --line2:#262E2B;
+  --accent:#6CC3B6; --accent-ink:#0E1513; --accent-soft:#1E3632; --accent-line:#2F5D56; --ar-bg:#18282A;
+  --amber:#E0A458; --amber-dot:#C78B3E; --amber-soft:#2C2418; --amber-line:#4A3A22; --amber-ink:#E8B676;
+  --good:#6CCB92; --good-soft:#1A3326; --good-line:#2E5A41; --bad:#EE8C78; --bad-soft:#3A221D; --bad-line:#5E342B; --track:#2A322F; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body)}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0} ul,ol{margin:0;padding-right:22px;padding-left:0} li+li{margin-top:6px} b{font-weight:700}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+code{font-family:var(--f-body);font-weight:600;font-size:.92em;background:var(--soft);padding:1px 6px;border-radius:5px;color:var(--accent)}
+.mono{font-family:var(--f-body);font-variant-numeric:tabular-nums} .muted{color:var(--muted)}
+.lbl{font:600 12.5px/1.4 var(--f-body);color:var(--muted)}
+.eyebrow{font:600 13px/1.4 var(--f-body);color:var(--accent)}
+.eyebrow.amber{color:var(--amber)}
+
+/* classical verse box */
+.bayt{font-family:var(--f-head);font-size:clamp(20px,2.8vw,25px);line-height:1.9;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:12px;padding:14px 18px;text-align:center;color:var(--ink)}
+.bayt .shatr{display:inline-block;margin:0 8px}
+.bayt .sep{color:var(--accent);font-weight:700;margin:0 6px}
+.shahid{font-family:var(--f-head);font-size:19px;line-height:1.85;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:12px 16px;text-align:center}
+.quran{font-family:var(--f-head);font-size:19px;color:var(--accent);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);margin-left:6px}
+.tag.good{background:var(--good-soft);border-color:var(--good-line);color:var(--good)}
+.tag.amber{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-ink)}
+.tag.bad{background:var(--bad-soft);border-color:var(--bad-line);color:var(--bad)}
+
+/* header */
+.top{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.top .title{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.top .title .crumb{font:600 12px var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .title .name{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:10px}
+.prog .bar{width:150px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog .n{font:600 13px var(--f-body);color:var(--muted);white-space:nowrap}
+.pill{height:42px;min-width:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.only-phone{display:none}
+@media (max-width:899px){
+  .top{flex-wrap:wrap;gap:10px}
+  .prog{order:5;width:100%} .prog .bar{flex:1;width:auto}
+  .only-phone{display:inline-flex} .pill .wide{display:none}
+}
+
+/* layout */
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 66px)}
+@media (max-width:899px){.layout{grid-template-columns:1fr}}
+.side{padding:18px 14px 110px;display:flex;flex-direction:column;gap:12px}
+.side-wrap{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;background:var(--side);border-left:1px solid var(--line)}
+@media (max-width:899px){.side-wrap{display:none}}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.search input{border:0;outline:none;background:transparent;width:100%;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.sec{border-radius:10px}
+.sec.cur{background:var(--card);border:1px solid var(--line)}
+.sec-h{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:14px;font-weight:600}
+.sec-h .c{margin-right:auto;font:500 12px var(--f-body);color:var(--muted)}
+.item{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 36px 4px 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:13px;color:var(--muted);border-radius:6px}
+.item:hover{color:var(--ink)}
+.item[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.item .t{margin-right:auto;font-size:11px;color:var(--amber);white-space:nowrap}
+.item .seen{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;margin-right:-14px;margin-left:8px}
+.marked{border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-line);padding:12px;display:flex;flex-direction:column;gap:4px}
+.marked .lbl{color:var(--amber-ink)}
+.marked button{border:0;background:none;text-align:right;padding:6px 0;cursor:pointer;color:var(--ink);font-size:13px}
+.empty{font-size:13px;color:var(--muted);padding:6px 10px}
+
+/* phone contents sheet */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between}
+.sheet-h h2{font:700 24px var(--f-head)}
+
+/* main slide */
+.main{padding:30px clamp(16px,4vw,52px) 120px;display:flex;justify-content:center;min-width:0}
+.slide{width:100%;max-width:820px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.slide.anim{animation:in .25s ease-out} @keyframes in{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slide h1{font:700 clamp(26px,4vw,38px)/1.28 var(--f-head)}
+.slide h1.hero{font-size:clamp(32px,5.2vw,48px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .body{font-size:16.5px;line-height:1.8}
+.ex-card .lbl{color:var(--amber)}
+.grid2,.grid3{display:grid;gap:12px} .grid2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--soft);border-radius:10px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.box.hi{background:var(--accent-soft);border:1px solid var(--accent-line)} .box .k{font-weight:700} .box.hi .k{color:var(--accent)}
+.def{background:var(--accent-soft);border-radius:10px;padding:12px 15px;border:1px solid var(--accent-line)}
+.steps{display:grid;gap:10px;counter-reset:s}.steps>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps>div::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:700 13px var(--f-body)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px} th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font:700 12.5px var(--f-body);color:var(--muted);background:var(--soft)} tr:last-child td{border-bottom:0}
+.dg{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.dg svg{display:block;width:100%;height:auto;min-width:300px;max-width:700px;margin-inline:auto}
+svg text{font-family:var(--f-body);fill:var(--ink);font-size:14px}
+svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.3} svg .ln{stroke:var(--ink);stroke-width:1.3;fill:none}
+svg .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2} svg .lb{fill:var(--accent);font-size:13px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.ctl button:disabled{opacity:.4;cursor:default}
+.ctl button.act{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.note{background:var(--soft);border-radius:10px;padding:11px 14px;min-height:46px;font-size:15px}
+
+/* quick check */
+.qwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:899px){.qwrap{grid-template-columns:1fr}}
+.qwrap h1{font-size:clamp(22px,3.2vw,29px);line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:right;cursor:pointer;font-size:15.5px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .let{width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;font:700 14px var(--f-body);background:var(--soft)}
+.opt .tg{margin-right:auto;font-size:12.5px;font-weight:600;white-space:nowrap}
+.opt.right{border:2px solid var(--good);background:var(--good-soft)} .opt.right .let{background:var(--good);color:var(--card)} .opt.right .tg{color:var(--good)}
+.opt.wrong{border:2px solid var(--bad);background:var(--bad-soft)} .opt.wrong .let{background:var(--bad);color:var(--card)} .opt.wrong .tg{color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.hint{border:1px dashed var(--line);background:var(--side);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.fb{border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.fb.ok{background:var(--good-soft);border:1px solid var(--good-line)} .fb.no{background:var(--bad-soft);border:1px solid var(--bad-line)}
+.fb .h{font-size:17.5px;font-weight:700} .fb.ok .h{color:var(--good)} .fb.no .h{color:var(--bad)}
+.fb .others{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots span{width:22px;height:8px;border-radius:4px;background:var(--track)}
+.dots span.ok{background:var(--good)} .dots span.no{background:var(--amber-dot)} .dots span.cur{outline:2px solid var(--ink);outline-offset:2px}
+
+/* finish */
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:899px){.fin{grid-template-columns:1fr}}
+.score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.score svg text{font:700 26px var(--f-body);fill:var(--ink)}
+.mast{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px 14px;align-items:center;font-size:14px}
+.mast .b{height:8px;border-radius:4px;background:var(--track);overflow:hidden} .mast .b i{display:block;height:100%;background:var(--accent)} .mast .b i.mid{background:var(--amber-dot)}
+.rev{background:var(--amber-soft);border:1px solid var(--amber-line)} .rev .lbl{color:var(--amber-ink)}
+.rev button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:right;border:0;border-radius:10px;background:var(--card);padding:12px 14px;cursor:pointer}
+
+/* bottom bar */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+@media (min-width:900px){.nav{right:300px;left:0}}
+.btn{height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav .mid{flex:1;text-align:center;font-size:13px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){.nav .btn{flex:1}.nav .btn.primary{flex:1.6}.nav .mid{display:none}}
+@media (prefers-reduced-motion:reduce){.slide.anim{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="pill only-phone" id="openContents" aria-label="فهرس الشرائح"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5h12M3 9h12M3 13.5h8"/></svg></button>
+  <div class="title"><span class="crumb" id="crumb"></span><span class="name" id="lname"></span></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="n" id="pnum"></span></div>
+  <button class="pill" id="themeToggle" aria-label="تبديل المظهر"><span class="wide" id="themeLbl">الوضع الليلي</span><span aria-hidden="true">◐</span></button>
+</header>
+<div class="layout">
+  <div class="side-wrap"><nav class="side" id="side" aria-label="فهرس الدرس"></nav></div>
+  <main class="main"><article class="slide" id="slide" aria-live="polite"></article></main>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="محتويات الدرس">
+  <div class="sheet-h"><h2>محتويات الدرس</h2><button class="pill" id="closeContents">إغلاق</button></div>
+  <div id="sheetBody" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+<div class="nav"><div class="in">
+  <button class="btn" id="prev">→ السابق</button><span class="mid" id="nextName"></span><button class="btn primary" id="next">التالي ←</button>
+</div></div>
+
+<template id="dg-aqsam">
+<div class="dg">
+<svg viewBox="0 0 680 230" role="img" aria-label="أقسام أفعال المقاربة الثلاثة">
+  <rect class="hl" x="235" y="12" width="210" height="44" rx="10"/>
+  <text x="340" y="39" text-anchor="middle" font-weight="700">أفعال المقاربة (11 فعلاً)</text>
+  <path class="ln" d="M340 56 V84 M110 84 H570 M110 84 V106 M340 84 V106 M570 84 V106"/>
+  <rect class="bx" x="20" y="106" width="180" height="106" rx="10"/>
+  <text x="110" y="132" text-anchor="middle" class="lb">1. أفعال المقاربة (3)</text>
+  <text x="110" y="160" text-anchor="middle">كاد · كَرَبَ · أوشك</text>
+  <text x="110" y="190" text-anchor="middle" font-size="12.5" fill="var(--muted)">تدل على قرب وقوع الخبر</text>
+
+  <rect class="bx" x="250" y="106" width="180" height="106" rx="10"/>
+  <text x="340" y="132" text-anchor="middle" class="lb">2. أفعال الرجاء (3)</text>
+  <text x="340" y="160" text-anchor="middle">عسى · حرى · اخلولق</text>
+  <text x="340" y="190" text-anchor="middle" font-size="12.5" fill="var(--muted)">تدل على رجاء وقوع الخبر</text>
+
+  <rect class="bx" x="480" y="106" width="180" height="106" rx="10"/>
+  <text x="570" y="132" text-anchor="middle" class="lb">3. أفعال الشروع (5)</text>
+  <text x="570" y="158" text-anchor="middle">جعل · طفق · أخذ</text>
+  <text x="570" y="180" text-anchor="middle">عَلِقَ · أنشأ</text>
+  <text x="570" y="202" text-anchor="middle" font-size="12.5" fill="var(--muted)">تدل على الشروع في الخبر</text>
+</svg>
+</div>
+</template>
+
+<script>
+(function(){
+'use strict';
+/* ==================== LESSON CONTENT ==================== */
+var LESSON={
+  key:'ibn-aqil-kada-wa-akhawatuha-v1',
+  crumb:'شرح ابن عقيل على ألفية ابن مالك · ج1 ص 321–343',
+  name:'باب أفعال المقاربة (كاد وأخواتها)',
+  sections:['مدخل الباب','حقيقة الباب وأقسامه','اقتران الخبر بأنْ','التصرف والجمود','التمام والنقصان','أحكام خاصة بعسى','تدريبات تطبيقية','الخاتمة'],
+  keyPoints:[
+    'ذكر ابن مالك أحد عشر فعلاً: للمقاربة (كاد، كرب، أوشك)، وللرجاء (عسى، حرى، اخلولق)، وللشروع (جعل، طفق، أخذ، علق، أنشأ).',
+    'كلها أفعال باتفاق إلا «عسى»؛ فالصحيح عند ابن عقيل أنها فعل لاتصال تاء الفاعل بها، ونُقل عن ثعلب وابن السراج حرفيتها.',
+    'تعمل عمل «كان»، لكن خبرها لا يكون إلا فعلاً مضارعاً؛ وندر مجيئه اسماً بعد «عسى» و«كاد» فقط.',
+    'مراتب اقتران الخبر بـ«أن»: يجب مع (حرى، اخلولق)، ويكثر مع (عسى، أوشك)، ويقل مع (كاد، كرب)، ويمتنع مع أفعال الشروع.',
+    'أفعال الباب جامدة إلا «كاد» و«أوشك» فاستُعمل مضارعهما واسم الفاعل منهما (موشك، وكائد استدراكاً على الناظم).',
+    'تختص (عسى، اخلولق، أوشك) بالتمام عند إسنادها إلى «أن والفعل»، وفي نحو «عسى أن يقوم زيد» خلاف الشلوبين مع المبرد والسيرافي والفارسي.',
+    'تختص «عسى» إذا تقدمها اسم بجواز الإضمار (لغة تميم) والتجريد (لغة الحجاز)، ويجوز فتح سينها وكسرها مع ضمير الرفع المتحرك والفتح أشهر.'
+  ],
+  reading:'شرح ابن عقيل على ألفية ابن مالك (تحقيق محمد محيي الدين عبد الحميد)، ج1 ص 321–344، مع مراجعة النواسخ ص 260–278 وعلامات الفعل ص 23–24.'
+};
+
+var S=[
+  // Section 0: مدخل الباب
+  {s:0,t:'شرح ابن عقيل · الأبيات 1–10 من الباب',h:'باب أفعال المقاربة (كاد وأخواتها)',hero:true,
+    idea:'<p>هذا هو القسم الثاني من <b>الأفعال الناسخة للابتداء</b> في ألفية ابن مالك (ص 321–343). ستدرس فيه الأبيات العشرة كاملة، مع شرح ابن عقيل، وشواهده الأحد عشر (84–94)، والخلافات النحوية، واستدراكات ابن عقيل على الناظم، وما يُحتاج إليه من أبواب سابقة في الكتاب.</p>',
+    b:'<div class="grid3"><div class="box hi"><span class="k">10 أبيات</span><span>من الألفية مقسمة موضوعياً</span></div><div class="box hi"><span class="k">11 فعلاً</span><span>مقاربة ورجاء وشروع</span></div><div class="box hi"><span class="k">11 شاهداً</span><span>من الشاهد 84 إلى 94</span></div></div>'},
+
+  {s:0,t:'تمهيد من الأبواب السابقة في الكتاب',h:'أربع قواعد سابقة يبني عليها ابن عقيل هذا الباب',
+    idea:'<p>قبل الدخول في الباب، يحيل ابن عقيل ضمناً إلى أربع مقدمات مقررة في الصفحات السابقة من الكتاب:</p>',
+    b:'<div class="steps"><div><div><b>موضع الباب من النواسخ (ص 261):</b> نواسخ الابتداء قسمان: أفعال (كان وأخواتها، وأفعال المقاربة، وظن وأخواتها)، وحروف (ما وأخواتها، ولا النافية للجنس، وإن وأخواتها).</div></div><div><div><b>عمل «كان وأخواتها» (ص 260–262):</b> تدخل على المبتدأ والخبر فترفع المبتدأ اسماً لها، وتنصب الخبر خبراً لها.</div></div><div><div><b>الفرق بين التام والناقص (ص 278):</b> الفعل <b>التام</b> ما يكتفي بمرفوعه (فاعله)، و<b>الناقص</b> ما لا يكتفي بمرفوعه بل يحتاج معه إلى منصوب (خبره).</div></div><div><div><b>علامة الفعل الماضي (ص 23–24):</b> يتميز الفعل الماضي بقبول <b>تاء الفاعل</b> وتاء التأنيث الساكنة؛ وبهذه العلامة يرد ابن عقيل على من زعم حرفية «عسى».</div></div></div>'},
+
+  // Section 1: حقيقة الباب وأقسامه
+  {s:1,t:'البيت 1 · ص 321',h:'فعلية أفعال الباب والخلاف في «عسى»',
+    idea:'<div class="bayt"><span class="shatr">كَكَانَ كَادَ وَعَسَى لَكِنْ نَدَرْ</span><span class="sep">✦</span><span class="shatr">غَيْرُ مُضَارِعٍ لِهَذَيْنِ خَبَرْ</span></div><p style="margin-top:10px">ذكر ابن مالك من أفعال هذا الباب <b>أحد عشر فعلاً</b>، ولا خلاف بين النحاة في أنها كلها أفعال إلا <b>«عسى»</b>:</p><ul><li><b>قول ثعلب وابن السراج (والكوفيين):</b> نقل الزاهد عن ثعلب أنها <b>حرف</b> ترجٍّ (كـ«لعل»؛ لأنها تدل على معناها ولا تتصرف)، ونُسب ذلك أيضاً إلى ابن السراج.</li><li><b>الصحيح عند ابن عقيل (والبصريين):</b> أنها <b>فعل ماضٍ</b>؛ بدليل اتصال تاء الفاعل وأخواتها بها.</li></ul>',
+    ex:'<p>اتصال ضمائر الرفع المتحركة بـ«عسى» دليل قاطع على فعليتها: <code>عَسَيْتُ</code>، <code>عَسَيْتَ</code>، <code>عَسَيْتِ</code>، <code>عَسَيْتُمَا</code>، <code>عَسَيْتُمْ</code>، <code>عَسَيْتُنَّ</code>، ومنه قوله تعالى: <span class="quran">﴿فَهَلْ عَسَيْتُمْ إِنْ تَوَلَّيْتُمْ أَنْ تُفْسِدُوا فِي الْأَرْضِ﴾</span>.</p><p class="muted" style="margin-top:6px">فائدة من الحاشية (ص 322): ذهب سيبويه إلى أن «عسى» حرف يعمل عمل «إن» إذا اتصل بها ضمير نصب فقط (نحو: عساها، عساك)، وفعل فيما عدا ذلك.</p>'},
+
+  {s:1,t:'تقسيم الأفعال الأحد عشر · ص 322',h:'الأقسام الثلاثة وسبب التسمية',
+    idea:'<p>تُسمّى هذه الأفعال جميعاً <b>«أفعال المقاربة»</b>، وليست كلها للمقاربة في الحقيقة، بل هي ثلاثة أقسام؛ وإنما سُمّيت كلها أفعال المقاربة من باب <b>تسمية الكل باسم البعض</b> (تغليباً).</p>',
+    dg:'aqsam',
+    ex:'<p>مثال المقاربة: <code>كاد زيدٌ يقومُ</code> (قارب القيام). مثال الرجاء: <code>عسى اللهُ أن يرحمَنا</code> (رجاء الرحمة). مثال الشروع/الإنشاء: <code>أنشأ السائقُ يحدو</code> (شرع وبدأ في الحداء).</p>'},
+
+  {s:1,t:'العمل وشرط الخبر · ص 322–325',h:'عملها مثل «كان» واشتراط المضارع في خبرها',
+    idea:'<p>كل أفعال هذا الباب تدخل على المبتدأ والخبر، فترفع المبتدأ <b>اسماً لها</b>، ويكون خبره <b>خبراً لها في موضع نصب</b> (هذا مراد الناظم بقوله: «ككان كاد وعسى»).</p><p style="margin-top:8px">لكنها تفارق «كان» في أن خبرها <b>لا يكون إلا فعلاً مضارعاً</b>، وقد <b>نَدَرَ</b> مجيء الخبر اسماً مفرداً بعد <b>«عسى» و«كاد»</b> خاصة.</p>',
+    b:'<div class="def"><b>استدراك ابن عقيل على الناظم (ص 325):</b> في قول ابن مالك «غير مضارع» <b>إيهام</b>؛ لأن «غير المضارع» يشمل: الاسم، والظرف، والجار والمجرور، والجملة الاسمية، والجملة الفعلية بغير المضارع. والحق أنه لم يندر مجيء هذه كلها، بل الذي ندر هو مجيء الخبر <b>اسماً فقط</b>، وأما البقية فلم يُسمع مجيئها خبراً عن هذين.</div>',
+    ex:'<p>الأصل المطرد: <code>كاد زيدٌ يقومُ</code>، <code>عسى زيدٌ أن يقومَ</code>.</p><p style="margin-top:6px">ومن النادر مجيء الخبر اسماً مفرداً: الشاهدان (84) و(85) في الشريحة التالية.</p>'},
+
+  {s:1,t:'الشاهدان 84 و 85 · ص 323–324',h:'ندرة مجيء الخبر اسماً مفرداً بعد عسى وكاد',
+    idea:'<p>استشهد ابن عقيل ببيتين على ندرة مجيء خبر «عسى» و«كاد» اسماً مفرداً منصوباً:</p>',
+    b:'<div class="grid2"><div class="box"><span class="lbl">الشاهد 84 (عسى)</span><div class="shahid" style="margin-top:6px">أَكْثَرْتَ في العَذْلِ مُلِحّاً دائِماً<br>لا تُكْثِرَنْ إِنِّي عَسِيتُ صائِما</div><p style="margin-top:6px"><b>موضع الشاهد:</b> «عسيت صائماً»؛ فالتاء اسم عسى، و«صائماً» خبرها وهو اسم مفرد، وهو نادر (ومثله المثل: عسى الغوير أبؤساً).</p></div><div class="box"><span class="lbl">الشاهد 85 (كاد) · لتأبط شراً</span><div class="shahid" style="margin-top:6px">فَأُبْتُ إلى فَهْمٍ وما كِدْتُ آئِباً<br>وكم مثلِها فارقتُها وهي تَصْفِرُ</div><p style="margin-top:6px"><b>موضع الشاهد:</b> «وما كدت آئباً»؛ فالتاء اسم كاد، و«آئباً» خبرها وهو اسم مفرد، وهو نادر (وأنكر بعض النحاة الرواية وزعموا أنها: وما كنت آئباً).</p></div></div>'},
+
+  {s:1,t:'اختبار سريع',q:'اعترض ابن عقيل على قول ابن مالك: «لكن ندر غير مضارع لهذين خبر» بأن فيه إيهاماً؛ فما وجه هذا الإيهام؟',
+    o:['أنه يوهم أن خبر عسى وكاد لا يجوز أن يكون فعلاً مضارعاً أصلاً','أنه يوهم أن الظرف والجار والمجرور والجملة الاسمية وردت قليلاً، والصواب أنه لم يندر إلا الاسم المفرد فقط','أنه يوهم أن «عسى» حرف وليست فعلاً','أنه يوهم أن أفعال الشروع يجوز مجيء خبرها اسماً مفرداً'],
+    a:1,
+    why:'عبارة «غير مضارع» عامة تشمل الاسم والظرف والجار والمجرور والجملة الاسمية والفعلية بغير المضارع، والحق أن الذي ندر سماعه هو الاسم فقط (نحو: عسيت صائماً، وما كدت آئباً)، أما غيره فلم يُسمع.',
+    whyNot:{0:'البيت يثبت أن المضارع هو الأصل، وإنما استدرك في «غير مضارع».',2:'خلاف حرفية عسى مذكور قبل ذلك ولا علاقة له بإيهام عبارة «غير مضارع».',3:'البيت قيّد الندرة بـ«لهذين» أي عسى وكاد فقط.'},
+    hint:'تأمّل ماذا يدخل تحت عبارة «غير مضارع» من أنواع الخبر التي دُرست في باب المبتدأ والخبر.'},
+
+  // Section 2: اقتران الخبر بأن
+  {s:2,t:'نظرة جامعة · ص 325–336',h:'مراتب اقتران خبر أفعال الباب بـ«أنْ» المصدرية',
+    idea:'<p>تتوزع أفعال هذا الباب الأحد عشر في اقتران خبرها المضارع بـ«أنْ» المصدرية على <b>أربع مراتب</b> واضحة:</p>',
+    b:'<div class="tbl"><table><thead><tr><th>المرتبة</th><th>الحكم</th><th>الأفعال</th><th>مثال</th></tr></thead><tbody><tr><td><span class="tag good">الأولى</span></td><td><b>يجب الاقتران بـ«أن»</b></td><td>حَرَى، اخْلَوْلَقَ</td><td>حرى زيدٌ أن يقومَ · اخلولقت السماءُ أن تمطرَ</td></tr><tr><td><span class="tag good">الثانية</span></td><td><b>يكثر الاقتران ويقل التجرد</b></td><td>عَسَى، أَوْشَكَ</td><td>عسى الله أن يأتي بالفتح · أوشك أن يملوا</td></tr><tr><td><span class="tag amber">الثالثة</span></td><td><b>يقل الاقتران ويكثر التجرد</b></td><td>كَادَ، كَرَبَ (في الأصح)</td><td>وما كادوا يفعلون · كرب القلب يذوب</td></tr><tr><td><span class="tag bad">الرابعة</span></td><td><b>يمتنع الاقتران (يجب التجرد)</b></td><td>أفعال الشروع كلها (أنشأ، طفق، جعل، أخذ، علق)</td><td>أنشأ السائقُ يحدو · طفق زيدٌ يدعو</td></tr></tbody></table></div>'},
+
+  {s:2,t:'البيت 2 · ص 325–328',h:'حكم خبر «عسى» مع «أنْ»',
+    idea:'<div class="bayt"><span class="shatr">وَكَوْنُهُ بِدُونِ أَنْ بَعْدَ عَسَى</span><span class="sep">✦</span><span class="shatr">نَزْرٌ وَكَادَ الأَمْرُ فِيهِ عُكِسَا</span></div><p style="margin-top:10px">في خبر <b>«عسى»</b>: <b>الكثير</b> اقترانه بـ«أنْ»، و<b>القليل (النزر)</b> تجريده منها. وهذا مذهب <b>سيبويه</b>.</p><ul><li><b>مذهب جمهور البصريين:</b> لا يتجرد خبر «عسى» من «أن» إلا في ضرورة الشعر.</li><li><b>في القرآن الكريم:</b> لم يرد خبر «عسى» إلا مقترناً بـ«أن»: <span class="quran">﴿فَعَسَى اللَّهُ أَنْ يَأْتِيَ بِالْفَتْحِ﴾</span>، <span class="quran">﴿عَسَى رَبُّكُمْ أَنْ يَرْحَمَكُمْ﴾</span>.</li></ul>',
+    ex:'<p><b>شواهد التجرد القليل في الشعر:</b></p><div class="shahid" style="margin-top:8px"><b>(شاهد 86 · هدبة بن خشرم):</b> عسى الكربُ الذي أمسيتُ فيه ✦ يكونُ وراءَه فرجٌ قريبُ</div><div class="shahid" style="margin-top:8px"><b>(شاهد 87):</b> عسى فرجٌ يأتي به اللهُ إنّهُ ✦ له كلَّ يومٍ في خليقتِه أمرُ</div>'},
+
+  {s:2,t:'تابع البيت 2 · ص 328–330',h:'حكم خبر «كاد» مع «أنْ» والرد على الأندلسيين',
+    idea:'<p>الأمر في <b>«كاد»</b> عكس «عسى»: <b>الكثير</b> تجرد خبرها من «أن»، و<b>القليل</b> اقترانه بها.</p><ul><li><b>مذهب الأندلسيين:</b> نصوا على أن اقتران خبر «كاد» بـ«أن» <b>مخصوص بالشعر</b> (ضرورة).</li><li><b>مذهب الناظم وابن عقيل (تبعاً لسيبويه):</b> يقل اقترانه بـ«أن» ولا يختص بالشعر؛ لوروده في النثر الصحيح (الحديث الشريف).</li></ul>',
+    ex:'<p><b>الكثير (التجرد):</b> <span class="quran">﴿فَذَبَحُوهَا وَمَا كَادُوا يَفْعَلُونَ﴾</span>، <span class="quran">﴿مِنْ بَعْدِ مَا كَادَ يَزِيغُ قُلُوبُ فَرِيقٍ مِنْهُمْ﴾</span>.</p><p style="margin-top:8px"><b>القليل (الاقتران في النثر والشعر):</b> قوله ﷺ: «ما كدتُ <b>أن أصلي</b> العصرَ حتى كادت الشمسُ <b>أن تغربَ</b>»، والشاهد (88) لمحمد بن مناذر:</p><div class="shahid" style="margin-top:6px">كادتِ النفسُ أن تفيضَ عليه ✦ إذ غدا حشوَ ريطةٍ وبرودِ</div>'},
+
+  {s:2,t:'البيتان 3 و 4 · ص 330–333',h:'حكم «حرى» و«اخلولق» و«أوشك» مع «أنْ»',
+    idea:'<div class="bayt"><span class="shatr">وَكَعَسَى حَرَى وَلَكِنْ جُعِلاَ</span><span class="sep">✦</span><span class="shatr">خَبَرُهَا حَتْمًا بِأَنْ مُتَّصِلاَ</span><br><span class="shatr">وَأَلْزَمُوا اخْلَوْلَقَ أَنْ مِثْلَ حَرَى</span><span class="sep">✦</span><span class="shatr">وَبَعْدَ أَوْشَكَ انْتِفَا أَنْ نَزُرَا</span></div><ul style="margin-top:10px"><li><b>حَرَى:</b> مثل «عسى» في الدلالة على الرجاء، لكن <b>يجب</b> اقتران خبرها بـ«أن»، ولم يُجرّد لا في شعر ولا في غيره.</li><li><b>اخْلَوْلَقَ:</b> للرجاء كذلك، و<b>تلزم «أن»</b> خبرها مثل «حرى».</li><li><b>أَوْشَكَ:</b> للمقاربة، و<b>الكثير</b> اقتران خبرها بـ«أن»، و<b>يقل</b> حذفها (انتفاؤها نزر).</li></ul>',
+    ex:'<p><b>حرى واخلولق:</b> <code>حرى زيدٌ أن يقومَ</code>، <code>اخلولقت السماءُ أن تمطرَ</code> (من أمثلة سيبويه).</p><div class="shahid" style="margin-top:8px"><b>شاهد 89 (اقتران أوشك - الكثير):</b> ولو سُئل الناسُ الترابَ لأوشكوا ✦ إذا قيل هاتوا أن يملّوا ويمنعوا</div><div class="shahid" style="margin-top:8px"><b>شاهد 90 (تجرد أوشك - القليل · لأمية بن أبي الصلت):</b> يوشكُ من فرَّ من منيتِه ✦ في بعضِ غِرّاتِه يوافقُها</div>'},
+
+  {s:2,t:'البيتان 5 و 6 · ص 333–336',h:'حكم «كرب» وأفعال الشروع مع «أنْ»',
+    idea:'<div class="bayt"><span class="shatr">وَمِثْلُ كَادَ فِي الأَصَحِّ كَرَبَا</span><span class="sep">✦</span><span class="shatr">وَتَرْكُ أَنْ مَعْ ذِي الشُّرُوعِ وَجَبَا</span><br><span class="shatr">كَأَنْشَأَ السَّائِقُ يَحْدُو وَطَفِقْ</span><span class="sep">✦</span><span class="shatr">كَذَا جَعَلْتُ وَأَخَذْتُ وَعَلِقْ</span></div><ul style="margin-top:10px"><li><b>كَرَبَ:</b> لم يذكر سيبويه فيها إلا التجرد من «أن»، وزعم ابن مالك أن <b>الأصح</b> أنها مثل «كاد» (يكثر التجرد ويقل الاقتران؛ لسماع الاقتران). والمشهور فيها <b>فتح الراء</b> (كَرَبَ) ونُقل كسرها (كَرِبَ).</li><li><b>أفعال الشروع (أنشأ، طفق، جعل، أخذ، علق):</b> <b>يجب ترك «أن»</b> معها؛ <b>والعلة:</b> لما بينها وبين «أن» من <b>المنافاة</b>؛ لأن المقصود بأفعال الشروع <b>الحال</b>، و«أن» للاستقبال.</li></ul>',
+    ex:'<div class="shahid"><b>شاهد 91 (تجرد كرب - الكثير):</b> كربَ القلبُ من جواه يذوبُ ✦ حين قال الوشاةُ: هندٌ غضوبُ</div><div class="shahid" style="margin-top:8px"><b>شاهد 92 (اقتران كرب - القليل · لأبي يزيد الأسلمي):</b> سقاها ذوو الأحلامِ سجلاً على الظما ✦ وقد كربتْ أعناقُها أن تقطّعا</div><p style="margin-top:8px"><b>أمثلة الشروع:</b> <code>أنشأ السائق يحدو</code>، <code>طفق زيد يدعو</code>، <code>جعل يتكلم</code>، <code>أخذ ينظم</code>، <code>علق يفعل كذا</code>.</p>'},
+
+  {s:2,t:'أداة تفاعلية · استكشاف الأحكام',h:'قارن أي فعل من أفعال الباب فوراً',
+    idea:'<p>اختر أي فعل من الأزرار أدناه لتعرض دلالته، وحكم اقتران خبره بـ«أنْ»، وموقف سيبويه والناظم، والشاهد المختص به:</p>',
+    b:'<div id="verbExplorer"></div>',after:'verbExplorer'},
+
+  {s:2,t:'اختبار سريع',q:'ما العلة النحوية التي ذكرها ابن عقيل لوجوب تجريد خبر أفعال الشروع من «أنْ» المصدرية؟',
+    o:['لأن أفعال الشروع جامدة لا تتصرف','لأن المقصود بها الحال، و«أن» للاستقبال، فبينهما منافاة','لأن أفعال الشروع لا تعمل عمل «كان» إلا بشروط','لأن «أن» لا تدخل إلا على خبر أفعال الرجاء فقط'],
+    a:1,
+    why:'نصّ ابن عقيل (ص 336): «لا يجوز اقتران خبره بأن لما بينه وبين أن من المنافاة؛ لأن المقصود به الحال وأن للاستقبال».',
+    whyNot:{0:'عسى وحرى واخلولق جامدة أيضاً ومع ذلك يقترن خبرها بأن، فالجمود ليس العلة.',2:'أفعال الشروع تعمل عمل كان بلا شرط نفي ونحوه، وشرطها في الخبر هو المضارع المجرد من أن.',3:'أوشك وكاد وكرب للمقاربة وليست للرجاء، ومع ذلك تقترن بأن كثيراً أو قليلاً.'},
+    hint:'فكّر في الزمن الذي يدل عليه الشروع في الفعل مقابل الزمن الذي تخلص له «أن» المصدرية.'},
+
+  {s:2,t:'اختبار سريع',q:'أيّ العبارات الآتية تمثّل خلاف سيبويه وابن مالك في الفعل «كَرَبَ» تمثيلاً دقيقاً؟',
+    o:['سيبويه أوجب اقتران خبرها بأن، وابن مالك منعه','لم يذكر سيبويه فيها إلا التجرد من «أن»، ورأى ابن مالك أن الأصح أنها مثل «كاد» فيكثر التجرد ويقل الاقتران','سيبويه أجاز الاقتران قليلاً، وابن مالك أوجب التجرد','اتفق سيبويه وابن مالك على وجوب اقترانها بأن مثل حرى'],
+    a:1,
+    why:'قال ابن عقيل (ص 334): «لم يذكر سيبويه في كرب إلا تجرد خبرها من أن، وزعم المصنف أن الأصح خلافه، وهو أنها مثل كاد فيكون الكثير تجريد خبرها من أن ويقل اقترانه بها» واستشهد ببيت أبي يزيد الأسلمي (شاهد 92).',
+    whyNot:{0:'العكس تماماً؛ سيبويه لم يذكر فيها إلا التجرد.',2:'هذا عكس المذهبين؛ سيبويه هو من لم يذكر إلا التجرد.',3:'الوجوب خاص بحرى واخلولق فقط.'},
+    hint:'تذكّر مطلع البيت الخامس: «ومثل كاد في الأصح كربا».'},
+
+  // Section 3: التصرف والجمود
+  {s:3,t:'البيت 7 · ص 336–337',h:'التصرف والجمود في أفعال الباب والرد على الأصمعي',
+    idea:'<div class="bayt"><span class="shatr">وَاسْتَعْمَلُوا مُضَارِعًا لِأَوْشَكَا</span><span class="sep">✦</span><span class="shatr">وَكَادَ لاَ غَيْرُ وَزَادُوا مُوشِكَا</span></div><p style="margin-top:10px">الأصل في أفعال هذا الباب أنها <b>لا تتصرف (جامدة على صيغة الماضي)</b> إلا <b>«كاد» و«أوشك»</b>؛ فقد استُعمل منهما <b>المضارع</b>.</p><ul><li><b>زعم الأصمعي (وأبو علي في الحاشية):</b> زعم أنه لم يُستعمل من «أوشك» إلا المضارع (يوشك) ولم يُستعمل الماضي (أوشك).</li><li><b>ردّ ابن عقيل:</b> «وليس بجيد؛ بل قد حكى الخليل استعمال الماضي، وقد ورد في الشعر (لأوشكوا). نعم، الكثير فيها استعمال المضارع وقلّ استعمال الماضي».</li></ul>',
+    ex:'<p><b>مضارع كاد:</b> <span class="quran">﴿يَكَادُونَ يَسْطُونَ﴾</span>.</p><p style="margin-top:6px"><b>مضارع أوشك (الكثير):</b> <code>يوشكُ من فرَّ من منيتِه...</code> (شاهد 90).</p><p style="margin-top:6px"><b>ماضي أوشك (القليل، رداً على الأصمعي):</b> <code>ولو سئل الناس التراب لأوشكوا...</code> (شاهد 89).</p>'},
+
+  {s:3,t:'استدراكات ابن عقيل · ص 337–340',h:'اسم الفاعل (موشك وكائد) وتصرف غيرهما',
+    idea:'<p>بعد ذكر الناظم استعمال اسم الفاعل من «أوشك» (<code>مُوشِك</code>)، استدرك ابن عقيل عليه <b>استدراكين مهمين</b>:</p><ol><li><b>اسم الفاعل من «كاد»:</b> تخصيص الناظم «أوشك» بقوله «وزادوا موشكا» قد يُشعر أنه لم يُستعمل اسم الفاعل من «كاد»، وليس كذلك؛ بل ورد <b>«كائد»</b> في الشعر، وقد ذكره ابن مالك نفسه في غير الألفية.</li><li><b>تصرف غير «كاد» و«أوشك»:</b> أفهم كلام الناظم أن غيرهما لم يرد منه مضارع ولا اسم فاعل، وقد حكى غيره خلاف ذلك:<ul><li><b>صاحب الإنصاف (ابن الأنباري):</b> حكى <code>عسى يَعْسي فهو عاسٍ</code>.</li><li><b>الجوهري:</b> حكى مضارع <code>طَفِقَ</code>.</li><li><b>الكسائي:</b> حكى مضارع <code>جَعَلَ</code>.</li></ul></li></ol>',
+    ex:'<div class="shahid"><b>شاهد 93 (موشك · لأبي سهم الهذلي):</b> فَمُوشِكَةٌ أرضُنا أن تعودَ ✦ خلافَ الأنيسِ وحوشاً يبابا</div><div class="shahid" style="margin-top:8px"><b>شاهد 94 (كائد · لكثير عزة):</b> أموتُ أسى يومَ الرجامِ وإنني ✦ يقيناً لرهنٌ بالذي أنا كائدُ</div><p class="muted" style="margin-top:6px">تنبيه من الحاشية (ص 339): قيل إن الصواب في رواية بيت كثير «كابد» بالباء من المكابدة، فعلى هذه الرواية لا شاهد فيه.</p>'},
+
+  {s:3,t:'اختبار سريع',q:'كيف ردّ ابن عقيل على زعم الأصمعي أن «أوشك» لم تُستعمل بلفظ الماضي؟',
+    o:['سلم له بأن الماضي لم يرد أصلاً في كلام العرب','بيّن أن الخليل حكى استعمال الماضي وورد في الشعر («لأوشكوا»)، وإن كان الكثير فيها المضارع','أثبت أن الماضي فيها أكثر استعمالاً من المضارع','قال إن «أوشك» اسم فعل لا ماضي له ولا مضارع'],
+    a:1,
+    why:'رد ابن عقيل (ص 337): «وليس بجيد؛ بل قد حكى الخليل استعمال الماضي، وقد ورد في الشعر كقوله: ولو سئل الناس التراب لأوشكوا... نعم، الكثير فيها استعمال المضارع وقل استعمال الماضي».',
+    whyNot:{0:'بل ردّه وخطّأه بالنقل عن الخليل وبالشاهد الشعري.',2:'العكس: نصّ ابن عقيل على أن الكثير فيها المضارع والقليل الماضي.',3:'هي فعل متصرف تصرفاً ناقصاً (ماضٍ ومضارع واسم فاعل).'},
+    hint:'تذكّر الشاهد رقم 89: «ولو سئل الناس التراب لأوشكوا».'},
+
+  // Section 4: التمام والنقصان
+  {s:4,t:'البيت 8 · ص 340',h:'اختصاص «عسى، اخلولق، أوشك» بالتمام والنقصان',
+    idea:'<div class="bayt"><span class="shatr">بَعْدَ عَسَى اخْلَوْلَقَ أَوْشَكَ قَدْ يَرِدْ</span><span class="sep">✦</span><span class="shatr">غِنًى بِأَنْ يَفْعَلَ عَنْ ثَانٍ فُقِدْ</span></div><p style="margin-top:10px">اختصت هذه الأفعال الثلاثة (<b>عسى، اخلولق، أوشك</b>) من بين سائر الباب بأنها تستعمل <b>ناقصة</b> (لها اسم وخبر)، وتستعمل <b>تامة</b>.</p><div class="def" style="margin-top:8px"><b>ضابط التمام هنا:</b> أن تُسند مباشرة إلى «أن والفعل»، فيكون المصدر المؤول في موضع رفع <b>فاعلاً</b> لها، وتستغني به عن المنصوب (الثاني الذي هو الخبر).</div>',
+    ex:'<p>أمثلة التمام (إذا لم يلِ الفعلَ بعد «أن» اسمٌ ظاهر يصح رفعه به): <code>عسى أن يقومَ</code>، <code>اخلولقَ أن يأتيَ</code>، <code>أوشكَ أن يفعلَ</code>.</p><p style="margin-top:6px">في هذه الأمثلة: «أن والفعل» في محل رفع فاعل، ولا تحتاج الأفعال إلى خبر منصوب.</p>'},
+
+  {s:4,t:'المسألة الدقيقة · ص 340–341',h:'الخلاف في نحو: «عسى أن يقومَ زيدٌ»',
+    idea:'<p>إذا ولي الفعلَ الذي بعد «أن» <b>اسمٌ ظاهر يصح رفعه به</b> (نحو: <code>عسى أن يقومَ زيدٌ</code>)، اختلف النحاة في إعرابه على مذهبين:</p><div class="grid2" style="margin-top:8px"><div class="box"><span class="k">1. مذهب الأستاذ أبي علي الشلوبين</span><p><b>يجب</b> أن يكون الظاهر («زيد») فاعلاً للفعل بعد «أن» («يقوم»)، و«أن وما بعدها» فاعل لعسى فهي <b>تامة</b> لا خبر لها.</p></div><div class="box hi"><span class="k">2. مذهب المبرد والسيرافي والفارسي</span><p>يجوز وجه الشلوبين (التمام)، ويجوز <b>وجه آخر (النقصان)</b>: أن يكون الظاهر («زيد») <b>اسم عسى مؤخراً</b>، و«أن يقوم» <b>خبرها مقدماً</b>، وفاعل «يقوم» ضمير يعود على اسم عسى؛ وجاز عوده على متأخر لفظاً لأنه <b>مقدم في النية (الرتبة)</b>.</p></div></div>'},
+
+  {s:4,t:'مشغّل تفاعلي خطوة بخطوة · ص 341',h:'ثمرة الخلاف بين الشلوبين والجمهور في التثنية والجمع والتأنيث',
+    idea:'<p>تتبّع خطوة بخطوة كيف يظهر أثر هذا الخلاف النحوي في صورة الجملة عند التثنية والجمع والتأنيث:</p>',
+    b:'<div id="shalubinPlayer"></div>',after:'shalubinPlayer',
+    steps:[
+      {show:'<b>الجملة الأصلية (المفرد المذكر):</b> <code>عسى أن يقومَ زيدٌ</code>',why:'في المفرد المذكر لا يظهر فرق في اللفظ بين المذهبين، وإنما يختلف التقدير الإعرابي فقط.'},
+      {show:'<b>على مذهب الشلوبين (التمام فقط):</b> <code>عسى أن يقومَ الزيدانِ</code> · <code>عسى أن يقومَ الزيدونَ</code> · <code>عسى أن تقومَ الهنداتُ</code>',why:'لأن الظاهر («الزيدان/الزيدون/الهندات») فاعل للفعل «يقوم»، والفعل يُفرَد إذا رفع اسماً ظاهراً بعده فلا يُلحق به ضمير.'},
+      {show:'<b>على مذهب المبرد والسيرافي والفارسي (الوجه الثاني: النقصان):</b> <code>عسى أن يقوما الزيدانِ</code> · <code>عسى أن يقوموا الزيدونَ</code> · <code>عسى أن يقمنَ الهنداتُ</code>',why:'لأن الظاهر مرفوع بـ«عسى» (اسمها المؤخر) لا بالفعل، فوجب إلحاق ضمير الفاعل بالفعل («الألف/الواو/النون») عائداً على اسم عسى المقدم في النية!'}
+    ]},
+
+  {s:4,t:'اختبار سريع',q:'كيف نُعرب جملة: «عسى أن يقوموا الزيدونَ» وعلى أيّ مذهب تصحّ؟',
+    o:['تصح على مذهب الشلوبين فقط، و«الزيدون» فاعل ليقوموا','تصح على مذهب المبرد والسيرافي والفارسي (بوجه النقصان)؛ فـ«الزيدون» اسم عسى مؤخر، و«أن يقوموا» خبرها مقدم','لا تصح على أي مذهب نحوي لأن «عسى» لا تدخل على الجمع','تصح على لغة الحجاز فقط و«أن يقوموا» فاعل عسى'],
+    a:1,
+    why:'وجود واو الجماعة في «يقوموا» يدل على أن الفاعل ضمير وليس «الزيدون»، فيتعيّن كون «الزيدون» اسم عسى مؤخراً و«أن يقوموا» خبرها مقدماً (مذهب المبرد والسيرافي والفارسي).',
+    whyNot:{0:'الشلوبين يوجب إفراد الفعل: «عسى أن يقومَ الزيدون» لأن الظاهر عنده هو الفاعل.',2:'بل صححها المبرد والسيرافي والفارسي وأثبتها ابن عقيل في شرحه.',3:'مسألة لغة الحجاز وتميم تأتي إذا تقدم الاسم على عسى (الزيدون عسى أن يقوموا)، لا هنا.'},
+    hint:'انظر إلى واو الجماعة المتصلة بالفعل «يقوموا»: ما دامت موجودة، فمن الذي رفع «الزيدون»؟'},
+
+  // Section 5: أحكام خاصة بعسى
+  {s:5,t:'البيت 9 · ص 341–342',h:'تقدّم الاسم على «عسى»: لغة تميم ولغة الحجاز',
+    idea:'<div class="bayt"><span class="shatr">وَجَرِّدَنْ عَسَى أَوِ ارْفَعْ مُضْمَرَا</span><span class="sep">✦</span><span class="shatr">بِهَا إِذَا اسْمٌ قَبْلَهَا قَدْ ذُكِرَا</span></div><p style="margin-top:10px">اختصت <b>«عسى»</b> من بين سائر أفعال الباب بأنها إذا تقدم عليها اسمٌ (نحو: <code>زيدٌ عسى أن يقومَ</code>) جاز فيها وجهان:</p><ul><li><b>لغة تميم (الإضمار / النقصان):</b> يُضمر في «عسى» ضمير يعود على الاسم السابق (هو اسمها)، و«أن يقوم» في موضع نصب خبرها.</li><li><b>لغة الحجاز (التجريد / التمام):</b> تُجرّد «عسى» عن الضمير، و«أن يقوم» في موضع رفع فاعلها.</li></ul><div class="def" style="margin-top:8px"><b>حكم غير «عسى» من أفعال الباب:</b> <b>يجب الإضمار فيه</b> ولا يجوز التجريد؛ فتقول: <code>الزيدانِ جَعَلا ينظمانِ</code>، ولا يجوز: <code>الزيدانِ جَعَلَ ينظمانِ</code>.</div>'},
+
+  {s:5,t:'مشغّل تفاعلي خطوة بخطوة · ص 342',h:'تطبيق لغتي تميم والحجاز في التثنية والجمع والتأنيث',
+    idea:'<p>تتبّع الفرق اللفظي والإعرابي بين لغة تميم ولغة الحجاز في الأمثلة الخمسة التي ساقها ابن عقيل:</p>',
+    b:'<div id="tamimPlayer"></div>',after:'tamimPlayer',
+    steps:[
+      {show:'<b>1. المفرد المؤنث:</b> تميم: <code>هندٌ عَسَتْ أن تقومَ</code> · الحجاز: <code>هندٌ عسى أن تقومَ</code>',why:'على لغة تميم لحقتها تاء التأنيث لوجود ضمير مستتر يعود على هند؛ وعلى لغة الحجاز جُرّدت لأن الفاعل هو المصدر المؤول (أن تقوم) وهو مذكر التأويل.'},
+      {show:'<b>2. المثنى المذكر:</b> تميم: <code>الزيدانِ عَسَيَا أن يقوما</code> · الحجاز: <code>الزيدانِ عسى أن يقوما</code>',why:'عند تميم: ألف الاثنين اسم عسى، و«أن يقوما» خبرها. وعند الحجاز: لا ضمير في عسى، و«أن يقوما» فاعلها (والجملة خبر المبتدأ).'},
+      {show:'<b>3. جمع المذكر:</b> تميم: <code>الزيدونَ عَسَوْا أن يقوموا</code> · الحجاز: <code>الزيدونَ عسى أن يقوموا</code>',why:'عند تميم تتصل واو الجماعة بعسى (اسمها)، وعند الحجاز تبقى عسى بصيغة الإفراد مجردة من الضمير.'},
+      {show:'<b>4. المثنى المؤنث وجمع المؤنث:</b> تميم: <code>الهندانِ عَسَتَا أن تقوما</code> / <code>الهنداتُ عَسَيْنَ أن يقمنَ</code> · الحجاز: <code>الهندانِ عسى أن تقوما</code> / <code>الهنداتُ عسى أن يقمنَ</code>',why:'القاعدة مطردة في جميع الصور: تميم تضمر (عسى ناقصة)، والحجاز تجرّد (عسى تامة).'}
+    ]},
+
+  {s:5,t:'البيت 10 · ص 342–343',h:'حكم سين «عسى» مع ضمائر الرفع المتحركة',
+    idea:'<div class="bayt"><span class="shatr">وَالْفَتْحَ وَالْكَسْرَ أَجِزْ فِي السِّينِ مِنْ</span><span class="sep">✦</span><span class="shatr">نَحْوِ عَسَيْتُ وَانْتِقَا الْفَتْحِ زُكِنْ</span></div><p style="margin-top:10px">إذا اتصل بـ«عسى» ضمير موضوع للرفع متحرك، وهو ثلاثة أنواع:</p><ul><li><b>ضمير المتكلم:</b> <code>عسيتُ</code>.</li><li><b>ضمير المخاطب:</b> <code>عسيتَ، عسيتِ، عسيتما، عسيتم، عسيتن</code>.</li><li><b>نون النسوة (للغائبات):</b> <code>عسينَ</code>.</li></ul><p style="margin-top:8px">جاز في سينها وجهان: <b>الفتح</b> (<code>عَسَيْتُ</code>) و<b>الكسر</b> (<code>عَسِيتُ</code>)، <b>والفتح أشهر</b> (معنى «انتقا الفتح زُكِن»: أي اختيار الفتح عُلِم).</p>',
+    ex:'<p><b>الشاهد القرآني في القراءات:</b> قوله تعالى: <span class="quran">﴿فَهَلْ عَسَيْتُمْ إِنْ تَوَلَّيْتُمْ﴾</span>؛ قرأ <b>نافع</b> بكسر السين (<code>عَسِيتُمْ</code>)، وقرأ <b>الباقون</b> بفتحها (<code>عَسَيْتُمْ</code>).</p>'},
+
+  {s:5,t:'اختبار سريع',q:'أيّ الجمل الآتية غير صحيحة نحوياً عند ابن عقيل؟',
+    o:['الزيدونَ عسى أن يقوموا','الهنداتُ عَسِينَ أن يقمنَ (بكسر السين)','الزيدانِ جَعَلَ ينظمانِ','اخلولقت السماءُ أن تمطرَ'],
+    a:2,
+    why:'التجريد من الضمير عند تقدم الاسم خاص بـ«عسى» وحدها (على لغة الحجاز)؛ أما غير «عسى» من أفعال الباب فيجب الإضمار فيه، فلا يقال «الزيدان جعل ينظمان»، بل يجب «الزيدان جعلا ينظمان».',
+    whyNot:{0:'صحيحة على لغة الحجاز (تجريد عسى عن الضمير).',1:'صحيحة على لغة تميم (إضمار نون النسوة) مع جواز كسر السين.',3:'صحيحة تماماً وهي من أمثلة سيبويه (اقتران خبر اخلولق بأن واجب).'},
+    hint:'تذكّر ما اختصت به «عسى» من دون سائر أفعال الباب عند تقدم الاسم عليها.'},
+
+  // Section 6: تدريبات تطبيقية
+  {s:6,t:'التمرين 1 · إعراب وتوجيه',h:'حلّل الجملتين الآتيتين على وفق شرح ابن عقيل',
+    idea:'<p>جرّب الإجابة على ورقة أولاً، ثم اضغط <b>التالي</b> للتحقق من الحل النموذجي:</p>',
+    b:'<ol><li>أعرب قوله تعالى: <span class="quran">﴿فَهَلْ عَسَيْتُمْ إِنْ تَوَلَّيْتُمْ أَنْ تُفْسِدُوا فِي الْأَرْضِ﴾</span>، وبيّن الشاهد الصوتي (القرائي) والدليل النحوي فيه.</li><li>وجّه جملة: <code>عسى أن يكتبَ الطالبانِ</code> وجملة: <code>عسى أن يكتبا الطالبانِ</code> على مذهب الشلوبين ومذهب المبرد والسيرافي والفارسي.</li></ol><p class="muted" style="margin-top:8px">فكّر في: علامة الفعل الماضي، قراءة نافع، وحكم التمام والنقصان.</p>'},
+
+  {s:6,t:'التمرين 1 · الحل النموذجي',h:'الحل المفصّل للتمرين الأول',
+    b:'<div class="steps"><div><div><b>في الآية الكريمة:</b><ul><li><b>الدليل النحوي:</b> اتصال تاء الفاعل (<code>عسيتم</code>) دليل قاطع على أن «عسى» <b>فعل ماضٍ</b> لا حرف (رداً على ثعلب وابن السراج).</li><li><b>القراءة:</b> قرأ <b>نافع</b> بكسر السين (عَسِيتُمْ)، وقرأ <b>الباقون</b> بفتحها (عَسَيْتُمْ) والفتح أشهر.</li><li><b>الإعراب:</b> <code>عسيتم</code> فعل ماضٍ ناقص، والتاء اسمه والميم للجمع؛ و<code>أن تفسدوا</code> مصدر مؤول في محل نصب خبر «عسى» (واقترانه بأن هو الكثير، ولم يرد في القرآن غيره).</li></ul></div></div><div><div><b>في مسألة الطالبَين:</b><ul><li><code>عسى أن يكتبَ الطالبانِ</code>: تصح على <b>المذهبين</b>؛ فعند الشلوبين (وهو الوجه الوحيد عنده) «الطالبان» فاعل «يكتب»، و«أن يكتب الطالبان» فاعل «عسى» فهي <b>تامة</b>.</li><li><code>عسى أن يكتبا الطالبانِ</code>: تصح على مذهب <b>المبرد والسيرافي والفارسي</b> فقط؛ فـ«الطالبان» اسم عسى مؤخر، و«أن يكتبا» خبرها مقدم، وألف الاثنين فاعل «يكتبا» يعود على متأخر لفظاً مقدم في النية.</li></ul></div></div></div>'},
+
+  {s:6,t:'التمرين 2 · تصويب وتطبيق شامل',h:'صوّب الخطأ إن وُجد، واذكر العلة أو المذهب',
+    idea:'<p>تأمّل الجمل الأربع الآتية، وميّز الصحيح من الخطأ أو القليل النادر، ثم اضغط <b>التالي</b> للحل:</p>',
+    b:'<ol><li><code>حرى المطرُ ينزلُ.</code></li><li><code>أخذَ الطالبُ أن يقرأَ الدرسَ.</code></li><li><code>الهنداتُ عسى أن ينجحنَ.</code></li><li><code>الطالبانِ طَفِقَ يدرسانِ.</code></li></ol>'},
+
+  {s:6,t:'التمرين 2 · الحل النموذجي',h:'الحل المفصّل للتمرين الثاني',
+    b:'<div class="steps"><div><div><code>حرى المطرُ ينزلُ</code> — <b>خطأ</b>؛ لأن «حرى» يجب اقتران خبرها بـ«أن» ولم يُسمع تجريده لا في شعر ولا في غيره. <b>الصواب:</b> <code>حرى المطرُ أن ينزلَ</code>.</div></div><div><div><code>أخذَ الطالبُ أن يقرأَ الدرسَ</code> — <b>خطأ</b>؛ لأن «أخذ» من أفعال الشروع فيجب تجريد خبرها من «أن» للمنافاة بين الحال والاستقبال. <b>الصواب:</b> <code>أخذَ الطالبُ يقرأُ الدرسَ</code>.</div></div><div><div><code>الهنداتُ عسى أن ينجحنَ</code> — <b>صحيح على لغة الحجاز</b> (تجريد «عسى» من الضمير فتكون تامة و«أن ينجحن» فاعلها). وعلى <b>لغة تميم</b> يقال: <code>الهنداتُ عَسَيْنَ (أو عَسِينَ) أن ينجحنَ</code>.</div></div><div><div><code>الطالبانِ طَفِقَ يدرسانِ</code> — <b>خطأ</b>؛ لأن تجريد الفعل من الضمير عند تقدم الاسم خاص بـ«عسى» وحدها، أما غيرها فيجب الإضمار فيه. <b>الصواب:</b> <code>الطالبانِ طَفِقَا يدرسانِ</code>.</div></div></div>'},
+
+  // Section 7: الخاتمة
+  {s:7,t:'الخاتمة',finish:true}
+];
+
+var VERBS=[
+  {n:'كاد',g:'مقاربة',an:'يقل اقترانه بأن ويكثر تجرده',tas:'ماضٍ ومضارع (يكاد) واسم فاعل (كائد - استدراكاً)',tam:'ناقصة فقط',sh:'﴿وَمَا كَادُوا يَفْعَلُونَ﴾ / شاهد 85 و88 و94'},
+  {n:'كَرَبَ',g:'مقاربة',an:'يقل اقترانه بأن ويكثر تجرده (الأصح، ولم يذكر سيبويه إلا التجرد)',tas:'جامدة (ماضٍ فقط)',tam:'ناقصة فقط',sh:'شاهد 91 (يذوب) وشاهد 92 (أن تقطعا) — فتح الراء أشهر'},
+  {n:'أوشك',g:'مقاربة',an:'يكثر اقترانه بأن ويقل تجرده',tas:'ماضٍ ومضارع (يوشك وهو الأكثر) واسم فاعل (موشك)',tam:'تامة وناقصة',sh:'شاهد 89 (لأوشكوا أن يملوا) وشاهد 90 و93'},
+  {n:'عسى',g:'رجاء',an:'يكثر اقترانه بأن ويقل تجرده (وفي القرآن مقترن دائماً)',tas:'جامدة (وحكى صاحب الإنصاف يعسي فهو عاس)',tam:'تامة وناقصة + لغتا تميم والحجاز',sh:'﴿فَعَسَى اللَّهُ أَنْ يَأْتِيَ بِالْفَتْحِ﴾ / شاهد 84 و86 و87'},
+  {n:'حرى',g:'رجاء',an:'يجب اقترانه بأن دائماً',tas:'جامدة (ماضٍ فقط)',tam:'ناقصة فقط',sh:'حرى زيدٌ أن يقومَ'},
+  {n:'اخلولق',g:'رجاء',an:'يجب اقترانه بأن دائماً',tas:'جامدة (ماضٍ فقط)',tam:'تامة وناقصة',sh:'اخلولقت السماءُ أن تمطرَ (من أمثلة سيبويه)'},
+  {n:'أفعال الشروع',g:'شروع / إنشاء',an:'يمتنع اقترانه بأن (يجب التجرد للمنافاة بين الحال والاستقبال)',tas:'جامدة (وحكى الجوهري مضارع طفق والكسائي مضارع جعل)',tam:'ناقصة في هذا الباب',sh:'أنشأ السائق يحدو · طفق · جعل · أخذ · علق'}
+];
+
+var AFTER={
+  shalubinPlayer:function(s){stepPlayer(document.getElementById('shalubinPlayer'),s.steps)},
+  tamimPlayer:function(s){stepPlayer(document.getElementById('tamimPlayer'),s.steps)},
+  verbExplorer:function(){
+    var host=document.getElementById('verbExplorer'),cur=0;
+    function draw(){
+      var v=VERBS[cur];
+      var btns=VERBS.map(function(x,idx){return '<button class="'+(idx===cur?'act':'')+'" data-v="'+idx+'">'+x.n+'</button>'}).join('');
+      host.innerHTML='<div class="ctl" style="margin-bottom:12px">'+btns+'</div>'+
+        '<div class="card"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:20px;font-family:var(--f-head)">'+v.n+'</b><span class="tag good">'+v.g+'</span></div>'+
+        '<div class="grid2"><div class="box"><span class="lbl">اقتران الخبر بـ«أن»</span><span>'+v.an+'</span></div><div class="box"><span class="lbl">التصرف والجمود</span><span>'+v.tas+'</span></div><div class="box"><span class="lbl">التمام والنقصان</span><span>'+v.tam+'</span></div><div class="box"><span class="lbl">الشاهد / المثال</span><span>'+v.sh+'</span></div></div></div>';
+      host.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){cur=+b.dataset.v;draw()}});
+    }
+    draw();
+  }
+};
+/* ============================================================================ */
+
+function stepPlayer(host,steps){
+  var k=0;host.innerHTML='<div class="box" data-body></div><p class="note" data-why></p><div class="ctl"><button data-a="back">→ خطوة سابقة</button><button data-a="step" class="act">الخطوة التالية ←</button><button data-a="reset">إعادة</button><span class="muted" data-n></span></div>';
+  var body=host.querySelector('[data-body]'),why=host.querySelector('[data-why]'),n=host.querySelector('[data-n]');
+  function draw(){var h='';for(var j=0;j<=k;j++){var st=steps[j];h+='<div style="padding:6px 0;border-bottom:'+(j<k?'1px solid var(--line)':'0')+'">'+(typeof st.show==='function'?st.show(j):st.show)+'</div>'}
+    body.innerHTML=h;why.innerHTML=steps[k].why||'';n.textContent='الخطوة '+(k+1)+' من '+steps.length;
+    host.querySelector('[data-a=back]').disabled=k===0;host.querySelector('[data-a=step]').disabled=k===steps.length-1}
+  host.querySelector('[data-a=back]').onclick=function(){if(k>0){k--;draw()}};
+  host.querySelector('[data-a=step]').onclick=function(){if(k<steps.length-1){k++;draw()}};
+  host.querySelector('[data-a=reset]').onclick=function(){k=0;draw()};draw();
+}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plain(h){return String(h||'').replace(/<[^>]*>/g,' ')}
+var store={get:function(k,d){try{var v=localStorage.getItem(LESSON.key+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(LESSON.key+':'+k,JSON.stringify(v))}catch(e){}}};
+
+var $=function(id){return document.getElementById(id)};
+var slideEl=$('slide'),side=$('side'),sheet=$('sheet'),sheetBody=$('sheetBody');
+var answers=store.get('ans',{}),seen=store.get('seen',{}),marked=store.get('marked',{});
+var i=store.get('pos',0);if(!(i>=0&&i<S.length))i=0;
+var query='',filter='all';
+var checks=S.map(function(s,k){return s.q?k:-1}).filter(function(k){return k>=0});
+$('crumb').textContent=LESSON.crumb;$('lname').textContent=LESSON.name;
+function title(s){return s.q?(s.t||'اختبار سريع'):s.finish?'الخاتمة':(s.h||s.t)}
+
+// theme toggle
+var theme=store.get('theme','auto');
+function applyTheme(){
+  if(theme==='dark'||theme==='light')document.documentElement.setAttribute('data-theme',theme);
+  else document.documentElement.removeAttribute('data-theme');
+  $('themeLbl').textContent=theme==='dark'?'الوضع النهاري':'الوضع الليلي';
+}
+applyTheme();
+$('themeToggle').onclick=function(){theme=theme==='dark'?'light':'dark';store.set('theme',theme);applyTheme()};
+
+function outline(withChips){
+  var q=query.toLowerCase(),cur=S[i].s,h='';
+  h+='<label class="lbl" for="find'+(withChips?'2':'')+'">ابحث في هذا الدرس</label><div class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="find'+(withChips?'2':'')+'" placeholder="ابحث عن بيت، شاهد، قاعدة..." value="'+esc(query)+'"></div>';
+  if(withChips){var nUnseen=S.filter(function(s,k){return !seen[k]}).length,nM=Object.keys(marked).length;
+    h+='<div class="chips">'+[['all','الكل'],['unseen','لم يُقرأ · '+nUnseen],['checks','اختبارات · '+checks.length],['marked','مميّز · '+nM]].map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(filter===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>'}
+  var any=false;
+  LESSON.sections.forEach(function(name,si){
+    var idx=S.map(function(s,k){return s.s===si?k:-1}).filter(function(k){return k>=0});
+    var vis=idx.filter(function(k){var s=S[k];
+      if(filter==='unseen'&&seen[k])return false;if(filter==='checks'&&!s.q)return false;if(filter==='marked'&&!marked[k])return false;
+      return !q||(title(s)+' '+plain(s.idea)+' '+plain(s.b)+' '+plain(s.ex)+' '+(s.q||'')+' '+(s.o||[]).join(' ')).toLowerCase().indexOf(q)>=0});
+    if(!vis.length)return;any=true;
+    var done=idx.filter(function(k){return seen[k]}).length,open=si===cur||q||filter!=='all';
+    var icon=done===idx.length?'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="var(--accent-soft)"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" fill="none" stroke="var(--accent)" stroke-width="1.8"/></svg>':
+      '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--line)" stroke-width="2"/>'+(done?'<circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="'+(47.1*done/idx.length).toFixed(1)+' 47.1" transform="rotate(-90 9 9)"/>':'')+'</svg>';
+    h+='<div class="sec'+(si===cur?' cur':'')+'"><button class="sec-h" data-go="'+idx[0]+'">'+icon+'<span>'+esc(name)+'</span><span class="c">'+done+'/'+idx.length+'</span></button>';
+    if(open)vis.forEach(function(k){var s=S[k];h+='<button class="item" data-go="'+k+'" aria-current="'+(k===i)+'">'+(seen[k]&&k!==i?'<span class="seen" aria-hidden="true"></span>':'')+'<span>'+esc(plain(title(s)))+'</span>'+(s.q?'<span class="t">اختبار</span>':marked[k]?'<span class="t">مميّز</span>':'')+'</button>'});
+    h+='</div>';
+  });
+  if(!any)h+='<p class="empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>';
+  var mk=Object.keys(marked).map(Number).sort(function(a,b){return a-b});
+  if(mk.length&&!withChips)h+='<div class="marked"><span class="lbl">مميّز للمراجعة</span>'+mk.map(function(k){return '<button data-go="'+k+'">'+esc(plain(title(S[k])))+'</button>'}).join('')+'</div>';
+  return h;
+}
+function bindOutline(host,isSheet){
+  host.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(isSheet)closeSheet();go(+b.dataset.go)})});
+  host.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.f;drawSheet()})});
+  var inp=host.querySelector('input');inp.addEventListener('input',function(){query=inp.value;var pos=inp.selectionStart;isSheet?drawSheet():drawSide();var n=host.querySelector('input');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+}
+function drawSide(){side.innerHTML=outline(false);bindOutline(side,false)}
+function drawSheet(){sheetBody.innerHTML=outline(true);bindOutline(sheetBody,true)}
+function openSheet(){filter='all';drawSheet();sheet.hidden=false;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
+$('openContents').onclick=openSheet;$('closeContents').onclick=closeSheet;
+
+function markBtn(){return '<button class="pill" id="markBtn" aria-pressed="'+!!marked[i]+'"><svg width="14" height="14" viewBox="0 0 14 14" fill="'+(marked[i]?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 1.5h8v11l-4-3-4 3z"/></svg>'+(marked[i]?'مميّز للمراجعة':'تمييز للمراجعة')+'</button>'}
+function bindMark(){var m=$('markBtn');if(m)m.onclick=function(){if(marked[i])delete marked[i];else marked[i]=1;store.set('marked',marked);render()}}
+function dotsHTML(){return '<div class="dots" aria-label="تقدم الاختبارات السريعة">'+checks.map(function(k){var c=k in answers?(answers[k]===S[k].a?'ok':'no'):'';return '<span class="'+c+(k===i?' cur':'')+'"></span>'}).join('')+'</div>'}
+
+var AR_LETS=['أ','ب','ج','د'];
+function renderCheck(s){
+  var n=checks.indexOf(i)+1,ans=i in answers?answers[i]:null;
+  var h='<div class="slide-top"><span class="eyebrow amber">اختبار سريع '+n+' من '+checks.length+' · '+esc(LESSON.sections[s.s])+'</span>'+dotsHTML()+'</div><div class="qwrap"><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><h1>'+s.q+'</h1><div class="opts" role="group" aria-label="خيارات الإجابة">';
+  s.o.forEach(function(o,j){var cls=ans===null?'':j===s.a?' right':j===ans?' wrong':'';var tg=ans===null?'':j===s.a?'الإجابة الصحيحة':j===ans?'اختيارك':'';
+    h+='<button class="opt'+cls+'" data-j="'+j+'"'+(ans!==null?' disabled':'')+'><span class="let">'+AR_LETS[j]+'</span><span>'+o+'</span><span class="tg">'+tg+'</span></button>'});
+  h+='</div>'+(ans===null?'<p class="muted" style="font-size:14px">اختر إجابة لعرض التعليل النحوي.</p>':'')+'</div><aside aria-live="polite" style="display:flex;flex-direction:column;gap:12px;min-width:0">';
+  if(ans===null)h+=s.hint?'<div class="hint"><span class="lbl">تلميح</span><p>'+s.hint+'</p></div>':'';
+  else{var ok=ans===s.a,wn=s.whyNot||{};
+    h+='<div class="fb '+(ok?'ok':'no')+'"><span class="h">'+(ok?'أحسنت! إجابة صحيحة.':'إجابة غير دقيقة. الصواب هو ('+AR_LETS[s.a]+').')+'</span><p>'+s.why+'</p>';
+    var others=Object.keys(wn).filter(function(k){return +k!==s.a});
+    if(others.length)h+='<div class="others"><span class="lbl">لماذا أخطأت الخيارات الأخرى؟</span>'+others.map(function(k){return '<span style="font-size:14px"><b>('+AR_LETS[+k]+')</b> '+wn[k]+'</span>'}).join('')+'</div>';
+    h+='</div><div class="ctl"><button id="retry">أعد المحاولة</button>'+markBtn()+'<button id="cont" class="act" style="margin-right:auto">متابعة ←</button></div>'}
+  h+='</aside></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answers[i]=+b.dataset.j;store.set('ans',answers);render()}});
+  if($('retry'))$('retry').onclick=function(){delete answers[i];store.set('ans',answers);render()};
+  if($('cont'))$('cont').onclick=function(){go(i+1)};
+  bindMark();
+}
+function renderFinish(s){
+  var got=checks.filter(function(k){return answers[k]===S[k].a}).length,tot=checks.length,C=2*Math.PI*56;
+  var missed=checks.filter(function(k){return k in answers&&answers[k]!==S[k].a}),mk=Object.keys(marked).map(Number).filter(function(k){return missed.indexOf(k)<0}),items=missed.concat(mk).sort(function(a,b){return a-b});
+  var h='<div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">تمّ الباب بحمد الله</span><h1 class="hero">'+(tot&&got===tot?'أصبتَ في جميع الاختبارات!':'أحسنت! إليك ملخص ما يستحق المراجعة.')+'</h1></div><div class="fin"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  h+='<div class="card score"><svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="'+got+' من '+tot+' إجابات صحيحة"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--track)" stroke-width="12"/><circle cx="66" cy="66" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="'+(got?'round':'butt')+'" stroke-dasharray="'+(tot?C*got/tot:0).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 66 66)"/><text x="66" y="75" text-anchor="middle">'+got+'/'+tot+'</text></svg><div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:200px"><span style="font-size:19px;font-weight:700">'+got+' من '+tot+' اختبارات صحيحة</span><span class="muted">'+(items.length?items.length+' مواضع للمراجعة.':'لا توجد مواضع معلّقة للمراجعة.')+'</span><div class="ctl">'+(items.length?'<button id="revAll" class="act">راجع '+items.length+' مواضع</button>':'')+'<button id="restart">ابدأ من جديد</button></div></div></div>';
+  var rows='';LESSON.sections.forEach(function(name,si){var c=checks.filter(function(k){return S[k].s===si});if(!c.length)return;var g=c.filter(function(k){return answers[k]===S[k].a}).length;
+    rows+='<span>'+esc(name)+'</span><div class="b"><i class="'+(g<c.length?'mid':'')+'" style="width:'+(100*g/c.length)+'%"></i></div><span class="mono muted" style="font-size:13px">'+g+'/'+c.length+'</span>'});
+  if(rows)h+='<div class="card"><span class="lbl">الإتقان حسب القسم</span><div class="mast">'+rows+'</div></div>';
+  h+='</div><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  if(items.length)h+='<div class="card rev"><span class="lbl">راجعها قبل الامتحان</span>'+items.map(function(k){var s=S[k];return '<button data-go="'+k+'"><span style="font-weight:600">'+(s.q||plain(title(s)))+'</span>'+(s.q&&k in answers&&answers[k]!==s.a?'<span class="muted" style="font-size:14px">اخترتَ: '+s.o[answers[k]]+' · الصواب: <b style="color:var(--accent)">'+s.o[s.a]+'</b></span>':'<span style="font-size:13px;color:var(--amber-ink)">مميّز للمراجعة</span>')+'</button>'}).join('')+'</div>';
+  h+='<div class="card"><span class="lbl">خلاصة الباب للمراجعة السريعة</span><ul>'+LESSON.keyPoints.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>'+(LESSON.reading?'<span class="muted" style="font-size:13.5px;margin-top:6px">المصدر: '+LESSON.reading+'</span>':'')+'</div></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+  if($('revAll'))$('revAll').onclick=function(){go(items[0])};
+  $('restart').onclick=function(){answers={};seen={};store.set('ans',{});store.set('seen',{});go(0)};
+}
+function renderSlide(s){
+  var dg='';if(s.dg){var t=document.getElementById('dg-'+s.dg);if(t)dg=t.innerHTML}
+  var h='<div class="slide-top"><span class="eyebrow">'+(s.t||'')+'</span>'+(s.hero?'':markBtn())+'</div><h1'+(s.hero?' class="hero"':'')+'>'+(s.h||'')+'</h1>';
+  if(s.idea)h+='<section class="card" aria-label="الشرح والقاعدة">'+(s.hero?'':'<span class="lbl">القاعدة والشرح</span>')+'<div class="body">'+s.idea+'</div></section>';
+  if(s.b||dg)h+=(s.b||'')+dg;
+  if(s.ex)h+='<section class="card ex-card" aria-label="الأمثلة والشواهد"><span class="lbl">الأمثلة والشواهد</span><div class="body" style="font-size:16px">'+s.ex+'</div></section>';
+  slideEl.innerHTML=h;bindMark();
+  if(s.after&&AFTER[s.after])AFTER[s.after](s);
+}
+function render(){
+  var s=S[i];seen[i]=1;store.set('seen',seen);store.set('pos',i);
+  slideEl.className='slide anim';
+  if(s.q)renderCheck(s);else if(s.finish)renderFinish(s);else renderSlide(s);
+  $('pbar').style.width=(100*(i+1)/S.length)+'%';$('pnum').textContent=(i+1)+' / '+S.length;
+  $('prev').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=i===S.length-2?'إتمام الدرس ←':'التالي ←';
+  $('nextName').textContent=i<S.length-1?'التالي: '+plain(title(S[i+1])):'';
+  drawSide();if(!sheet.hidden)drawSheet();
+  var cur=side.querySelector('[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest'});
+}
+function go(k){if(k<0||k>=S.length)return;i=k;render();window.scrollTo({top:0})}
+$('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='Escape'&&!sheet.hidden)closeSheet();if(e.key==='ArrowLeft')go(i+1);if(e.key==='ArrowRight')go(i-1)});
+render();
+})();
+</script>
+</body>
+</html>
