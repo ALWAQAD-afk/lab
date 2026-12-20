@@ -18,6 +18,8 @@ lab/
     └── ibn-aqil-af-al-muqaraba/ ← شرح ابن عقيل · باب أفعال المقاربة
 ```
 
+ملفات مستقلة في الجذر: `اختبار-أركان-الحج-الشافعي.html` — اختبار تفاعلي في فقه الحج (شافعي).
+
 مشروع مرتبط: `soft-skills/` + `soft-skills-quiz/`، و`seerah-rajee-qada/` + `seerah-rajee-qada-quiz/`.
 
 ## 🌐 GitHub Pages
