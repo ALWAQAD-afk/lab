@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسائل في الفقه المقارن — الدرس التفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F5F6F3; --side:#FBFBFA; --card:#FFFFFF; --soft:#F1F2EF; --ink:#1D2320; --muted:#5E6862; --line:#DFE3DD; --line2:#EEF0EC;
+  --accent:#1E6B62; --accent-ink:#FFFFFF; --accent-soft:#E3EFEC; --accent-line:#9FC3BC; --ar-bg:#F7FBFA;
+  --amber:#A8661B; --amber-dot:#D9A35B; --amber-soft:#FBF4EA; --amber-line:#EBD6B8; --amber-ink:#8A5414;
+  --good:#2F7A4B; --good-soft:#E4F2E9; --good-line:#BFDCC9; --bad:#B0432F; --bad-soft:#F8E4DF; --bad-line:#EBC7BC; --track:#E6EAE4;
+  --f-head:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-body:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121614; --side:#161B19; --card:#1B211F; --soft:#222927; --ink:#E6ECE9; --muted:#9BA7A1; --line:#2E3733; --line2:#262E2B;
+  --accent:#6CC3B6; --accent-ink:#0E1513; --accent-soft:#1E3632; --accent-line:#2F5D56; --ar-bg:#18282A;
+  --amber:#E0A458; --amber-dot:#C78B3E; --amber-soft:#2C2418; --amber-line:#4A3A22; --amber-ink:#E8B676;
+  --good:#6CCB92; --good-soft:#1A3326; --good-line:#2E5A41; --bad:#EE8C78; --bad-soft:#3A221D; --bad-line:#5E342B; --track:#2A322F; color-scheme:dark }}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body)}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0} ul,ol{margin:0;padding-right:22px} li+li{margin-top:6px} b{font-weight:700}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}
+pre.code{margin:0;font:14px/1.6 var(--f-mono);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left}
+pre.code .hl{display:block;background:var(--accent-soft);margin:0 -14px;padding:0 14px;box-shadow:inset 3px 0 var(--accent)}
+.mono{font-family:var(--f-mono)} .muted{color:var(--muted)}
+.lbl{font:600 12px/1.4 var(--f-body);color:var(--muted)}
+.eyebrow{font:600 12px/1.4 var(--f-body);color:var(--accent)}
+.eyebrow.amber{color:var(--amber)}
+
+.top{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.top .title{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.top .title .crumb{font:500 12px var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .title .name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:10px}
+.prog .bar{width:150px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog .n{font:500 13px var(--f-mono);color:var(--muted);white-space:nowrap}
+.pill{height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.only-phone{display:none}
+@media (max-width:899px){
+  .top{flex-wrap:wrap;gap:10px}
+  .prog{order:5;width:100%} .prog .bar{flex:1;width:auto}
+  .only-phone{display:inline-flex} .pill .wide{display:none}
+}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 66px)}
+@media (max-width:899px){.layout{grid-template-columns:1fr}}
+.side{padding:18px 14px 110px;display:flex;flex-direction:column;gap:12px}
+.side-wrap{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;background:var(--side);border-left:1px solid var(--line)}
+@media (max-width:899px){.side-wrap{display:none}}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.search input{border:0;outline:none;background:transparent;width:100%;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.sec{border-radius:10px}
+.sec.cur{background:var(--card);border:1px solid var(--line)}
+.sec-h{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:14px;font-weight:600}
+.sec-h .c{margin-right:auto;font:500 12px var(--f-mono);color:var(--muted)}
+.item{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 38px 4px 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:13px;color:var(--muted);border-radius:6px}
+.item:hover{color:var(--ink)}
+.item[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.item .t{margin-right:auto;font-size:11px;color:var(--amber);white-space:nowrap}
+.item .seen{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;margin-right:-14px;margin-left:8px}
+.marked{border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-line);padding:12px;display:flex;flex-direction:column;gap:4px}
+.marked .lbl{color:var(--amber-ink)}
+.marked button{border:0;background:none;text-align:right;padding:6px 0;cursor:pointer;color:var(--ink);font-size:13px}
+.empty{font-size:13px;color:var(--muted);padding:6px 10px}
+
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between}
+.sheet-h h2{font:700 22px var(--f-head)}
+
+.main{padding:32px clamp(16px,4vw,52px) 120px;display:flex;justify-content:center;min-width:0}
+.slide{width:100%;max-width:820px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.slide.anim{animation:in .25s ease-out} @keyframes in{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slide h1{font:700 clamp(26px,4vw,38px)/1.25 var(--f-head)}
+.slide h1.hero{font-size:clamp(32px,5.5vw,48px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .body{font-size:17px;line-height:1.75}
+.card .body p+p{margin-top:8px}
+.ex-card .lbl{color:var(--amber)}
+.grid2,.grid3{display:grid;gap:12px} .grid2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.box.hi{background:var(--accent-soft)} .box .k{font-weight:700} .box.hi .k{color:var(--accent)}
+.def{background:var(--accent-soft);border-radius:10px;padding:14px 16px;font-size:16px}
+.steps{display:grid;gap:10px;counter-reset:s}.steps>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps>div::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:700 13px var(--f-body)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px} th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font:600 12px var(--f-body);color:var(--muted);background:var(--soft)} tr:last-child td{border-bottom:0}
+.dg{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.dg svg{display:block;width:100%;height:auto;min-width:300px;max-width:680px;margin-inline:auto}
+svg text{font-family:var(--f-body);fill:var(--ink);font-size:14px}
+svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.3} svg .ln{stroke:var(--ink);stroke-width:1.3;fill:none}
+svg .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2} svg .lb{fill:var(--accent);font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.ctl button:disabled{opacity:.4;cursor:default}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;min-height:46px;font-size:15px}
+
+.qwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:899px){.qwrap{grid-template-columns:1fr}}
+.qwrap h1{font-size:clamp(22px,3.2vw,28px);line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:right;cursor:pointer;font-size:16px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .let{width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;font:700 14px var(--f-body);background:var(--soft)}
+.opt .tg{margin-right:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.opt.right{border:2px solid var(--good);background:var(--good-soft)} .opt.right .let{background:var(--good);color:var(--card)} .opt.right .tg{color:var(--good)}
+.opt.wrong{border:2px solid var(--bad);background:var(--bad-soft)} .opt.wrong .let{background:var(--bad);color:var(--card)} .opt.wrong .tg{color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.hint{border:1px dashed var(--line);background:var(--side);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.fb{border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.fb.ok{background:var(--good-soft);border:1px solid var(--good-line)} .fb.no{background:var(--bad-soft);border:1px solid var(--bad-line)}
+.fb .h{font-size:18px;font-weight:700} .fb.ok .h{color:var(--good)} .fb.no .h{color:var(--bad)}
+.fb .others{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:899px){.fin{grid-template-columns:1fr}}
+.score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.score svg text{font:700 26px var(--f-body);fill:var(--ink)}
+.mast{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px 14px;align-items:center;font-size:14px}
+.mast .b{height:8px;border-radius:4px;background:var(--track);overflow:hidden} .mast .b i{display:block;height:100%;background:var(--accent)} .mast .b i.mid{background:var(--amber-dot)}
+.rev{background:var(--amber-soft);border:1px solid var(--amber-line)} .rev .lbl{color:var(--amber-ink)}
+.rev button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:right;border:0;border-radius:10px;background:var(--card);padding:12px 14px;cursor:pointer}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+@media (min-width:900px){.nav{right:300px}}
+.btn{height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav .mid{flex:1;text-align:center;font-size:13px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){.nav .btn{flex:1}.nav .btn.primary{flex:1.6}.nav .mid{display:none}}
+@media (prefers-reduced-motion:reduce){.slide.anim{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="pill only-phone" id="openContents" aria-label="الفهرس"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5h12M3 9h12M3 13.5h8"/></svg></button>
+  <div class="title"><span class="crumb" id="crumb"></span><span class="name" id="lname"></span></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="n" id="pnum"></span></div>
+</header>
+<div class="layout">
+  <div class="side-wrap"><nav class="side" id="side" aria-label="فهرس الدرس"></nav></div>
+  <main class="main"><article class="slide" id="slide" aria-live="polite"></article></main>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="محتويات الدرس">
+  <div class="sheet-h"><h2>محتويات الدرس</h2><button class="pill" id="closeContents">إغلاق</button></div>
+  <div id="sheetBody" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+<div class="nav"><div class="in">
+  <button class="btn" id="prev">→ السابق</button><span class="mid" id="nextName"></span><button class="btn primary" id="next">التالي ←</button>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+/* ==================== LESSON CONTENT ==================== */
+var LESSON = {"key": "fiqh-muqaran-lesson-v1", "crumb": "الفقه المقارن · المقدمة والمسائل 1–3 (ص 5–118)", "name": "مسائل في الفقه المقارن — الدرس التفاعلي", "sections": ["البداية", "المقدمة: الفقه المقارن والاختلاف", "المسألة 1: النية في الطهارة", "المسألة 2: الجمع في السفر", "المسألة 3: قصر الصلاة في السفر", "النهاية"], "keyPoints": ["الفقه المقارن يبحث في مسائل الاختلاف الفروعية عبر 6 خطوات منهجية تنتهي بالترجيح المبني على الدليل لا على التعصب.", "الاختلاف في الفروع ثلاثة أنواع: اختلاف تنوع مقبول، واختلاف مذموم لأربعة أسباب، واختلاف سائغ مقبول له أربعة شروط وثمانية أسباب علمية.", "في النية في الوضوء والغسل: أوجبها الجمهور، ولم يوجبها الحنفية ومن وافقهم؛ وفي التيمم أوجبها الجمهور وأبو حنيفة وصاحباه، وخالف زفر والأوزاعي.", "في الجمع في السفر: أجازه الجمهور ومنعه الحنفية؛ والأفضل المحافظة على الأوقات خروجًا من الخلاف، مع أن الجزم بالمنع دونه مفاوز وعقبات.", "في قصر الصلاة في السفر: الراجح أنه رخصة لا واجب، ويُقصر في كل ما يُعدّ سفرًا عرفًا (قُدّر اليوم بنحو 80 كم)، ويبدأ بعد مفارقة العمران، ولا يشرع لسفر المعصية، ويستمر القصر ما لم ينوِ المسافر الاستيطان."], "reading": "مسائل في الفقه المقارن، د. عمر الأشقر، د. ماجد أبو رخية، د. محمد شبير، د. عبد الناصر أبو البصل (دار النفائس، الأردن)، ص 5–118."};
+var S = [{"s": 0, "t": "الدرس التفاعلي الشامل", "h": "مسائل في الفقه المقارن", "hero": true, "idea": "<p>يغطي هذا الدرس التفاعلي <b>المقدمة</b> و<b>المسائل الثلاث الأولى</b> من كتاب «مسائل في الفقه المقارن» (ص 5–118): المدخل إلى علم الفقه المقارن وأسباب الاختلاف، والنية في الوضوء والغسل والتيمم، والجمع بين الصلاتين في السفر، وقصر الصلاة في السفر.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">المقدمة (ص 5–48)</span><span>التعريف، الموضوع، الخطوات الست، الثمرات، أنواع الاختلاف وأسبابه الثمانية، وكتب العلم.</span></div><div class=\"box\"><span class=\"k\">المسألة 1 (ص 49–67)</span><span>النية في الوضوء والغسل والتيمم: أقوال العلماء وأدلتهم ومناقشاتها.</span></div><div class=\"box\"><span class=\"k\">المسألة 2 (ص 69–77)</span><span>الجمع بين الصلاتين في السفر: أسباب الخلاف، الأدلة، الجمع الصوري، والراجح.</span></div><div class=\"box\"><span class=\"k\">المسألة 3 (ص 79–118)</span><span>قصر الصلاة في السفر: الحكم، المسافة، موضع الابتداء، سفر المعصية، ومدة الإقامة.</span></div></div>"}, {"s": 1, "t": "المبحث الأول · التعريف", "h": "معنى الفقه لغةً واصطلاحًا والفرق بينه وبين الشريعة", "idea": "<p><b>الفقه لغةً:</b> الفهم، ومنه قوله تعالى: ﴿وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي﴾. وكان يُطلق في الصدر الأول على علم الدين كله، وسُمّي علم العقيدة <b>«الفقه الأكبر»</b>.</p><p><b>الفقه اصطلاحًا</b> (عند السبكي والآمدي): «العلم بالأحكام الشرعية العملية المكتسب من أدلتها التفصيلية».</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>وجه المقارنة</th><th>الشريعة</th><th>الفقه</th></tr></thead><tbody><tr><td><b>الحقيقة</b></td><td>الأحكام المنزّلة في الكتاب والسنة.</td><td>فهم الفقهاء لنصوص الشريعة واستنباطهم منها.</td></tr><tr><td><b>الصواب والخطأ</b></td><td>صواب محض لا يعتريه خطأ ولا نقص.</td><td>اجتهاد بشري يحتمل الصواب والخطأ.</td></tr></tbody></table></div>", "ex": "<p><b>مسائل الاتفاق:</b> منها <b>قطعية</b> (كوجوب الصلاة والزكاة والصيام والحج وحرمة الخمر والميتة والدم)، ومنها <b>ظنية</b> أجمع العلماء عليها (كحرمة الجمع بين المرأة وعمتها وخالتها، والمسح على الخفين، ورجم الزاني المحصن).</p>"}, {"s": 1, "t": "المبحث الثاني · الموضوع والمنهج", "h": "موضوع الفقه المقارن وخطوات البحث الست", "idea": "<p>موضوع الفقه المقارن هو <b>مسائل الاختلاف</b> بين الفقهاء. وهذه التسمية جديدة لعلم قديم سُمّي عند المتقدمين «علم الخلاف» أو «اختلاف الفقهاء». وقد أشار الشنقيطي في «أضواء البيان» عند قصة ملكة سبأ إلى أصل مقارنة الأقوال وبيان الراجح.</p>", "b": "<div class=\"card\"><span class=\"lbl\">تتبّع خطوات البحث المقارن الست خطوة بخطوة</span><div id=\"sp-research\"></div></div>", "after": "spResearch"}, {"s": 1, "t": "المبحث الثالث · الثمرات", "h": "الثمرات الخمس لدراسة الفقه المقارن", "idea": "<p>تُثمر دراسة الفقه المقارن خمس فوائد كبرى، أبرزها بناء <b>الملكة الفقهية</b> وتحرير الدارس من التعصب المذهبي الذي يقف عند تقليد مذهب واحد دون نظر في الأدلة.</p>", "b": "<div class=\"steps\"><div><span><b>تأصيل الملكة الفقهية:</b> فهم طرق الاستدلال ومناقشة الأدلة (كما قرر النووي في «المجموع»). وعقّب المؤلف على مقولة «اختلافهم في الفروع رحمة» بأنها ليست صحيحة على إطلاقها.</span></div><div><span><b>الخروج من التعصب المذهبي:</b> إظهار أن لكل إمام دليلًا ووجهًا، فينشأ الإنصاف والاحترام.</span></div><div><span><b>سبر غور الخلاف:</b> تمييز الخلاف الحقيقي من الخلاف اللفظي أو الصوري.</span></div><div><span><b>الرد على شبهات المستشرقين:</b> دحض زعم استمداد الفقه الإسلامي من الشريعة اليهودية أو القانون الروماني.</span></div><div><span><b>التعرف على التراث الفقهي:</b> الوقوف على فقه الصحابة والتابعين والأئمة المتبوعين.</span></div></div>"}, {"s": 1, "t": "المبحث الرابع · الاختلاف", "h": "أنواع الاختلاف الثلاثة: التنوع والمذموم والسائغ", "idea": "<p><b>الاختلاف لغةً:</b> ضد الاتفاق، وذكر الفيروزآبادي أن الخلاف أعم من الضد. <b>واصطلاحًا</b> (عند الفيومي): ذهاب كل واحد إلى خلاف ما ذهب إليه الآخر.</p>", "b": "<div class=\"grid3\"><div class=\"box hi\"><span class=\"k\">1. اختلاف التنوع (المقبول)</span><span>تتعدد فيه الصور وكلها مشروع صحيح.</span></div><div class=\"box\"><span class=\"k\">2. الاختلاف المذموم</span><span>ينشأ عن الجهل وتتبع الرخص الشاذة، أو البغي والظلم، أو الهوى واتباع الظن، أو مخالفة المنهج النبوي (الدهلوي).</span></div><div class=\"box hi\"><span class=\"k\">3. الاختلاف السائغ المقبول</span><span>اجتهاد في الفروع بشروط أربعة: أهل الفقه، في الفروع بلا نص قطعي، قصد الحق، وبذل أقصى الجهد.</span></div></div>", "ex": "<p><b>أمثلة اختلاف التنوع (ابن تيمية):</b> أنساك الحج، وصيغ الأذان والإقامة، والبسملة، وقنوت الفجر، وتكبيرات العيد، والتشهدات، وأدعية الاستفتاح؛ ويُراعى فيها <b>ائتلاف القلوب</b> كما في ترك النبي ﷺ نقض الكعبة. <b>وأمثلة تتبع الرخص:</b> قول الأوزاعي «من أخذ بنوادر العلماء خرج من الإسلام»، وقصة إسماعيل القاضي مع الخليفة المعتضد.</p>"}, {"s": 1, "t": "سؤال سريع 1", "q": "ما الشروط الأربعة التي تجعل الاختلاف الفقهي «اختلافًا سائغًا مقبولًا»؟", "o": ["أن يكون في العقائد، ومن أي مسلم، مع اتباع الأيسر، دون نظر في النصوص.", "أن يصدر من أهل الفقه، في الفروع التي لا نص قطعي فيها، مع قصد الحق، وبذل أقصى الجهد.", "أن يكون بين المذاهب الأربعة فقط، مع اتفاقهم على القياس وترك أخبار الآحاد.", "أن يكون في مسائل الإجماع القطعية، مع وجود مصلحة زمنية راجحة."], "a": 1, "why": "الاختلاف السائغ ينضبط بأربعة شروط: صدوره من أهل الفقه والعلم، وكونه في الفروع التي ليس فيها نص قطعي، وقصد الحق والإنصاف، وبذل أقصى الجهد في البحث.", "whyNot": {"0": "العقائد والأصول لا تقبل الاختلاف السائغ، واتباع الأيسر بلا دليل تتبع للرخص.", "2": "الاختلاف السائغ يشمل فقهاء الصحابة والتابعين والمجتهدين ولا يُقصر على ترك الآحاد.", "3": "المسائل القطعية المجمع عليها لا يدخلها الاجتهاد ولا الخلاف السائغ."}, "hint": "استحضر من يصدر منه الاجتهاد، ومجاله، ونيته، ومقدار وسعه."}, {"s": 1, "t": "أسباب الاختلاف السائغ (1–4)", "h": "التفاوت في الفهم والحصيلة واللغة والمصادر", "idea": "<p>يرجع الاختلاف السائغ إلى <b>ثمانية أسباب علمية</b>؛ تتعلق الأربعة الأولى بملَكة المجتهد، واطلاعه على النصوص، وعلوم اللغة، وحجية المصادر التبعية.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>السبب</th><th>الشواهد والأمثلة من الكتاب</th></tr></thead><tbody><tr><td><b>1. التفاوت في العقل والفهم</b></td><td>آية الرعد، حديث الغيث، داود وسليمان، ابن عمر والنخلة، أبو هريرة والصفق بالأسواق، الحمر الأهلية، الكلالة بين أبي بكر وعمر، استنباط علي أقل الحمل (6 أشهر) بدلالة الإشارة، وتقسيم ابن القيم للدلالة إلى حقيقية وإضافية.</td></tr><tr><td><b>2. التفاوت في الحصيلة العلمية</b></td><td>5 أمثلة: من أصبح جنبًا (أبو هريرة)، نقض الشعر في الغسل (ابن عمرو)، توقيت المسح (عمر)، لمس النساء والقبلة وتوقف الشافعي في معبد بن نباتة، والقلتين عند الشافعية ومالك؛ ويدخل فيه الوهم والسهو.</td></tr><tr><td><b>3. علوم اللغة العربية</b></td><td>تفاوت الفقهاء في دقائق النحو والتصريف والبلاغة وأساليب العرب.</td></tr><tr><td><b>4. الاختلاف في حجية المصادر</b></td><td>المرسل، والقياس، والإجماع، والعرف، والمصالح المرسلة، والاستحسان، وشرع من قبلنا.</td></tr></tbody></table></div>"}, {"s": 1, "t": "أسباب الاختلاف السائغ (5)", "h": "الاختلاف في شروط العمل بالحديث الصحيح", "idea": "<p>قد يصح الحديث سندًا عند الجميع، لكن يختلف الفقهاء في العمل به لاختلاف شروطهم الزائدة في قبول خبر الواحد.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">شروط الحنفية الثلاثة</span><ul><li><b>ألا يخالف الراوي ما رواه:</b> كأبي هريرة في حديث ولوغ الكلب (روى سبعًا وأفتى بثلاث).</li><li><b>ألا يعمّ به البلوى:</b> كرفع اليدين عند الركوع والرفع منه.</li><li><b>ألا يخالف القياس والأصول إذا كان الراوي غير فقيه:</b> كحديث الناقة المصرّاة لمخالفته قاعدتَي «الخراج بالضمان» و«تضمين المثلي بمثله والقيمي بقيمته».</li></ul></div><div class=\"box\"><span class=\"k\">شرط المالكية</span><ul><li><b>ألا يخالف عمل أهل المدينة:</b> قدّم مالك عمل أهل المدينة على خبر الواحد؛ ومن أمثلته ترك العمل بحديث <b>خيار المجلس</b> لمخالفته عمل أهل المدينة.</li></ul></div></div>"}, {"s": 1, "t": "أسباب الاختلاف السائغ (6–7)", "h": "القواعد الأصولية العشر والقراءات القرآنية", "idea": "<p>يُعدّ الاختلاف في <b>القواعد الأصولية</b> أوسع أبواب الخلاف في دلالات الألفاظ، ويلحق به اختلاف <b>القراءات القرآنية</b>.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>القاعدة الأصولية</th><th>المثال التطبيقي في الكتاب</th></tr></thead><tbody><tr><td><b>المشترك اللفظي</b></td><td>«القروء»: الطهر عند الشافعية والمالكية، والحيض عند الحنفية والحنابلة.</td></tr><tr><td><b>دلالة الأمر والنهي</b></td><td>«أولم ولو بشاة» (الأمر)، ولبس المعصفرين (النهي).</td></tr><tr><td><b>المطلق والمقيد</b></td><td>اتحاد الحكم والسبب، أو اتحاد الحكم واختلاف السبب («رقبة الظهار» و«أم الزوجة»).</td></tr><tr><td><b>الحقيقة والمجاز / تخصيص العام بالآحاد</b></td><td>«أو لامستم النساء» (اللمس باليد أم الجماع)، والتسمية على الذبيحة.</td></tr><tr><td><b>عموم المقتضى / فحوى الخطاب / الاستثناء</b></td><td>الكلام في الصلاة خطأً، وكفارة اليمين الغموس، ورجوع الاستثناء في آية القذف.</td></tr><tr><td><b>مفهوم المخالفة (الشرط والعدد)</b></td><td>نكاح الأمة (الشرط)، وخيار الشرط في 3 أيام (العدد).</td></tr></tbody></table></div>", "ex": "<p><b>القراءات القرآنية (السبب 7):</b> قراءة ﴿وَأَرْجُلَكُمْ﴾ بالنصب عطفًا على الوجوه والأيدي (غسل الرجلين)، وقراءتها بالخفض عطفًا على الرؤوس أو للجوار؛ وحملها أهل السنة على المسح على الخفين أو الغسل.</p>"}, {"s": 1, "t": "أسباب الاختلاف السائغ (8)", "h": "تعارض الأدلة وترتيب طرق دفعه بين الجمهور والحنفية", "idea": "<p>إذا تعارض دليلان في الظاهر، اتفق الأصوليون على أربع طرق لدفع التعارض (الجمع، الترجيح، النسخ، الإسقاط)، لكنهم اختلفوا في <b>ترتيب البدء</b> بها.</p>", "b": "<div class=\"card\"><span class=\"lbl\">قارن خطوة بخطوة بين منهج الجمهور ومنهج الحنفية</span><div id=\"sp-conflict\"></div></div>", "ex": "<p><b>مثال تطبيقي:</b> قراءة الفاتحة خلف الإمام؛ ظاهر قوله تعالى ﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا﴾ يعارض قوله ﷺ «لا صلاة لمن لم يقرأ بفاتحة الكتاب»، فاختلفوا في الجمع والترجيح بينهما.</p>", "after": "spConflict"}, {"s": 1, "t": "المبحث الخامس · المصادر", "h": "أبرز 15 كتابًا تراثيًا و4 مؤلفات معاصرة في الفقه المقارن", "idea": "<p>صنّف العلماء عبر القرون مؤلفات جامعة في الفقه المقارن؛ رصد الكتاب <b>15 مصنفًا تراثيًا</b> و<b>4 مؤلفات معاصرة</b>.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>الكتاب والمؤلف</th><th>أبرز ما يميزه في الكتاب</th></tr></thead><tbody><tr><td><b>اختلاف العلماء</b> (المروزي) · <b>اختلاف الفقهاء</b> (الطبري) · <b>الإشراف</b> (ابن المنذر)</td><td>من أقدم المصنفات في حكاية مذاهب الصحابة والتابعين والأئمة.</td></tr><tr><td><b>تأسيس النظر</b> (الدبوسي)</td><td>حصر أصول الخلاف في <b>8 أقسام</b>.</td></tr><tr><td><b>الحاوي الكبير</b> (الماوردي) · <b>المحلى</b> (ابن حزم) · <b>المعونة</b> (الشيرازي)</td><td>الحاوي في <b>19 مجلدًا</b>؛ والمحلى موسوعة ظاهرية ناقدة.</td></tr><tr><td><b>حلية العلماء / المستظهري</b> (الشاشي القفال) · <b>طريقة الخلاف</b> (الأسمندي)</td><td>من كتب الخلاف العالي والتأصيل الجدلي.</td></tr><tr><td><b>الإفصاح</b> (ابن هبيرة)</td><td>قيل إنه أنفق على إخراجه <b>113 ألف دينار</b>.</td></tr><tr><td><b>بداية المجتهد</b> (ابن رشد) · <b>المغني</b> (ابن قدامة)</td><td>بداية المجتهد يعنى بأسباب الخلاف، والمغني أعظم موسوعة مقارنة حنبلية.</td></tr><tr><td><b>المجموع</b> (النووي) · <b>رحمة الأمة</b> (الدمشقي) · <b>البحر الزخار</b> (المرتضى الزيدي)</td><td>المجموع (النووي 9 + السبكي 2 + المطيعي 9)؛ البحر الزخار يستعمل رموز <b>ح / ش / ك</b>.</td></tr><tr><td><b>المؤلفات المعاصرة (4)</b></td><td>مقارنة المذاهب (شلتوت والسايس)، ومؤلفات د. فتحي الدريني، ود. البوطي، ود. وهبة الزحيلي.</td></tr></tbody></table></div>"}, {"s": 1, "t": "سؤال سريع 2", "q": "أيّ الترتيبين الآتيين يمثل منهج الجمهور في دفع التعارض الظاهري بين الأدلة؟", "o": ["النسخ، ثم الترجيح، ثم الجمع، ثم الإسقاط.", "الجمع، ثم الترجيح، ثم النسخ، ثم الإسقاط.", "الترجيح، ثم الجمع، ثم الإسقاط، ثم النسخ.", "الإسقاط، ثم النسخ، ثم الجمع، ثم الترجيح."], "a": 1, "why": "يبدأ الجمهور بالجمع بين الدليلين لأن إعمال الدليلين أولى من إهمال أحدهما، فإن تعذر فالترجيح، ثم النسخ، ثم الإسقاط (التوقف).", "whyNot": {"0": "هذا ترتيب الحنفية لا الجمهور.", "2": "لا يقدّم الجمهور الترجيح على الجمع لأن الجمع يُعمل الدليلين معًا.", "3": "الإسقاط آخر المراتب عند الجميع لا أولها."}, "hint": "الجمهور يقدّمون إعمال الدليلين معًا ما أمكن."}, {"s": 2, "t": "المسألة الأولى · التمهيد والأقوال", "h": "حكم النية في الوضوء والغسل: تحرير محل النزاع", "idea": "<p>اتفق الفقهاء على مشروعية النية في الوضوء والغسل، واختلفوا في <b>وجوبها لصحة الطهارة</b> على قولين رئيسين:</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">القول الأول: الوجوب (الجمهور)</span><span>ذهب المالكية والشافعية والحنابلة والظاهرية والشيعة إلى أن النية فرض وشرط لصحة الوضوء والغسل.</span></div><div class=\"box\"><span class=\"k\">القول الثاني: عدم الوجوب (الحنفية ومن وافقهم)</span><span>ذهب الحنفية وسفيان الثوري والأوزاعي والحسن بن صالح بن حي إلى أن النية سنة وليست شرطًا لصحة الوضوء والغسل.</span></div></div>", "ex": "<p><b>ثمرة الخلاف:</b> لو انغمس مُحدث في نهر للتبرد أو التنظف ولم ينوِ رفع الحدث، صحّت طهارته عند الحنفية، ولم تصحّ عند الجمهور.</p>"}, {"s": 2, "t": "المسألة الأولى · أدلة الحنفية", "h": "أدلة الحنفية السبعة ومناقشتها خطوة بخطوة", "idea": "<p>استدل الحنفية بـ <b>سبعة أدلة</b> من الكتاب والسنة والقياس والمعقول، وناقشها الجمهور وردّ عليها؛ بل نقد الحنفي <b>ابن الهمام</b> دليلهم الأول نفسه.</p>", "b": "<div class=\"card\"><span class=\"lbl\">استعرض أدلة الحنفية السبعة والردود عليها</span><div id=\"sp-niyyah\"></div></div>", "after": "spNiyyah"}, {"s": 2, "t": "المسألة الأولى · لفتات أصولية", "h": "تحقيقات ابن العربي والجصاص في أدلة الوضوء", "idea": "<p>أبرز المؤلف ثلاث لفتات علمية دقيقة في أثناء مناقشة أدلة الحنفية:</p>", "b": "<div class=\"steps\"><div><span><b>تفريق ابن العربي بين الحدث والخبث:</b> ردّ قياس الحدث على إزالة النجاسة؛ لأن النجاسة عين حسية تُزال بمجرد الغسل، أما الحدث فمعنى حكمي لا يُرفع إلا بالقصد.</span></div><div><span><b>أقسام آية الوضوء الستة عند ابن العربي:</b> بيّن أن آية المائدة تضمنت 6 معانٍ فقهية، وأن «إذا قمتم إلى الصلاة» يشير إلى القصد والنية.</span></div><div><span><b>الزيادة على النص وتلقي الخبر بالقبول:</b> رأى الحنفية أن إيجاب النية بحديث «إنما الأعمال بالنيات» زيادة على النص القرآني تنسخه، فردّ الجمهور بأنها بيان لا نسخ؛ ونُقل قول <b>الجصاص</b> في تلقي الخبر بالقبول.</span></div></div>"}, {"s": 2, "t": "المسألة الأولى · أدلة الجمهور", "h": "أدلة الجمهور على وجوب النية في الوضوء والغسل", "idea": "<p>استند الجمهور إلى أدلة نقلية وقياسية قوية تثبت أن الوضوء والغسل عبادتان لا تصحان إلا بالنية.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>الدليل</th><th>وجه الاستدلال والمناقشة</th></tr></thead><tbody><tr><td><b>حديث «إنما الأعمال بالنيات»</b></td><td>نص عام يشمل العبادات كلها، والوضوء عمل شرعي فلا يصح بلا نية.</td></tr><tr><td><b>آية البينة ﴿وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ﴾</b></td><td>الإخلاص هو النية، وقد أُمرنا بالعبادة مقترنة به.</td></tr><tr><td><b>5 أحاديث في فضل الوضوء</b></td><td>ترتيب مغفرة الذنوب على الوضوء يدل على أنه عبادة مقصودة لا مجرد تنظف.</td></tr><tr><td><b>حديث «لا وضوء لمن لم يذكر اسم الله عليه»</b></td><td>استُدل به على القصد؛ و<b>ردّ المؤلف تأويل ربيعة وابن القيم</b> له بحمل التسمية على النية.</td></tr><tr><td><b>القياس على التيمم وعلى الصلاة</b></td><td>كلاهما طهارة عن حدث أو عبادة محضة، وأجاب <b>النووي</b> عن فروق الحنفية بين الوضوء والتيمم.</td></tr></tbody></table></div>"}, {"s": 2, "t": "المسألة الأولى · التيمم", "h": "النية في التيمم ووهم الإجماع وتوجيه القرافي والعز", "idea": "<p>خالف الحنفية أصلهم في الوضوء فأوجبوا النية في <b>التيمم</b> مع الجمهور، ولم يبقَ على نفي الوجوب إلا زفر والأوزاعي.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">الأقوال في التيمم</span><ul><li><b>الوجوب:</b> الجمهور + أبو حنيفة وأبو يوسف ومحمد.</li><li><b>عدم الوجوب:</b> زفر بن الهذيل والأوزاعي.</li></ul></div><div class=\"box\"><span class=\"k\">وهم الإجماع والتوجيه الفقهي</span><ul><li><b>وهم ابن هبيرة والسمرقندي:</b> حكيا الإجماع على وجوب النية في التيمم، وهو وهم لثبوت خلاف زفر والأوزاعي.</li><li><b>توجيه القرافي والعز بن عبد السلام:</b> التراب ملوّث في العادة، فالتيمم به بغير نية <b>شبه عبث</b>؛ ولذا افتقر إلى النية قطعًا.</li></ul></div></div>"}, {"s": 2, "t": "سؤال سريع 3", "q": "من العالم الذي خالف الحنفية والجمهور في النية في التيمم، وكيف كشف الكتاب وهم من ادّعى الإجماع؟", "o": ["أبو يوسف وحده، وادّعى الإجماع ابن رشد.", "زفر والأوزاعي، ووقع في وهم دعوى الإجماع ابن هبيرة والسمرقندي.", "سفيان الثوري وحده، وادّعى الإجماع النووي.", "ابن الهمام والماوردي، وادّعى الإجماع ابن قدامة."], "a": 1, "why": "ذهب زفر والأوزاعي إلى عدم وجوب النية في التيمم، وبذلك يظهر وهم ابن هبيرة والسمرقندي حين حكيا الإجماع على وجوبها فيه.", "whyNot": {"0": "أبو يوسف وافق أبا حنيفة ومحمدًا والجمهور على وجوب النية في التيمم.", "2": "النووي لم يدّعِ الإجماع هنا، بل نقل الخلاف وردّ على فروق الحنفية.", "3": "ابن الهمام نقد الدليل الأول للحنفية في الوضوء، ولم يخالف في التيمم."}, "hint": "تذكّر اسم تلميذ أبي حنيفة المشهور بمخالفته لأصحابه مع إمام الشام."}, {"s": 2, "t": "سؤال سريع 4", "q": "ما العلة التي ذكرها القرافي والعز بن عبد السلام لافتقار التيمم إلى النية دون التنظف بالماء؟", "o": ["أن التراب أغلى ثمنًا من الماء في السفر.", "أن استعمال التراب على الوجه واليدين بغير نية عبادة يُعدّ شبه عبث لتلويثه البدن.", "أن التيمم يرفع الحدث الأكبر دون الأصغر.", "أن آية التيمم صرّحت بلفظ «انْوُوا» دون آية الوضوء."], "a": 1, "why": "الماء منظّف بطبعه، بخلاف التراب الذي يُلوّث البدن عادةً؛ فمسح الوجه واليدين به بلا قصد التعبّد يشبه العبث، فوجبت النية فيه.", "whyNot": {"0": "لا علاقة للأمر بثمن التراب.", "2": "التيمم يرفع الحدثين عند تعذر الماء.", "3": "آية التيمم جاءت بلفظ «فتيمموا» لا «انووا»."}, "hint": "قارن بين أثر الماء في البدن وأثر التراب فيه عادةً."}, {"s": 3, "t": "المسألة الثانية · محل الاتفاق والأقوال", "h": "الجمع بين الصلاتين في السفر: الأقوال وأسباب الخلاف", "idea": "<p><b>محل الاتفاق:</b> أجمع العلماء على جواز الجمع في الحج بـ <b>عرفة</b> (تقديمًا) و<b>المزدلفة</b> (تأخيرًا). واختلفوا في الجمع في السفر خارج الحج على قولين:</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">القول الأول: الجواز (الجمهور)</span><span>أجاز الشافعية والحنابلة الجمع في السفر مطلقًا (نازلًا وسائرًا)، وقصره <b>المالكية</b> على حال <b>الجدّ في السير</b>.</span></div><div class=\"box\"><span class=\"k\">القول الثاني: المنع (الحنفية ومن معهم)</span><span>منع الحنفية والليث والنخعي الجمع في غير عرفة والمزدلفة، ولم يروا إلا الجمع الصوري.</span></div></div>", "ex": "<p><b>أسباب الخلاف الثلاثة عند ابن رشد:</b> (1) اختلافهم في ثبوت الآثار الواردة في الجمع، (2) اختلافهم في تأويلها: هل هي جمع حقيقي أم صوري؟ (3) اختلافهم في قياس سائر الأسفار على عرفة والمزدلفة.</p>"}, {"s": 3, "t": "المسألة الثانية · الأدلة", "h": "أدلة المجيزين وأدلة المانعين للجمع في السفر", "idea": "<p>استدل كل فريق بنصوص صحيحة من الكتاب والسنة، وتباينت وجوه الجمع والترجيح بينها.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>الفريق</th><th>أهم الأدلة</th></tr></thead><tbody><tr><td><b>أدلة المجيزين (الجمهور)</b></td><td><ul><li><b>حديث أنس:</b> «كان النبي ﷺ إذا ارتحل قبل أن تزيغ الشمس أخّر الظهر إلى وقت العصر...».</li><li><b>حديث ابن عمر:</b> «كان رسول الله ﷺ إذا عجل به السير يجمع بين المغرب والعشاء».</li><li><b>حديث معاذ في غزوة تبوك:</b> جمعه ﷺ بين الظهر والعصر، والمغرب والعشاء، تقديمًا وتأخيرًا.</li><li><b>حديث ابن عباس:</b> جمعه ﷺ في السفر، وحديث جمعه بالمدينة من غير خوف ولا سفر لئلا يُحرج أمته.</li><li><b>المعقول:</b> السفر مظنّة المشقة والحرج، فناسبه التيسير بالجمع.</li></ul></td></tr><tr><td><b>أدلة المانعين (الحنفية)</b></td><td><ul><li><b>آية المواقيت:</b> ﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾.</li><li><b>حديث ابن مسعود:</b> «ما رأيت رسول الله ﷺ صلى صلاة لغير ميقاتها إلا صلاتين... بجمع».</li><li><b>حديث «ليس في النوم تفريط»</b> واستدلال <b>الطحاوي</b> به على حصر العذر في النوم والنسيان.</li></ul></td></tr></tbody></table></div>"}, {"s": 3, "t": "المسألة الثانية · المناقشة", "h": "الجمع الصوري ومناقشة الأحاديث خطوة بخطوة", "idea": "<p>تأوّل الحنفية أحاديث الجمع على <b>الجمع الصوري</b> (تأخير الأولى إلى آخر وقتها وتعجيل الثانية في أول وقتها)، فردّ الجمهور هذا التأويل وبيّنوا تكلّفه.</p>", "b": "<div class=\"card\"><span class=\"lbl\">تتبّع المناقشة بين الحنفية والجمهور</span><div id=\"sp-jam\"></div></div>", "after": "spJam"}, {"s": 3, "t": "المسألة الثانية · الراجح", "h": "الرأي الراجح في الجمع بين الصلاتين في السفر", "idea": "<p>بعد عرض الأدلة والمناقشات، انتهى المؤلف (د. ماجد أبو رخية) إلى ترجيح متوازن يجمع بين الاحتياط والإنصاف العلمي:</p>", "b": "<div class=\"def\"><b>خلاصة الترجيح:</b> «الأفضل للمسافر المحافظة على أداء كل صلاة في وقتها خروجًا من الخلاف، ومع ذلك فإن الجزم بمنع الجمع في السفر دونه مفاوز وعقبات؛ لقوة أحاديث الجواز وصراحتها».</div>", "ex": "<p><b>تطبيق عملي:</b> المسافر النازل المستريح في فندق أو منزل الأفضل له أن يصلي كل صلاة في وقتها؛ أما من شقّ عليه النزول أو كان جادًّا في السير فله رخصة الجمع.</p>"}, {"s": 3, "t": "سؤال سريع 5", "q": "كيف ردّ ابن قدامة على تأويل الحنفية لأحاديث الجمع بـ «الجمع الصوري»؟", "o": ["أن الجمع الصوري منسوخ بآية المواقيت.", "أن الجمع الصوري أشد مشقة وحرجًا من أداء كل صلاة في وقتها؛ لمراعاة آخر الوقت وأول التالي بدقة.", "أن الجمع الصوري خاص بصلاة الفجر والظهر فقط.", "أن الجمع الصوري لا يصح إلا في عرفة والمزدلفة."], "a": 1, "why": "بيّن ابن قدامة أن الجمع شُرع للتيسير ورفع الحرج، والجمع الصوري يقتضي تحري آخر لحظة من الوقت الأول وأول الثاني، وهو أشد حرجًا من الإفراد؛ فيفسد التأويل.", "whyNot": {"0": "الجمع الصوري ليس منسوخًا؛ بل هو جائز عند الجميع إذا فُعل اتفاقًا.", "2": "لا يوجد جمع بين الفجر والظهر.", "3": "الجمع في عرفة والمزدلفة جمع حقيقي بالإجماع لا صوري."}, "hint": "قارن بين حكمة الجمع (التيسير) وما يتطلبه الجمع الصوري من ترقّب ضيق."}, {"s": 4, "t": "المسألة الثالثة · التمهيد", "h": "تعريف السفر والقصر ومواضع الاتفاق الثلاثة", "idea": "<p><b>السفر</b> (تعريف الغزالي المختار): «البروز من المصر على قصد السير إلى مقصد معين». <b>والقصر لغةً:</b> الحبس والاختصار، <b>واصطلاحًا:</b> ردّ الصلاة الرباعية إلى ركعتين في السفر.</p>", "b": "<div class=\"steps\"><div><span><b>موضع الاتفاق 1:</b> مشروعية قصر الصلاة في السفر بالجملة.</span></div><div><span><b>موضع الاتفاق 2:</b> القصر خاص بالصلوات الرباعية (الظهر، العصر، العشاء)، ولا قصر في الفجر ولا المغرب.</span></div><div><span><b>موضع الاتفاق 3:</b> لا يشترط الخوف لجواز القصر، بل يشرع في السفر مع الأمن والخوف.</span></div></div>"}, {"s": 4, "t": "الفصل الأول · حكم القصر", "h": "هل القصر في السفر رخصة أم واجب؟", "idea": "<p>اختلف الفقهاء في حكم القصر على قولين، والراجح قول الجمهور بأنه <b>رخصة</b> (سنة مؤكدة عند المالكية، وجائز والأفضل القصر أو الإتمام بحسب الحال عند الشافعية والحنابلة).</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>المذهب</th><th>الحكم</th><th>أبرز الأدلة</th></tr></thead><tbody><tr><td><b>الجمهور (الراجح)</b></td><td>رخصة (ليس بواجب)</td><td>قوله تعالى ﴿فَلَيْسَ عَلَيْكُمْ جُنَاحٌ أَن تَقْصُرُوا﴾، وحديث «صدقة تصدّق الله بها عليكم فاقبلوا صدقته»، وإتمام عثمان بمنى وعائشة في السفر.</td></tr><tr><td><b>الحنفية</b></td><td>واجب (عزيمة)</td><td>حديث عائشة «فُرضت الصلاة ركعتين... فأُقرت صلاة السفر وزيد في صلاة الحضر»، ومواظبة النبي ﷺ على القصر في أسفاره.</td></tr></tbody></table></div>", "ex": "<p><b>مناقشة إتمام عثمان بمنى (3 وجوه):</b> حملها المؤولون على أنه تأهّل بمكة فصار له بها أهل، أو أنه أراد تعليم الأعراب أن أصل الصلاة أربع، أو أنه صار إمامًا للمقيمين؛ ورجّح الجمهور أنه رأى الإتمام جائزًا والقصر رخصة.</p>"}, {"s": 4, "t": "الفصل الثاني · مسافة القصر", "h": "كم المسافة التي يُقصر فيها المسافر الصلاة؟", "idea": "<p>تعددت أقوال الفقهاء في تحديد مسافة القصر بين التقدير بالمسافة، والتقدير بالزمن، والردّ إلى العرف واللغة.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>القائلون</th><th>التحديد</th><th>الدليل</th></tr></thead><tbody><tr><td><b>الجمهور (المالكية والشافعية والحنابلة)</b></td><td><b>4 برد</b> = <b>16 فرسخًا</b> = <b>48 ميلًا</b> (الميل الهاشمي = 1848م)</td><td>أثر ابن عباس وابن عمر «يا أهل مكة لا تقصروا في أقل من أربعة برد من مكة إلى عسفان».</td></tr><tr><td><b>الحنفية</b></td><td>مسيرة <b>3 أيام ولياليها</b> بسير الإبل ومشي الأقدام</td><td>حديث المسح على الخفين للمسافر ثلاثة أيام، وحديث نهي المرأة عن السفر ثلاثًا بلا محرم.</td></tr><tr><td><b>الظاهرية وابن تيمية وابن القيم (الراجح)</b></td><td>كل ما يُسمّى <b>سفرًا في اللغة والعرف</b> (قدّره المؤلف اليوم بنحو <b>80 كم</b> تقريبًا)</td><td>إطلاق آية القصر ﴿وَإِذَا ضَرَبْتُمْ فِي الْأَرْضِ﴾؛ وكل ما لم يرد له حد في الشرع ولا اللغة يُرجع فيه إلى العرف.</td></tr></tbody></table></div>"}, {"s": 4, "t": "الفصل الثالث · موضع الابتداء", "h": "من أين يبدأ المسافر قصر الصلاة؟", "idea": "<p>اختلف الفقهاء في الموضع الذي يبدأ منه جواز القصر للمسافر على قولين:</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">الجمهور (الراجح): بعد مفارقة العمران</span><span>لا يبدأ القصر إلا بعد مجاوزة بيوت بلده وعمرانها؛ لأن النبي ﷺ صلى الظهر بالمدينة أربعًا ثم صلى العصر بذي الحليفة ركعتين، ولأن اسم «الضرب في الأرض» لا يصدق قبل الخروج.</span></div><div class=\"box\"><span class=\"k\">عطاء وسليمان بن موسى: بمجرد النية</span><span>أجازا القصر في بيته متى عزم على السفر وتهيأ له؛ وردّه الجمهور بأن العازم قبل الخروج مقيم حقيقةً.</span></div></div>"}, {"s": 4, "t": "الفصل الرابع · سفر المعصية", "h": "هل يترخص العاصي بسفره بقصر الصلاة؟", "idea": "<p>إذا كان السفر نفسه مُنشأً لمعصية (كقطع الطريق أو التجارة بالمحرمات)، هل يشرع لصاحبه القصر؟</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">الجمهور (الراجح): المنع</span><span>الرخص لا تُناط بالمعاصي؛ لأنها شُرعت للإعانة والتخفيف، ولا إعانة على المعصية، ولآية ﴿فَمَنِ اضْطُرَّ غَيْرَ بَاغٍ وَلَا عَادٍ﴾.</span></div><div class=\"box\"><span class=\"k\">الحنفية: الجواز</span><span>العلة هي مطلق السفر وقد تحققت، والقصر عندهم واجب وعزيمة لا رخصة، والمعصية أمر منفصل يُعاقب عليها على حدة.</span></div></div>", "ex": "<p><b>انتبه للفرق:</b> الخلاف في <b>السفر للمعصية</b> (أن يكون السفر نفسه سببًا لها)، لا في العاصي أثناء سفر مباح كمن سافر لتجارة مباحة ثم اغتاب في الطريق.</p>"}, {"s": 4, "t": "الفصل الخامس · مدة الإقامة", "h": "كم يومًا يقيم المسافر في بلد ليتمّ صلاته؟", "idea": "<p>إذا أقام المسافر في بلد لغرض عارض، متى ينقطع عنه حكم السفر ويلزمه الإتمام؟ تعددت الأقوال إلى أربعة اتجاهات:</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>القائلون</th><th>المدة المحددة</th><th>مأخذ القول</th></tr></thead><tbody><tr><td><b>الجمهور</b></td><td>ما زاد على <b>4 أيام</b> (وعند الحنابلة: أكثر من <b>21 صلاة</b>)</td><td>إقامة النبي ﷺ بمكة في حجة الوداع 4 أيام؛ فما زاد عليها يوجب الإتمام.</td></tr><tr><td><b>الحنفية والثوري والمزني</b></td><td><b>15 يومًا</b> فأكثر</td><td>أثر ابن عمر وابن عباس، وقياسه على أقل الطهر.</td></tr><tr><td><b>الحسن البصري وقتادة</b></td><td>لا يتم حتى ينوي الإقامة الدائمة</td><td>تُقصر الصلاة ما دام مسافرًا لم يتوطن.</td></tr><tr><td><b>ابن تيمية وابن حزم (الراجح)</b></td><td>العبرة بـ <b>حقيقة الاستيطان وعدمه</b></td><td>لم يثبت في الشرع تحديد بأربعة أيام ولا بخمسة عشر يومًا؛ فمن لم ينوِ الاستيطان فهو مسافر يقصر (كما أقام النبي ﷺ بتبوك 20 يومًا يقصر).</td></tr></tbody></table></div>"}, {"s": 4, "t": "مراجعة تفاعلية · المسألة الثالثة", "h": "خريطة الراجح في فصول قصر الصلاة الخمسة", "idea": "<p>راجع الفصول الخمسة لقصر الصلاة في السفر مرتّبة، وتحقّق من القول الراجح في كل فصل وعلة ترجيحه.</p>", "b": "<div class=\"card\"><span class=\"lbl\">استعرض ترجيحات الفصول الخمسة خطوة بخطوة</span><div id=\"sp-qasr\"></div></div>", "after": "spQasr"}, {"s": 4, "t": "سؤال سريع 6", "q": "كم تبلغ مسافة القصر عند الجمهور بالبرد والفراسخ والأميال، وبكم قدّرها المؤلف اليوم وفق العرف؟", "o": ["بردان = 8 فراسخ = 24 ميلًا، وقدّرها المؤلف بـ 40 كم.", "4 برد = 16 فرسخًا = 48 ميلًا (الميل 1848م)، وقدّرها المؤلف اليوم بنحو 80 كم.", "6 برد = 24 فرسخًا = 72 ميلًا، وقدّرها المؤلف بـ 120 كم.", "3 برد = 12 فرسخًا = 36 ميلًا، وقدّرها المؤلف بـ 60 كم."], "a": 1, "why": "مسافة القصر عند الجمهور 4 برد = 16 فرسخًا = 48 ميلًا هاشميًا (الميل = 1848م)، ورجّح المؤلف العرف وقدّر السفر اليوم بنحو 80 كم.", "whyNot": {"0": "هذه نصف المسافة المقررة عند الجمهور.", "2": "هذا تقدير مبالغ فيه لم يقل به الجمهور ولا المؤلف.", "3": "الجمهور حددوها بأربعة برد لا ثلاثة."}, "hint": "تذكّر المعادلة: 1 بريد = 4 فراسخ، 1 فرسخ = 3 أميال."}, {"s": 4, "t": "سؤال سريع 7", "q": "لماذا أجاز الحنفية قصر الصلاة في سفر المعصية بينما منعه الجمهور؟", "o": ["لأن الحنفية يرون أن القصر واجب وعزيمة يناط بمطلق السفر، أما الجمهور فيرونه رخصة والرخص لا تُناط بالمعاصي.", "لأن الحنفية يرون أن المعصية تسقط جميع الصلوات في السفر.", "لأن الجمهور يرون أن السفر كله مكروه.", "لأن الحنفية يشترطون في القصر أن يكون المسافر عاصيًا."], "a": 0, "why": "بنى الحنفية الجواز على أصلهم أن القصر عزيمة وواجب يثبت بمطلق السفر، بينما بناه الجمهور على أن القصر رخصة وإعانة فلا تُمنح للعاصي بسفره.", "whyNot": {"1": "الصلاة لا تسقط بالمعصية بالإجماع.", "2": "السفر المباح مشروع، وقد يكون طاعة أو واجبًا.", "3": "لم يقل أحد باشتراط المعصية للقصر."}, "hint": "اربط هذه المسألة بأصل الخلاف في الفصل الأول (رخصة أم عزيمة؟)."}, {"s": 4, "t": "سؤال سريع 8", "q": "ما القول الراجح في الكتاب بشأن مدة الإقامة التي ينقطع بها قصر المسافر؟", "o": ["أربعة أيام فقط، فإذا نوى الخامس أتمّ.", "خمسة عشر يومًا كما قال الحنفية والمزني.", "واحد وعشرون صلاة كما عند الحنابلة.", "قول ابن تيمية وابن حزم: العبرة بحقيقة الاستيطان وعدمه، دون تحديد بعدد معين من الأيام."], "a": 3, "why": "رجّح المؤلف قول ابن تيمية وابن حزم لعدم ثبوت نص يحدّ الإقامة بأربعة أيام أو خمسة عشر، ولثبوت قصر النبي ﷺ بتبوك عشرين يومًا.", "whyNot": {"0": "هذا قول الجمهور، ولم يرجّحه المؤلف لأن إقامة النبي ﷺ 4 أيام بمكة وقعت اتفاقًا لا تحديدًا.", "1": "هذا قول الحنفية والثوري والمزني.", "2": "هذا تفصيل الحنابلة الموافق لأربعة أيام."}, "hint": "هل ثبت في الكتاب أو السنة عدد محدد لأيام الإقامة القاطعة للسفر؟"}, {"s": 5, "t": "النهاية", "finish": true}];
+
+var AFTER = {
+  spResearch: function() {
+    var host = document.getElementById('sp-research');
+    if (!host) return;
+    stepPlayer(host, [
+      {show: '<b>1. عرض الأقوال:</b> حكاية مذاهب الفقهاء في المسألة بدقة وأمانة دون تحريف.', why: 'الخطوة الأولى تضمن الإحاطة بجميع الآراء المعتبرة قبل الحكم.'},
+      {show: '<b>2. تحرير محل النزاع:</b> فصل مواضع الاتفاق عن موضع الخلاف الحقيقي.', why: 'تمنع إضاعة الجهد في الاستدلال على ما اتفق عليه الجميع.'},
+      {show: '<b>3. بيان سبب الخلاف:</b> كشف المنشأ الأصولي أو الحديثي أو اللغوي للتباين.', why: 'يُظهر أن الخلاف علمي منضبط لا تشهٍّ ولا هوى.'},
+      {show: '<b>4. عرض الأدلة:</b> إيراد أدلة كل فريق من الكتاب والسنة والإجماع والقياس والمعقول.', why: 'يؤسس للمقارنة الموضوعية بين المذاهب.'},
+      {show: '<b>5. المناقشة والردود:</b> فحص صحة الأدلة ووجه دلالتها وإيراد الاعتراضات والإجابات.', why: 'يميز الدليل القوي السالم من المعارض عن الضعيف أو المؤوّل.'},
+      {show: '<b>6. الترجيح وسببه:</b> اختيار القول الأقوى دليلًا مع بيان مسوّغ الترجيح.', why: 'ثمرة البحث المقارن هي الوصول إلى الراجح بدليله.'}
+    ]);
+  },
+  spConflict: function() {
+    var host = document.getElementById('sp-conflict');
+    if (!host) return;
+    stepPlayer(host, [
+      {show: '<b>المرتبة 1:</b> الجمهور يبدؤون بـ <b>الجمع</b> — الحنفية يبدؤون بـ <b>النسخ</b>.', why: 'الجمهور: إعمال الدليلين أولى من إهمال أحدهما. الحنفية: إذا ثبت التاريخ فالناسخ يرفع المنسوخ.'},
+      {show: '<b>المرتبة 2:</b> الجمهور ينتقلون إلى <b>الترجيح</b> — الحنفية ينتقلون إلى <b>الترجيح</b>.', why: 'عند تعذر المرتبة الأولى يُرجّح الأقوى سندًا أو دلالةً عند الفريقين.'},
+      {show: '<b>المرتبة 3:</b> الجمهور ينتقلون إلى <b>النسخ</b> — الحنفية ينتقلون إلى <b>الجمع</b>.', why: 'يؤخر الحنفية الجمع بعد النسخ والترجيح، بخلاف الجمهور.'},
+      {show: '<b>المرتبة 4:</b> يتفق الفريقان أخيرًا على <b>الإسقاط (التوقف)</b> عند استواء الدليلين وتعذر كل ما سبق.', why: 'فإذا تعذرت الطرق الثلاث الأولى سقط الاستدلال بهما ورُجع إلى أصل آخر.'}
+    ]);
+  },
+  spNiyyah: function() {
+    var host = document.getElementById('sp-niyyah');
+    if (!host) return;
+    stepPlayer(host, [
+      {show: '<b>الدليل 1 (آية الوضوء):</b> لم تذكر النية صراحةً، فاشترطت الغسل والمسح فقط.', why: 'نقد ابن الهمام (الحنفي) هذا الدليل نفسه؛ وردّ الجمهور بأن «إذا قمتم إلى الصلاة» يشعر بالقصد، وأن السنة مبيّنة للقرآن.'},
+      {show: '<b>الدليل 2 (الزيادة على النص):</b> إيجاب النية بحديث «إنما الأعمال بالنيات» زيادة على القرآن والزيادة نسخ.', why: 'ردّ الجمهور بأن تقييد المطلق أو بيان شرط العبادة بالسنة المتلقاة بالقبول بيان لا نسخ.'},
+      {show: '<b>الدليل 3 (أحاديث صفة الوضوء):</b> لم تنقل أن النبي ﷺ نوى قبل الوضوء.', why: 'ردّ الجمهور بأن النية عمل قلبي لا يُرى ولا يُجهر به، فلم يكن لنقله وجه.'},
+      {show: '<b>الدليل 4 (الوضوء وسيلة لا مقصود):</b> كإزالة النجاسة، والوسائل لا تحتاج إلى نية.', why: 'فرّق ابن العربي بين الخبث (عين حسية تزول بالغسل) والحدث (معنى حكمي لا يرتفع إلا بالقصد).'},
+      {show: '<b>الدليل 5 (المعقول في التنظف):</b> الماء مطهّر بطبعه كالثوب إذا غسله المطر.', why: 'ردّ الجمهور بأن طهارة الحدث عبادة معقولة المعنى تعبدية الأثر، وليست مجرد إزالة وسخ.'},
+      {show: '<b>الدليل 6 و7 (القياس على الذمية المغتسلة من الحيض، وترك الأمر بالنية للأعراب):</b>', why: 'أجاب الجمهور بأن غسل الذمية لتحلّ لزوجها المسلم له قصد يخصه، وأن القصد في العبادات معلوم من حديث «إنما الأعمال بالنيات».'}
+    ]);
+  },
+  spJam: function() {
+    var host = document.getElementById('sp-jam');
+    if (!host) return;
+    stepPlayer(host, [
+      {show: '<b>1. تأويل الحنفية بالجمع الصوري:</b> حملوا أحاديث الجمع على تأخير الأولى لآخر وقتها وتعجيل الثانية لأول وقتها.', why: 'لئلا تتعارض الأحاديث في نظرهم مع آية المواقيت وحديث ابن مسعود.'},
+      {show: '<b>2. ردّ ابن قدامة:</b> الجمع الصوري أشد حرجًا من الإفراد لأنه يلزم المسافر بمراقبة طرفَي الوقتين بدقة، وهذا يناقض حكمة الرخصة.', why: 'فساد التأويل يظهر من مصادمته لمقصد التيسير، كما أن حديث معاذ صريح في التقديم.'},
+      {show: '<b>3. مناقشة حديث معاذ بتبوك (5 أقوال):</b> ضعّفه بعض المانعين؛ وأجاب الجمهور بتصحيح أهل الحديث له وتعدد شواهده.', why: 'استعرض الكتاب 5 أقوال للعلماء في حديث معاذ بين مصحّح ومضعّف.'},
+      {show: '<b>4. الشفق الأحمر والأبيض والمقاربة وردّ الزيلعي:</b> دار النقاش حول دخول وقت العشاء بالمقاربة واختلاف تفسير الشفق، وتوجيه الزيلعي للأدلة.', why: 'خلاصة المناقشة: قوة أحاديث الجواز، مع أفضلية المحافظة على الأوقات خروجًا من الخلاف.'}
+    ]);
+  },
+  spQasr: function() {
+    var host = document.getElementById('sp-qasr');
+    if (!host) return;
+    stepPlayer(host, [
+      {show: '<b>الفصل 1 — حكم القصر:</b> الراجح قول الجمهور أنه <b>رخصة</b> لا واجب، لآية نفي الجناح وحديث الصدقة.', why: 'ولو أتم المسافر صحت صلاته، وإن كان القصر أفضل اتباعًا للسنة.'},
+      {show: '<b>الفصل 2 — مسافة القصر:</b> الراجح قول الظاهرية وابن تيمية وابن القيم: <b>العرف واللغة</b> (قدّره المؤلف اليوم بنحو <b>80 كم</b>).', why: 'لعدم ثبوت نص صريح يحدّد المسافة بأربعة برد أو بثلاثة أيام.'},
+      {show: '<b>الفصل 3 — موضع الابتداء:</b> الراجح قول الجمهور: <b>بعد مفارقة العمران</b>.', why: 'لأن النبي ﷺ لم يقصر إلا بعد خروجه من المدينة بذي الحليفة.'},
+      {show: '<b>الفصل 4 — سفر المعصية:</b> الراجح قول الجمهور: <b>المنع</b>.', why: 'لأن الرخص شُرعت للتخفيف والإعانة، ولا تُناط بالمعاصي.'},
+      {show: '<b>الفصل 5 — مدة الإقامة:</b> الراجح قول ابن تيمية وابن حزم: <b>العبرة بحقيقة الاستيطان وعدمه</b>.', why: 'فما دام المسافر مقيمًا لغرض عارض دون نية استيطان فهو على سفره يقصر.'}
+    ]);
+  }
+};
+
+/* ======================================================== */
+
+var LETTERS=['أ','ب','ج','د','هـ','و'];
+function stepPlayer(host,steps){
+  var k=0;host.innerHTML='<div class="box" data-body></div><p class="note" data-why></p><div class="ctl"><button data-a="back">الخطوة السابقة</button><button data-a="step">الخطوة التالية</button><button data-a="reset">إعادة</button><span class="muted" data-n></span></div>';
+  var body=host.querySelector('[data-body]'),why=host.querySelector('[data-why]'),n=host.querySelector('[data-n]');
+  function draw(){var h='';for(var j=0;j<=k;j++){var st=steps[j];h+='<div>'+(typeof st.show==='function'?st.show(j):st.show)+'</div>'}
+    body.innerHTML=h;why.innerHTML=steps[k].why||'';n.textContent='خطوة '+(k+1)+' من '+steps.length;
+    host.querySelector('[data-a=back]').disabled=k===0;host.querySelector('[data-a=step]').disabled=k===steps.length-1}
+  host.querySelector('[data-a=back]').onclick=function(){if(k>0){k--;draw()}};
+  host.querySelector('[data-a=step]').onclick=function(){if(k<steps.length-1){k++;draw()}};
+  host.querySelector('[data-a=reset]').onclick=function(){k=0;draw()};draw();
+}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plain(h){return String(h||'').replace(/<[^>]*>/g,' ')}
+var store={get:function(k,d){try{var v=localStorage.getItem(LESSON.key+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(LESSON.key+':'+k,JSON.stringify(v))}catch(e){}}};
+
+var $=function(id){return document.getElementById(id)};
+var slideEl=$('slide'),side=$('side'),sheet=$('sheet'),sheetBody=$('sheetBody');
+var answers=store.get('ans',{}),seen=store.get('seen',{}),marked=store.get('marked',{}),i=store.get('pos',0);
+if(!(i>=0&&i<S.length))i=0;
+var query='',filter='all';
+var checks=S.map(function(s,k){return s.q?k:-1}).filter(function(k){return k>=0});
+$('crumb').textContent=LESSON.crumb;$('lname').textContent=LESSON.name;
+function title(s){return s.q?(s.t||'سؤال'):s.finish?'النهاية':(s.h||s.t)}
+
+function outline(withChips){
+  var q=query.toLowerCase(),cur=S[i].s,h='';
+  h+='<label class="lbl" for="find'+(withChips?'2':'')+'">ابحث في المحتوى</label><div class="search"><input id="find'+(withChips?'2':'')+'" placeholder="ابحث عن مصطلح أو سؤال..." value="'+esc(query)+'"></div>';
+  if(withChips){var nUnseen=S.filter(function(s,k){return !seen[k]}).length,nM=Object.keys(marked).length;
+    h+='<div class="chips">'+[['all','الكل'],['unseen','غير مقروء · '+nUnseen],['checks','الأسئلة · '+checks.length],['marked','للمراجعة · '+nM]].map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(filter===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>'}
+  var any=false;
+  LESSON.sections.forEach(function(name,si){
+    var idx=S.map(function(s,k){return s.s===si?k:-1}).filter(function(k){return k>=0});
+    var vis=idx.filter(function(k){var s=S[k];
+      if(filter==='unseen'&&seen[k])return false;if(filter==='checks'&&!s.q)return false;if(filter==='marked'&&!marked[k])return false;
+      return !q||(title(s)+' '+plain(s.idea)+' '+plain(s.b)+' '+plain(s.ex)+' '+(s.q||'')+' '+(s.o||[]).join(' ')).toLowerCase().indexOf(q)>=0});
+    if(!vis.length)return;any=true;
+    var done=idx.filter(function(k){return seen[k]}).length,open=si===cur||q||filter!=='all';
+    h+='<div class="sec'+(si===cur?' cur':'')+'"><button class="sec-h" data-go="'+idx[0]+'"><span>'+esc(name)+'</span><span class="c">'+done+'/'+idx.length+'</span></button>';
+    if(open)vis.forEach(function(k){var s=S[k];h+='<button class="item" data-go="'+k+'" aria-current="'+(k===i)+'">'+(seen[k]&&k!==i?'<span class="seen" aria-hidden="true"></span>':'')+'<span>'+esc(plain(title(s)))+'</span>'+(s.q?'<span class="t">سؤال</span>':marked[k]?'<span class="t">مراجعة</span>':'')+'</button>'});
+    h+='</div>';
+  });
+  if(!any)h+='<p class="empty">لا توجد نتائج مطابقة.</p>';
+  var mk=Object.keys(marked).map(Number).sort(function(a,b){return a-b});
+  if(mk.length&&!withChips)h+='<div class="marked"><span class="lbl">مُعلَّم للمراجعة</span>'+mk.map(function(k){return '<button data-go="'+k+'">'+esc(plain(title(S[k])))+'</button>'}).join('')+'</div>';
+  return h;
+}
+function bindOutline(host,isSheet){
+  host.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(isSheet)closeSheet();go(+b.dataset.go)})});
+  host.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.f;drawSheet()})});
+  var inp=host.querySelector('input');inp.addEventListener('input',function(){query=inp.value;var pos=inp.selectionStart;isSheet?drawSheet():drawSide();var n=host.querySelector('input');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+}
+function drawSide(){side.innerHTML=outline(false);bindOutline(side,false)}
+function drawSheet(){sheetBody.innerHTML=outline(true);bindOutline(sheetBody,true)}
+function openSheet(){filter='all';drawSheet();sheet.hidden=false;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
+$('openContents').onclick=openSheet;$('closeContents').onclick=closeSheet;
+
+function markBtn(){return '<button class="pill" id="markBtn" aria-pressed="'+!!marked[i]+'">'+(marked[i]?'مُعلَّم للمراجعة':'علِّم للمراجعة')+'</button>'}
+function bindMark(){var m=$('markBtn');if(m)m.onclick=function(){if(marked[i])delete marked[i];else marked[i]=1;store.set('marked',marked);render()}}
+
+function renderCheck(s){
+  var n=checks.indexOf(i)+1,ans=i in answers?answers[i]:null;
+  var h='<div class="slide-top"><span class="eyebrow amber">سؤال '+n+' من '+checks.length+' · '+esc(LESSON.sections[s.s])+'</span></div><div class="qwrap"><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><h1>'+s.q+'</h1><div class="opts" role="group" aria-label="الخيارات">';
+  s.o.forEach(function(o,j){var cls=ans===null?'':j===s.a?' right':j===ans?' wrong':'';var tg=ans===null?'':j===s.a?'الإجابة الصحيحة':j===ans?'اختيارك':'';
+    h+='<button class="opt'+cls+'" data-j="'+j+'"'+(ans!==null?' disabled':'')+'><span class="let">'+(LETTERS[j]||j+1)+'</span><span>'+o+'</span><span class="tg">'+tg+'</span></button>'});
+  h+='</div>'+(ans===null?'<p class="muted" style="font-size:14px">اختر إجابة لعرض التعليل.</p>':'')+'</div><aside aria-live="polite" style="display:flex;flex-direction:column;gap:12px;min-width:0">';
+  if(ans===null)h+=s.hint?'<div class="hint"><span class="lbl">تلميح</span><p>'+s.hint+'</p></div>':'';
+  else{var ok=ans===s.a,wn=s.whyNot||{};
+    h+='<div class="fb '+(ok?'ok':'no')+'"><span class="h">'+(ok?'إجابة صحيحة.':'إجابة غير صحيحة. الصواب هو ('+(LETTERS[s.a]||s.a+1)+').')+'</span><p>'+s.why+'</p>';
+    var others=Object.keys(wn).filter(function(k){return +k!==s.a});
+    if(others.length)h+='<div class="others"><span class="lbl">لماذا بقية الخيارات خاطئة؟</span>'+others.map(function(k){return '<span style="font-size:14px"><b>'+(LETTERS[+k]||+k+1)+'</b>: '+wn[k]+'</span>'}).join('')+'</div>';
+    h+='</div><div class="ctl"><button id="retry">أعد المحاولة</button>'+markBtn()+'<button id="cont" style="margin-right:auto;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">التالي ←</button></div>'}
+  h+='</aside></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answers[i]=+b.dataset.j;store.set('ans',answers);render()}});
+  if($('retry'))$('retry').onclick=function(){delete answers[i];store.set('ans',answers);render()};
+  if($('cont'))$('cont').onclick=function(){go(i+1)};
+  bindMark();
+}
+function renderFinish(s){
+  var got=checks.filter(function(k){return answers[k]===S[k].a}).length,tot=checks.length,C=2*Math.PI*56;
+  var missed=checks.filter(function(k){return k in answers&&answers[k]!==S[k].a}),mk=Object.keys(marked).map(Number).filter(function(k){return missed.indexOf(k)<0}),items=missed.concat(mk).sort(function(a,b){return a-b});
+  var h='<div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">اكتمل العرض</span><h1 class="hero">'+(tot&&got===tot?'أحسنت! أجبت عن جميع الأسئلة بدقة.':'عمل ممتاز، إليك ملخص ما يحتاج إلى مراجعة.')+'</h1></div><div class="fin"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  h+='<div class="card score"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--track)" stroke-width="12"/><circle cx="66" cy="66" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="'+(got?'round':'butt')+'" stroke-dasharray="'+(tot?C*got/tot:0).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 66 66)"/><text x="66" y="75" text-anchor="middle">'+got+'/'+tot+'</text></svg><div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:200px"><span style="font-size:19px;font-weight:700">أجبت عن '+got+' من '+tot+' إجابة صحيحة</span><span class="muted">'+(items.length?'لديك '+items.length+' عنصر للمراجعة.':'لا يوجد ما يحتاج إلى مراجعة.')+'</span><div class="ctl">'+(items.length?'<button id="revAll" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">راجع ('+items.length+')</button>':'')+'<button id="restart">ابدأ من جديد</button></div></div></div>';
+  var rows='';LESSON.sections.forEach(function(name,si){var c=checks.filter(function(k){return S[k].s===si});if(!c.length)return;var g=c.filter(function(k){return answers[k]===S[k].a}).length;
+    rows+='<span>'+esc(name)+'</span><div class="b"><i class="'+(g<c.length?'mid':'')+'" style="width:'+(100*g/c.length)+'%"></i></div><span class="mono muted" style="font-size:13px">'+g+'/'+c.length+'</span>'});
+  if(rows)h+='<div class="card"><span class="lbl">الأداء حسب القسم</span><div class="mast">'+rows+'</div></div>';
+  h+='</div><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  if(items.length)h+='<div class="card rev"><span class="lbl">للمراجعة قبل الامتحان</span>'+items.map(function(k){var s=S[k];return '<button data-go="'+k+'"><span style="font-weight:600">'+(s.q||plain(title(s)))+'</span>'+(s.q&&k in answers&&answers[k]!==s.a?'<span class="muted" style="font-size:14px">اختيارك: '+s.o[answers[k]]+' | الصواب: <b style="color:var(--accent)">'+s.o[s.a]+'</b></span>':'<span style="font-size:13px;color:var(--amber-ink)">مُعلَّم للمراجعة</span>')+'</button>'}).join('')+'</div>';
+  h+='<div class="card"><span class="lbl">أبرز النقاط</span><ul>'+LESSON.keyPoints.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>'+(LESSON.reading?'<span class="muted" style="font-size:14px">المرجع: '+LESSON.reading+'</span>':'')+'</div></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+  if($('revAll'))$('revAll').onclick=function(){go(items[0])};
+  $('restart').onclick=function(){answers={};seen={};store.set('ans',{});store.set('seen',{});go(0)};
+}
+function renderSlide(s){
+  var dg='';if(s.dg){var t=document.getElementById('dg-'+s.dg);if(t)dg=t.innerHTML}
+  var h='<div class="slide-top"><span class="eyebrow">'+(s.t||'')+'</span>'+(s.hero?'':markBtn())+'</div><h1'+(s.hero?' class="hero"':'')+'>'+(s.h||'')+'</h1>';
+  if(s.idea)h+='<section class="card" aria-label="الفكرة">'+(s.hero?'':'<span class="lbl">الفكرة</span>')+'<div class="body">'+s.idea+'</div></section>';
+  if(s.b||dg)h+=(s.b||'')+dg;
+  if(s.ex)h+='<section class="card ex-card" aria-label="مثال"><span class="lbl">مثال</span><div class="body" style="font-size:16px">'+s.ex+'</div></section>';
+  slideEl.innerHTML=h;bindMark();
+  if(s.after&&AFTER[s.after])AFTER[s.after](s);
+}
+function render(){
+  var s=S[i];seen[i]=1;store.set('seen',seen);store.set('pos',i);
+  slideEl.className='slide anim';
+  if(s.q)renderCheck(s);else if(s.finish)renderFinish(s);else renderSlide(s);
+  $('pbar').style.width=(100*(i+1)/S.length)+'%';$('pnum').textContent=(i+1)+' / '+S.length;
+  $('prev').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=i===S.length-2?'النتيجة ←':'التالي ←';
+  $('nextName').textContent=i<S.length-1?'التالي: '+plain(title(S[i+1])):'';
+  drawSide();if(!sheet.hidden)drawSheet();
+  var cur=side.querySelector('[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest'});
+}
+function go(k){if(k<0||k>=S.length)return;i=k;render();window.scrollTo({top:0})}
+$('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='Escape'&&!sheet.hidden)closeSheet();if(e.key==='ArrowLeft')go(i+1);if(e.key==='ArrowRight')go(i-1)});
+render();
+})();
+</script>
+</body>
+</html>
