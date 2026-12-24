@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة زكاة الذهب والفضة والنقود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F3;
+  --surface:#FFFFFF;
+  --surface-soft:#F3EFE6;
+  --ink:#1C2421;
+  --muted:#5A6660;
+  --border:#E4DDD0;
+  --shadow:0 8px 24px rgba(28,36,33,0.08);
+  --shadow-sm:0 2px 8px rgba(28,36,33,0.06);
+  --emerald:#0F766E;
+  --emerald-bg:#ECFDF5;
+  --gold:#B45309;
+  --gold-bg:#FFFBEB;
+  --indigo:#1D4ED8;
+  --indigo-bg:#EFF6FF;
+  --crimson:#9F1239;
+  --crimson-bg:#FFF1F2;
+  --slate:#475569;
+  --slate-bg:#F1F5F9;
+  --violet:#6D28D9;
+  --violet-bg:#F5F3FF;
+  --radius:14px;
+  --font:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--ink);overflow:hidden}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+
+/* Layout Shell */
+.app{display:flex;flex-direction:column;height:100vh;width:100vw}
+
+/* Header */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--border);
+  z-index:30;flex-shrink:0;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-badge{
+  width:38px;height:38px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,#0F766E,#B45309);
+  color:#FFF;display:grid;place-items:center;font-weight:700;font-size:18px;
+  box-shadow:0 4px 10px rgba(15,118,110,0.22);
+}
+.brand-text h1{font-size:16px;font-weight:700;line-height:1.25;white-space:nowrap}
+.brand-text p{font-size:12px;color:var(--muted);white-space:nowrap}
+
+.tabs{
+  display:flex;background:var(--surface-soft);padding:4px;border-radius:12px;gap:4px;
+  border:1px solid var(--border);
+}
+.tab-btn{
+  border:0;background:transparent;padding:7px 14px;border-radius:9px;
+  font-size:13px;font-weight:600;color:var(--muted);transition:all .2s;white-space:nowrap;
+}
+.tab-btn.active{background:var(--surface);color:var(--emerald);box-shadow:var(--shadow-sm)}
+.tab-btn:hover:not(.active){color:var(--ink)}
+
+.top-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search-wrap{position:relative;width:220px}
+.search-wrap input{
+  width:100%;height:36px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg);padding:0 34px 0 10px;font-size:13px;
+}
+.search-icon{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  color:var(--muted);pointer-events:none;font-size:14px;
+}
+.search-results{
+  position:absolute;top:42px;right:0;left:0;background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);
+  max-height:260px;overflow-y:auto;z-index:50;display:none;
+}
+.search-results.open{display:block}
+.search-item{
+  width:100%;text-align:right;border:0;background:transparent;padding:9px 12px;
+  border-bottom:1px solid var(--surface-soft);display:flex;flex-direction:column;gap:2px;
+}
+.search-item:last-child{border-bottom:0}
+.search-item:hover{background:var(--surface-soft)}
+.search-item strong{font-size:13px;color:var(--ink)}
+.search-item span{font-size:11px;color:var(--muted)}
+
+.progress-pill{
+  display:flex;align-items:center;gap:8px;background:var(--emerald-bg);
+  border:1px solid rgba(15,118,110,0.25);padding:5px 12px;border-radius:999px;
+  font-size:12px;font-weight:600;color:var(--emerald);white-space:nowrap;
+}
+.progress-track{width:54px;height:6px;background:rgba(15,118,110,0.18);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:var(--emerald);width:0%;transition:width .3s}
+
+/* Main Workspace */
+.workspace{flex:1;position:relative;overflow:hidden;display:flex;min-height:0}
+.view{display:none;width:100%;height:100%;overflow:auto}
+.view.active{display:flex}
+
+/* Mind Map View */
+#view-map{position:relative;overflow:hidden}
+.map-stage{
+  flex:1;position:relative;overflow:hidden;cursor:grab;
+  background-color:var(--bg);
+  background-image:radial-gradient(#D8D0C0 1.15px,transparent 1.15px);
+  background-size:24px 24px;
+  touch-action:none;
+}
+.map-stage.dragging{cursor:grabbing}
+.map-viewport{
+  position:absolute;top:0;left:0;transform-origin:0 0;
+  will-change:transform;
+}
+.map-svg{
+  position:absolute;top:0;left:0;overflow:visible;pointer-events:none;
+}
+.edge-path{
+  fill:none;stroke-linecap:round;transition:opacity .25s,stroke-width .25s;
+}
+.edge-path.dimmed{opacity:0.18}
+.edge-path.highlighted{stroke-width:4px !important;opacity:1}
+
+.map-node{
+  position:absolute;border-radius:14px;background:var(--surface);
+  border:2px solid var(--border);box-shadow:var(--shadow-sm);
+  padding:10px 14px;transition:box-shadow .2s,border-color .2s,opacity .25s,transform .15s;
+  user-select:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.map-node:hover{box-shadow:var(--shadow);z-index:10}
+.map-node.selected{box-shadow:0 0 0 4px rgba(15,118,110,0.22),var(--shadow);z-index:15}
+.map-node.dimmed{opacity:0.28}
+.map-node.search-match{box-shadow:0 0 0 4px rgba(180,83,9,0.38),var(--shadow);z-index:16}
+
+.node-root{
+  background:linear-gradient(135deg,#0F766E 0%,#134E4A 60%,#92400E 100%);
+  color:#FFF;border:3px solid #FDE68A;border-radius:20px;
+  padding:16px 20px;text-align:center;flex-direction:column;justify-content:center;
+  box-shadow:0 12px 28px rgba(15,118,110,0.28);
+}
+.node-root .node-title{font-size:17px;font-weight:700;color:#FFF}
+.node-root .node-sub{font-size:12px;color:#FDE68A;margin-top:3px;font-weight:500}
+
+.node-branch{border-width:2.5px;border-radius:16px;padding:11px 14px}
+.node-branch .node-title{font-size:14.5px;font-weight:700}
+.node-leaf{padding:9px 12px;border-radius:12px;border-width:1.5px}
+.node-leaf .node-title{font-size:13px;font-weight:600;line-height:1.35}
+.node-leaf .node-sub{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+.node-content{display:flex;flex-direction:column;min-width:0;flex:1;cursor:pointer}
+.node-meta{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.check-badge{
+  width:20px;height:20px;border-radius:50%;background:#10B981;color:#FFF;
+  font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;
+}
+.map-node.reviewed .check-badge{display:inline-flex}
+.toggle-btn{
+  width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;
+  background:var(--surface);font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .15s,background .15s;
+}
+.toggle-btn:hover{transform:scale(1.08)}
+
+/* Floating Map Controls */
+.map-controls{
+  position:absolute;bottom:16px;left:16px;display:flex;align-items:center;gap:6px;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:6px;box-shadow:var(--shadow);z-index:20;flex-wrap:wrap;
+}
+.ctrl-btn{
+  height:34px;padding:0 11px;border-radius:9px;border:1px solid transparent;
+  background:var(--surface-soft);font-size:12.5px;font-weight:600;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.ctrl-btn:hover{background:#EAE3D5}
+.zoom-label{font-size:12px;font-weight:700;color:var(--muted);min-width:42px;text-align:center}
+
+.legend-bar{
+  position:absolute;top:14px;right:16px;display:flex;flex-wrap:wrap;gap:6px;
+  z-index:18;max-width:calc(100% - 390px);pointer-events:none;
+}
+.legend-chip{
+  pointer-events:auto;background:rgba(255,255,255,0.92);backdrop-filter:blur(6px);
+  border:1px solid var(--border);border-radius:999px;padding:4px 10px;
+  font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .15s;
+}
+.legend-chip:hover{transform:translateY(-1px)}
+.legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* Detail Drawer */
+.detail-panel{
+  width:370px;max-width:92vw;background:var(--surface);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;
+  z-index:25;box-shadow:-6px 0 24px rgba(28,36,33,0.06);flex-shrink:0;
+  transition:transform .25s ease;
+}
+.detail-header{
+  padding:16px 18px 12px;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.detail-cat{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;
+  border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:6px;
+}
+.detail-header h2{font-size:17px;font-weight:700;line-height:1.35}
+.close-drawer{
+  display:none;width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface-soft);font-size:16px;flex-shrink:0;
+}
+.detail-body{
+  flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px;
+}
+.detail-desc{font-size:14px;line-height:1.8;color:var(--ink)}
+.pills-row{display:flex;flex-wrap:wrap;gap:7px}
+.fact-pill{
+  background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;
+  padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--ink);
+}
+.section-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.points-list{padding-right:18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.7}
+.evidence-box{
+  background:var(--emerald-bg);border:1px solid rgba(15,118,110,0.22);
+  border-right:4px solid var(--emerald);border-radius:10px;padding:11px 13px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.evidence-box .ev-text{font-size:13.5px;line-height:1.8;color:#113D37;font-weight:500}
+.evidence-box .ev-src{font-size:11.5px;color:var(--emerald);font-weight:700}
+
+.khilaf-grid{display:flex;flex-direction:column;gap:8px}
+.khilaf-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;
+}
+.khilaf-card.rajih{
+  background:var(--gold-bg);border-color:rgba(180,83,9,0.35);
+  border-right:4px solid var(--gold);
+}
+.khilaf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.khilaf-head strong{font-size:13px;color:var(--ink)}
+.rajih-tag{
+  font-size:11px;font-weight:700;color:#92400E;background:#FEF3C7;
+  padding:2px 8px;border-radius:999px;
+}
+.khilaf-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+.khilaf-card.rajih p{color:var(--ink)}
+
+.detail-footer{
+  padding:12px 18px;border-top:1px solid var(--border);background:var(--surface);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.review-btn{
+  flex:1;height:40px;border-radius:10px;border:1.5px solid var(--emerald);
+  background:var(--surface);color:var(--emerald);font-size:13.5px;font-weight:700;
+  transition:all .2s;
+}
+.review-btn.done{background:var(--emerald);color:#FFF}
+.nav-mini{
+  height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface-soft);font-size:12.5px;font-weight:600;
+}
+
+/* Comparisons View */
+#view-compare{flex-direction:column;padding:24px clamp(14px,4vw,42px) 48px;gap:24px}
+.container{max-width:1120px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.panel-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:20px 22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px;
+}
+.panel-card h2{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.panel-card .sub{font-size:13.5px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--surface-soft);vertical-align:top;line-height:1.65}
+th{background:var(--surface-soft);font-weight:700;color:var(--ink);font-size:13px}
+tr:last-child td{border-bottom:0}
+.badge-adopted{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:var(--emerald-bg);color:var(--emerald);border:1px solid rgba(15,118,110,0.25);
+}
+.badge-gold{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:var(--gold-bg);color:var(--gold);border:1px solid rgba(180,83,9,0.25);
+}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.filter-chip{
+  border:1px solid var(--border);background:var(--bg);padding:6px 13px;
+  border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);
+}
+.filter-chip.active{background:var(--emerald);color:#FFF;border-color:var(--emerald)}
+
+/* Calculator View */
+#view-calc{flex-direction:column;padding:24px clamp(14px,4vw,42px) 48px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600;color:var(--ink)}
+.field input,.field select{
+  height:42px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg);padding:0 12px;font-size:14px;
+}
+.calc-result{
+  border-radius:14px;padding:16px;border:1.5px solid var(--border);
+  background:var(--surface-soft);display:flex;flex-direction:column;gap:8px;
+}
+.calc-result.due{background:var(--emerald-bg);border-color:var(--emerald)}
+.calc-result.exempt{background:var(--gold-bg);border-color:rgba(180,83,9,0.35)}
+.calc-result .big-num{font-size:22px;font-weight:700;color:var(--ink)}
+.calc-note{font-size:12.5px;line-height:1.7;color:var(--muted)}
+
+/* Mobile Responsive */
+@media (max-width:900px){
+  .topbar{padding:10px 12px}
+  .search-wrap{width:160px}
+  .legend-bar{max-width:calc(100% - 24px)}
+  .detail-panel{
+    position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-width:100%;
+    height:68vh;border-right:0;border-top:2px solid var(--border);border-radius:18px 18px 0 0;
+    transform:translateY(105%);box-shadow:0 -10px 30px rgba(0,0,0,0.14);
+  }
+  .detail-panel.mobile-open{transform:translateY(0)}
+  .close-drawer{display:inline-grid;place-items:center}
+}
+@media (max-width:600px){
+  .brand-text p{display:none}
+  .search-wrap{width:100%;order:4}
+  .tabs{width:100%;justify-content:space-between}
+  .tab-btn{flex:1;padding:7px 6px;font-size:12px}
+  .map-controls{bottom:10px;left:10px;right:10px;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">ز</div>
+      <div class="brand-text">
+        <h1>زكاة الذهب والفضة والنقود</h1>
+        <p>خريطة ذهنية تفاعلية وملخص بصري للدرس الأول</p>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="طرق العرض">
+      <button class="tab-btn active" data-view="map">الخريطة الذهنية</button>
+      <button class="tab-btn" data-view="compare">المقارنات والخلافات</button>
+      <button class="tab-btn" data-view="calc">حاسبة الزكاة</button>
+    </nav>
+
+    <div class="top-tools">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="ابحث عن شرط، نصاب، أو مذهب..." autocomplete="off">
+        <div id="searchResults" class="search-results" role="listbox"></div>
+      </div>
+      <div class="progress-pill" id="progressPill" title="تقدم مراجعتك لعقد الدرس">
+        <span id="progressText">0 / 28</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- VIEW 1: INTERACTIVE MIND MAP -->
+    <section id="view-map" class="view active">
+      <div class="map-stage" id="mapStage">
+        <div class="legend-bar" id="legendBar"></div>
+        <div class="map-viewport" id="mapViewport">
+          <svg class="map-svg" id="mapSvg"></svg>
+          <div id="mapNodes"></div>
+        </div>
+        <div class="map-controls">
+          <button class="ctrl-btn" id="btnZoomIn" title="تكبير">+</button>
+          <span class="zoom-label" id="zoomLabel">100%</span>
+          <button class="ctrl-btn" id="btnZoomOut" title="تصغير">−</button>
+          <button class="ctrl-btn" id="btnFit">ملاءمة</button>
+          <button class="ctrl-btn" id="btnExpandAll">فتح الكل</button>
+          <button class="ctrl-btn" id="btnCollapseAll">طيّ الكل</button>
+        </div>
+      </div>
+
+      <aside class="detail-panel" id="detailPanel" aria-live="polite">
+        <div class="detail-header">
+          <div>
+            <span class="detail-cat" id="detailCat">الدرس الأول</span>
+            <h2 id="detailTitle">زكاة الذهب والفضة والنقود</h2>
+          </div>
+          <button class="close-drawer" id="closeDrawer" aria-label="إغلاق التفاصيل">✕</button>
+        </div>
+        <div class="detail-body" id="detailBody"></div>
+        <div class="detail-footer">
+          <button class="review-btn" id="btnMarkReviewed">أتممت مراجعته</button>
+          <button class="nav-mini" id="btnNextNode">التالي ←</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- VIEW 2: COMPARISONS & SCHOLARLY OPINIONS -->
+    <section id="view-compare" class="view">
+      <div class="container">
+        <div class="panel-card">
+          <h2>١. مقارنة النصاب بين المثقال العراقي والعجمي</h2>
+          <p class="sub">الأصل في الذهب 20 مثقالًا (دينارًا)، وفي الفضة 200 درهم (كل 10 دراهم تساوي 7 مثاقيل)، والواجب فيهما ربع العشر (2.5%).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المعدن</th>
+                  <th>الأصل الشرعي</th>
+                  <th>المثقال العراقي (4.25 غ)</th>
+                  <th>المثقال العجمي (4.8 غ)</th>
+                  <th>المعتمد في الدرس</th>
+                  <th>المقدار الواجب</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>الذهب</strong></td>
+                  <td>20 مثقالًا / دينارًا</td>
+                  <td>20 × 4.25 = <strong>85 غرامًا</strong> (عيار 24)</td>
+                  <td>20 × 4.8 = <strong>96 غرامًا</strong></td>
+                  <td><span class="badge-adopted">المثقال العراقي (85 غ)</span></td>
+                  <td>نصف مثقال (2.5%) وما زاد فبحسابه</td>
+                </tr>
+                <tr>
+                  <td><strong>الفضة</strong></td>
+                  <td>200 درهم (5 أواقٍ × 40)</td>
+                  <td>الدرهم = 2.975 غ ← <strong>595 غرامًا</strong></td>
+                  <td>الدرهم = 3.36 غ ← <strong>672 غرامًا</strong></td>
+                  <td><span class="badge-adopted">المثقال العجمي (672 غ)</span></td>
+                  <td>5 دراهم (2.5%) وما زاد فبحسابه</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>٢. جميع المسائل الخلافية في الدرس</h2>
+          <p class="sub">تصفّح أقوال المذاهب والقول الراجح المقرر في المادة؛ صفِّ بحسب المحور الذي تريد مراجعته.</p>
+          <div class="filter-chips" id="khilafFilters">
+            <button class="filter-chip active" data-filter="all">الكل (6 مسائل)</button>
+            <button class="filter-chip" data-filter="conditions">شروط الوجوب</button>
+            <button class="filter-chip" data-filter="nisab">النصاب والمغشوش</button>
+            <button class="filter-chip" data-filter="jewelry">الأوراق والحُلي</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المسألة</th>
+                  <th>القول الأول</th>
+                  <th>القول الثاني</th>
+                  <th>الراجح في الدرس وسببه</th>
+                </tr>
+              </thead>
+              <tbody id="khilafTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>٣. تفصيل أحكام الحُلي والأواني من الذهب والفضة</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>النوع</th>
+                  <th>حكم الاستعمال</th>
+                  <th>حكم الزكاة</th>
+                  <th>العلة والدليل</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>حُلي المرأة المباح وخاتم الفضة للرجل</strong></td>
+                  <td>مباح (ما لم يبلغ حد السرف)</td>
+                  <td><span class="badge-gold">لا زكاة فيه (الشافعية)</span></td>
+                  <td>معدّ لاستعمال مباح كالعوامل والأثاث والثياب فزالت صفة النماء؛ آثار جابر وابن عمر وعائشة.</td>
+                </tr>
+                <tr>
+                  <td><strong>حُلي بقصد الكنز أو بلغ حد السرف</strong></td>
+                  <td>يحرم لبس ما فيه سرف</td>
+                  <td><span class="badge-adopted">تجب فيه الزكاة</span></td>
+                  <td>حديث المسكتين الغليظتين من ذهب (أبو داود 1563): «أيسرك أن يسورك الله بهما سوارين من نار».</td>
+                </tr>
+                <tr>
+                  <td><strong>الأواني والتحف والحُلي المحرّم</strong></td>
+                  <td>حرام استعمالًا واقتناءً لزينة البيت</td>
+                  <td><span class="badge-adopted">تجب فيه الزكاة</span></td>
+                  <td>عدل به عن أصله بفعل غير مباح فسقط حكم فعله؛ حديث حذيفة (البخاري ومسلم)، والاقتناء يجر للاستعمال ولم يؤذن به والأصل التحريم.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ZAKAT CALCULATOR -->
+    <section id="view-calc" class="view">
+      <div class="container">
+        <div class="panel-card">
+          <h2>حاسبة زكاة الذهب والفضة والنقود (على أرقام الدرس)</h2>
+          <p class="sub">جرّب الأوزان والعيارات والمبالغ لتتحقق من بلوغ النصاب ومقدار ربع العشر (2.5%) بحساب المادة المعتمد.</p>
+
+          <div class="calc-grid">
+            <!-- Gold Calculator -->
+            <div class="panel-card" style="box-shadow:none;background:var(--bg)">
+              <h3 style="color:var(--gold);font-size:16px">١. حساب زكاة الذهب (المخلوط والخالص)</h3>
+              <div class="field">
+                <label for="goldWeight">وزن الذهب (بالغرام)</label>
+                <input id="goldWeight" type="number" min="0" step="0.1" value="120">
+              </div>
+              <div class="field">
+                <label for="goldKarat">العيار</label>
+                <select id="goldKarat">
+                  <option value="24">عيار 24 (خالص 100%)</option>
+                  <option value="21">عيار 21 (87.5% خالص)</option>
+                  <option value="18" selected>عيار 18 (75% خالص)</option>
+                </select>
+              </div>
+              <div class="calc-result" id="goldResult"></div>
+            </div>
+
+            <!-- Silver Calculator -->
+            <div class="panel-card" style="box-shadow:none;background:var(--bg)">
+              <h3 style="color:var(--slate);font-size:16px">٢. حساب زكاة الفضة (المثقال العجمي)</h3>
+              <div class="field">
+                <label for="silverWeight">وزن الفضة الخالصة (بالغرام)</label>
+                <input id="silverWeight" type="number" min="0" step="1" value="700">
+              </div>
+              <div class="field">
+                <label for="silverBasis">المعيار الحسابي</label>
+                <select id="silverBasis">
+                  <option value="672" selected>المثقال العجمي — 672 غ (المعتمد في الدرس)</option>
+                  <option value="595">المثقال العراقي — 595 غ</option>
+                </select>
+              </div>
+              <div class="calc-result" id="silverResult"></div>
+            </div>
+
+            <!-- Cash Calculator -->
+            <div class="panel-card" style="box-shadow:none;background:var(--bg)">
+              <h3 style="color:var(--emerald);font-size:16px">٣. حساب زكاة الأوراق النقدية</h3>
+              <div class="field">
+                <label for="cashAmount">المبلغ المدّخر بعد سداد الدين الحال</label>
+                <input id="cashAmount" type="number" min="0" step="10" value="5000">
+              </div>
+              <div class="field">
+                <label for="cashStandard">نصاب التقدير (التخيير في الدرس)</label>
+                <select id="cashStandard">
+                  <option value="gold" selected>نصاب الذهب (85 غرامًا عيار 24)</option>
+                  <option value="silver">نصاب الفضة (672 غرامًا — أرأف بالفقير)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gramPrice">سعر الغرام الواحد (بعملتك)</label>
+                <input id="gramPrice" type="number" min="0.01" step="0.1" value="55">
+              </div>
+              <div class="calc-result" id="cashResult"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+const BRANCH_COLORS = {
+  intro:   { main:'#0F766E', bg:'#ECFDF5', border:'#5EEAD4', label:'التمهيد والأدلة' },
+  cond:    { main:'#1D4ED8', bg:'#EFF6FF', border:'#93C5FD', label:'الشروط الأربعة' },
+  nisab:   { main:'#B45309', bg:'#FFFBEB', border:'#FCD34D', label:'النصاب والمقدار' },
+  mixed:   { main:'#9F1239', bg:'#FFF1F2', border:'#FDA4AF', label:'المخلوط والمغشوش' },
+  cash:    { main:'#475569', bg:'#F1F5F9', border:'#CBD5E1', label:'الأوراق النقدية' },
+  jewelry: { main:'#6D28D9', bg:'#F5F3FF', border:'#C4B5FD', label:'الحُلي والأواني' }
+};
+
+const TREE = {
+  id: 'root',
+  title: 'زكاة الذهب والفضة والنقود',
+  sub: 'الدرس الأول · 6 محاور رئيسة',
+  cat: 'الدرس الأول',
+  color: '#0F766E',
+  desc: 'اهتمت الشريعة الإسلامية بالنقدين وعدّتهما ثروة نامية بخلقتها، فأوجبت الزكاة فيهما مضروبين أو سبائك، أو أواني وتحفًا وتماثيل، أو أوراقًا نقدية تقوم مقامهما، مع حرمة استعمالهما في الأواني ونحوها.',
+  facts: ['نصاب الذهب: 85 غ (عيار 24)', 'نصاب الفضة: 672 غ', 'المقدار الواجب: ربع العشر 2.5%', 'الشروط: 4 شروط'],
+  points: [
+    'اضغط على أي فرع في الخريطة لتكشف تفاصيله وأدلته وخلافات الفقهاء فيه.',
+    'استعمل زر (+ / −) على الفروع الرئيسة لطيّ الفروع الفرعية أو توسيعها.',
+    'اسحب الخريطة لتحريكها، أو استعمل أزرار التكبير والملاءمة أسفل اليسار.'
+  ],
+  children: [
+    /* RIGHT SIDE (3 BRANCHES) */
+    {
+      id: 'b-intro', side: 'right', group: 'intro',
+      title: '١. التمهيد وأدلة الوجوب',
+      sub: 'القرآن · السنة · الإجماع',
+      desc: 'أوجب الشرع الزكاة في النقدين لكونهما ثروة نامية بخلقتها وأثمانًا للأشياء، وثبت الوجوب بالقرآن والسنة والإجماع.',
+      facts: ['ثروة نامية بخلقتها', 'تشمل المضروب والسبائك والأوراق'],
+      points: [
+        'تجب الزكاة في الذهب والفضة مضروبين أو سبائك وقطعًا غير مضروبة.',
+        'تجب فيهما إذا اتُّخذا أواني للاستعمال أو تحفًا أو تماثيل (مع حرمة ذلك شرعًا).',
+        'تجب إذا كان التعامل الفعلي بهما أو بأوراق تقوم مقامهما.'
+      ],
+      children: [
+        {
+          id: 'intro-quran', group: 'intro',
+          title: 'دليل القرآن الكريم',
+          sub: 'التوبة: 34–35 وتفسير الكنز',
+          desc: 'رتّبت الآيتان الوعيد الشديد على كنز الذهب والفضة ومنع إنفاقهما في سبيل الله. والمراد بالكنز حبس ما يتعلّق بالمال من الزكاة، والمال المكنوز ما لم تُؤدَّ زكاته.',
+          evidence: [
+            { text: '﴿وَالَّذِينَ يَكْنِزُونَ الذَّهَبَ وَالْفِضَّةَ وَلَا يُنفِقُونَهَا فِي سَبِيلِ اللَّهِ فَبَشِّرْهُم بِعَذَابٍ أَلِيمٍ، يَوْمَ يُحْمَى عَلَيْهَا فِي نَارِ جَهَنَّمَ فَتُكْوَى بِهَا جِبَاهُهُمْ وَجُنُوبُهُمْ وَظُهُورُهُمْ﴾', src: 'سورة التوبة: 34–35' },
+            { text: 'عن ابن عمر رضي الله عنهما في تفسير الآية: «من كنزهما فلم يؤدِّ زكاتهما فويل له».', src: 'صحيح البخاري · فتح الباري (3/211)' }
+          ]
+        },
+        {
+          id: 'intro-sunnah', group: 'intro',
+          title: 'دليل السنة الشريفة',
+          sub: 'حديث أبي هريرة في الصفائح',
+          desc: 'حديث صريح لا خلاف فيه على وجوب الزكاة في الذهب والفضة، والمراد بقوله «حقها»: زكاتها.',
+          evidence: [
+            { text: '«ما من صاحب ذهب ولا فضة لا يؤدي منها حقها إلا إذا كان يوم القيامة صُفِّحت له صفائح من نار فأُحمي عليها في نار جهنم، فيُكوى بها جنبه وجبينه وظهره، كلما بردت أعيدت له، في يوم كان مقداره خمسين ألف سنة، حتى يُقضى بين العباد فيرى سبيله إما إلى الجنة وإما إلى النار».', src: 'صحيح مسلم (987/24)' }
+          ]
+        },
+        {
+          id: 'intro-ijma', group: 'intro',
+          title: 'دليل الإجماع',
+          sub: 'اتفاق الأمة في كل العصور',
+          desc: 'انعقد إجماع المسلمين في كل العصور على وجوب الزكاة في الذهب والفضة بلا خلاف.'
+        }
+      ]
+    },
+    {
+      id: 'b-cond', side: 'right', group: 'cond',
+      title: '٢. شروط وجوب الزكاة',
+      sub: 'النصاب · الحول · الدين · الحاجة',
+      desc: 'لا تجب الزكاة في النقدين والنقود حتى تجتمع أربعة شروط أساسية، وفي بعضها خلاف بين المذاهب.',
+      facts: ['بلوغ النصاب', 'حولان الحول القمري', 'خلوّ من الدين', 'زيادة عن الحاجات الأصلية'],
+      children: [
+        {
+          id: 'cond-nisab', group: 'cond',
+          title: 'أولًا: بلوغ النصاب (والشركة)',
+          sub: '20 مثقالًا ذهب · 200 درهم فضة',
+          desc: 'لا زكاة في الذهب حتى يبلغ 20 مثقالًا (85 غ)، ولا في الفضة حتى تبلغ 200 درهم (672 غ = 5 أواقٍ × 40 درهمًا). وتفرّعت عن النصاب مسألة مال الشركة المختلط إذا بلغ مجموعه نصابًا ولم تبلغ حصة كل شريك نصابًا.',
+          evidence: [
+            { text: 'عن جابر: «ليس فيما دون خمس أواقٍ من الورِق صدقة».', src: 'صحيح مسلم (6/980)' },
+            { text: 'عن علي: «فإذا كانت لك مائتا درهم وحال عليها الحول ففيها خمسة دراهم... وإذا كان لك عشرون دينارًا وحال عليها الحول ففيها نصف دينار، فما زاد فبحساب ذلك».', src: 'سنن أبي داود (1573)' }
+          ],
+          khilaf: [
+            { school: 'الإمام الشافعي (مسألة الشركة)', rajih: true, text: 'المال المشترك حكمه حكم مال واحد قياسًا على خلطة الماشية؛ وهو الأيسر تطبيقًا والأنفع للفقراء، وللحاكم أن يترك نسبة لإدارة الشركة توزعها على المساهمين الفقراء.' },
+            { school: 'الحنفية والمالكية', rajih: false, text: 'لا تجب الزكاة على أحد الشريكين حتى يبلغ نصيب كل واحد منهما نصابًا مستقلًا.' }
+          ]
+        },
+        {
+          id: 'cond-hawl', group: 'cond',
+          title: 'ثانيًا: حولان الحول',
+          sub: 'حول قمري كامل مرة في السنة',
+          desc: 'يشترط مرور حول قمري كامل على ملك النصاب، ولا تجب الزكاة في النقود إلا مرة واحدة في السنة.',
+          evidence: [
+            { text: '«ليس في مال زكاة حتى يحول عليه الحول».', src: 'سنن الدارقطني (1891)' }
+          ],
+          khilaf: [
+            { school: 'الحنفية', rajih: true, text: 'يشترط النصاب أول الحول للانعقاد وآخره للوجوب، ولا يضر نقصانه بينهما؛ وهو الأنفع للمستحقين والأورع للمالكين.' },
+            { school: 'الجمهور ومنهم الشافعية', rajih: false, text: 'يشترط بقاء النصاب جميع الحول؛ فإن نقص ولو يومًا واحدًا أُلغي التاريخ السابق واستؤنف حول جديد حين يكتمل.' }
+          ]
+        },
+        {
+          id: 'cond-debt', group: 'cond',
+          title: 'ثالثًا: غير مشغول بالدين',
+          sub: 'الدين المستغرق أو المنقص للنصاب',
+          desc: 'المقصود الدين الذي يستغرق النصاب أو ينقصه، وله مطالب من جهة العباد (دين الله كالزكاة أو دين العباد). أما دين النذر والكفارة فلا مطالب له من العباد فلا يمنع الزكاة.',
+          khilaf: [
+            { school: 'الحنفية', rajih: true, text: 'الدين الذي له مطالب من العباد يمنع وجوب الزكاة إذا استغرق النصاب أو أنقصه؛ أما النذر والكفارة فلا يمنع.' },
+            { school: 'الشافعية', rajih: false, text: 'الدين لا يمنع وجوب الزكاة مطلقًا؛ لأن الزكاة تتعلق بالعين (المال) والدين يتعلق بالذمة.' }
+          ]
+        },
+        {
+          id: 'cond-needs', group: 'cond',
+          title: 'رابعًا: الزيادة عن الحاجات الأصلية',
+          sub: 'ما لا غنى للمرء عنه في معيشته',
+          desc: 'لا تجب الزكاة فيما يحتاجه المرء لمعيشته ولا غنى له عنه، فلا تُعد هذه الأعيان من المال النامي.',
+          facts: ['النفقة ودار السكن', 'الثياب وأثاث المنزل', 'كتب العلم وآلات الحرفة', 'السيارة الخاصة'],
+          evidence: [
+            { text: '«لا صدقة إلا عن ظهر غنًى».', src: 'السنن الكبرى للنسائي (2326)' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'b-nisab', side: 'right', group: 'nisab',
+      title: '٣. نصاب النقدين ومقدار الواجب',
+      sub: 'العراقي · العجمي · الضم · ربع العشر',
+      desc: 'يُقاس الذهب بالمثقال أو الدينار، وتُقاس الفضة بالدرهم، ويشترك النقدان في وجوب ربع العشر (2.5%).',
+      facts: ['الذهب: 85 غ (عراقي)', 'الفضة: 672 غ (عجمي)', 'الواجب: 2.5%'],
+      children: [
+        {
+          id: 'nisab-gold', group: 'nisab',
+          title: 'نصاب الذهب (العراقي والعجمي)',
+          sub: '20 مثقالًا = 85 غ معتمدًا',
+          desc: 'أول نصاب الذهب 20 مثقالًا (= 20 دينارًا)، وفيه نصف مثقال (2.5%). وقد ثبّت الشرع وزن أهل مكة لأنهم أهل تجارة وأضبط للأوزان.',
+          facts: ['المثقال العراقي: 4.25 غ × 20 = 85 غ (المعتمد)', 'المثقال العجمي: 4.8 غ × 20 = 96 غ'],
+          evidence: [
+            { text: '«الوزن وزن أهل مكة، والمكيال مكيال أهل المدينة».', src: 'سنن أبي داود (3340)' }
+          ]
+        },
+        {
+          id: 'nisab-silver', group: 'nisab',
+          title: 'نصاب الفضة (العجمي والعراقي)',
+          sub: '200 درهم = 672 غ معتمدًا',
+          desc: 'أول نصاب الفضة 200 درهم، وفيها 5 دراهم (2.5%). وباتفاق أهل العلم كل 10 دراهم تساوي 7 مثاقيل (1 درهم = 0.7 مثقال)، وكانت قيمة 200 درهم تساوي 20 مثقالًا في صدر الإسلام.',
+          facts: ['العجمي: 0.7×4.8 = 3.36 غ ← 200×3.36 = 672 غ (المعتمد)', 'العراقي: 0.7×4.25 = 2.975 غ ← 200×2.975 = 595 غ']
+        },
+        {
+          id: 'nisab-join', group: 'nisab',
+          title: 'ضم الذهب إلى الفضة',
+          sub: 'تكميل النصاب بالقيمة',
+          desc: 'إذا ملك المسلم أقل من نصاب ذهب وأقل من نصاب فضة (مثل 100 درهم فضة و10 مثاقيل ذهب قيمتها 100 درهم)، هل يُضم أحدهما إلى الآخر؟',
+          khilaf: [
+            { school: 'الجمهور', rajih: true, text: 'يجب ضم الذهب إلى الفضة وبالعكس بالقيمة لتكميل النصاب؛ لاتفاق مقاصدهما وزكاتهما، وهو الأنفع للفقراء والأطهر لأصحاب الأموال.' },
+            { school: 'الشافعية', rajih: false, text: 'لا يضم أحدهما إلى الآخر لأنهما جنسان كالإبل والبقر، وإنما يكمل النوع بالنوع من الجنس الواحد.' }
+          ]
+        },
+        {
+          id: 'nisab-rate', group: 'nisab',
+          title: 'مقدار الواجب والزائد على النصاب',
+          sub: 'ربع العشر 2.5% وما زاد بحسابه',
+          desc: 'أجمع العلماء على أن الواجب في النقدين ربع العشر (2.5% = 0.025). وعند الشافعية والصاحبين يُحسب الزائد على النصاب قلّ أو كثر لأنه يتجزأ من غير ضرر.',
+          evidence: [
+            { text: '«وفي الرِّقَة ربع العشر» — الرِّقة: الفضة المضروبة نقودًا.', src: 'صحيح البخاري (1454)' },
+            { text: '«هاتوا ربع العشور، من كل أربعين درهمًا درهم، وليس عليكم شيء حتى تتم مائتي درهم، فإذا كانت مائتي درهم ففيها خمسة دراهم، فما زاد فعلى حساب ذلك».', src: 'سنن أبي داود (1572)' }
+          ]
+        }
+      ]
+    },
+
+    /* LEFT SIDE (3 BRANCHES) */
+    {
+      id: 'b-mixed', side: 'left', group: 'mixed',
+      title: '٤. زكاة المخلوط والمغشوش',
+      sub: 'عيار 24 · عيار 21 · عيار 18',
+      desc: 'العبرة في نصاب الذهب والفضة بوزن المعدن الصافي الخالص لا بوزن الخليط الممزوج بمعادن أخرى.',
+      facts: ['عيار 24 = ذهب خالص', 'عيار 21 و18 = ذهب مخلوط'],
+      children: [
+        {
+          id: 'mixed-rule', group: 'mixed',
+          title: 'مذهب الشافعية والحنابلة',
+          sub: 'العبرة ببلوغ الخالص نصابًا',
+          desc: 'لا يُعتبر المغشوش ولا المخلوط في الزكاة حتى يبلغ ما فيه من الذهب أو الفضة الخالص نصابًا كاملًا، فإن بلغ الخالص قدر النصاب وجبت الزكاة.',
+          evidence: [
+            { text: '«ليس فيما دون خمس أواقٍ من الورِق صدقة».', src: 'صحيح البخاري (1459) ومسلم (3/979)' }
+          ]
+        },
+        {
+          id: 'mixed-example', group: 'mixed',
+          title: 'التطبيق على عيار 18',
+          sub: 'مثال 85 غ مقابل 120 غ',
+          desc: 'النصاب المعتبر (85 غ) هو من الذهب الصافي عيار 24.',
+          points: [
+            'من ملك 85 غرامًا من ذهب عيار 18: لا تجب عليه الزكاة لأنها مخلوطة ولا يبلغ صافيها 85 غرامًا.',
+            'من ملك 120 غرامًا من ذهب عيار 18 تساوي 85 غرامًا من عيار 24: تجب عليه الزكاة لبلوغ الخالص قدر النصاب لا لبلوغ الوزن 120 غ.'
+          ]
+        },
+        {
+          id: 'mixed-doubt', group: 'mixed',
+          title: 'حكم الشك وخفاء قدر الخالص',
+          sub: 'العمل بالأظهر والاحتياط',
+          desc: 'إن خفي الأمر فلم يُعلم قدر الخالص في الذهب أو الفضة وشكّ المالك هل بلغ نصابًا أم لا، عمل بالأظهر حتى يتيقن أن ما أخرجه محيط بقدر الزكاة الواجبة.'
+        }
+      ]
+    },
+    {
+      id: 'b-cash', side: 'left', group: 'cash',
+      title: '٥. زكاة الأوراق النقدية',
+      sub: 'البنكنوت · المذاهب · التخيير',
+      desc: 'الأوراق النقدية (البنكنوت) أوراق تصدرها الدولة لها قيمة شرائية محلية ودولية، يُتبادل بها بدلًا عن الذهب والفضة، وتُعد حوالة على البنك المركزي.',
+      facts: ['بديل الذهب والفضة', 'تجب فيها الزكاة بشروطها'],
+      children: [
+        {
+          id: 'cash-nature', group: 'cash',
+          title: 'حقيقة الأوراق النقدية',
+          sub: 'بديل التبادل وحوالة البنك المركزي',
+          desc: 'لم تُعرف هذه الأوراق إلا في العصر الحاضر فلم يتعرض لها فقهاء السلف، وبحثها علماء العصر في كتاب «الفقه على المذاهب الأربعة».',
+          points: [
+            'يُتبادل بها بدلًا عن الذهب والفضة في النطاق المحلي والدولي.',
+            'تُعد حوالة مصرفية على البنك المركزي بما يعادلها ذهبًا من الرصيد المخزون.'
+          ]
+        },
+        {
+          id: 'cash-schools', group: 'cash',
+          title: 'تكييف المذاهب للأوراق النقدية',
+          sub: 'الحنفية · المالكية · الشافعية',
+          desc: 'اتفقت المذاهب المعاصرة على وجوب الزكاة في الأوراق النقدية مع اختلاف التكييف الفقهي:',
+          khilaf: [
+            { school: 'الحنفية', rajih: false, text: 'من قبيل الدين القوي، ويمكن صرفها فضة فورًا فتجب فيها الزكاة فورًا.' },
+            { school: 'المالكية', rajih: false, text: 'سندات دين يمكن صرفها فضة فورًا وتقوم مقام الذهب في التعامل، فتجب فيها الزكاة بشروطها.' },
+            { school: 'الشافعية', rajih: false, text: 'حوالة على البنك المليء المقر المستعد للدفع الحاضر، فتجب زكاة الدين في الحال، والعرف يغني عن الإيجاب والقبول اللفظيين.' }
+          ]
+        },
+        {
+          id: 'cash-choice', group: 'cash',
+          title: 'التخيير بين نصابي الذهب والفضة',
+          sub: '85 غ ذهب أم 672 غ فضة؟',
+          desc: 'يُخيَّر مالك الأوراق النقدية بين تزكيتها بحساب نصاب الذهب (85 غ) أو بحساب نصاب الفضة (672 غ)، ونصاب الفضة أرأف بالفقير وأبرأ للذمة عند الله.'
+        }
+      ]
+    },
+    {
+      id: 'b-jewelry', side: 'left', group: 'jewelry',
+      title: '٦. زكاة الحُلي والأواني',
+      sub: 'المباح · السرف والكنز · المحرّم',
+      desc: 'يختلف حكم الحُلي والأواني بحسب قصد الاستعمال وحلّه وحدّ العرف؛ فالمباح المعتاد لا زكاة فيه عند الشافعية، وما فيه سرف أو كنز أو تحريم تجب فيه الزكاة.',
+      facts: ['حُلي المرأة المباح: لا زكاة (الشافعية)', 'السرف والكنز والمحرّم: تجب الزكاة'],
+      children: [
+        {
+          id: 'jewel-mubah', group: 'jewelry',
+          title: 'الحُلي المباح وخاتم الفضة للرجل',
+          sub: 'مذهب الشافعية وآثار الصحابة',
+          desc: 'لا زكاة عند الشافعية في حُلي المرأة من الذهب والفضة بشرطين: أن يُعدّ لاستعمال مباح، وألا يبلغ من الكثرة حدّ السرف في عرف الناس، وكذا خاتم الفضة للرجل؛ لأنه زالت عنه صفة النماء كالأثاث والثياب والعوامل.',
+          evidence: [
+            { text: 'عن جابر بن عبد الله وابن عمر رضي الله عنهم: «لا زكاة في الحُلي».', src: 'ابن أبي شيبة (10177) · الدارقطني (1967) · البيهقي (7539)' },
+            { text: 'عن عائشة رضي الله عنها: كانت تلي بنات أخيها يتامى في حجرها لهن الحُلي فلا تخرج منه الزكاة.', src: 'سنن البيهقي (7536)' }
+          ]
+        },
+        {
+          id: 'jewel-israf', group: 'jewelry',
+          title: 'قصد الكنز وبلوغ حدّ السرف',
+          sub: 'حديث المسكتين الغليظتين',
+          desc: 'إذا قُصد بحُلي المرأة الكنز والادخار أو بلغ حدّ الإسراف، حرُم لبسه ووجبت فيه الزكاة؛ لأن النبي ﷺ حكم على هذا الفرد الخاص لكونه سرفًا بدليل لفظ «غليظتان».',
+          evidence: [
+            { text: 'أتت امرأة النبي ﷺ ومعها ابنة لها وفي يدها مسكتان غليظتان من ذهب، فقال: «أتعطين زكاة هذا؟» قالت: لا، قال: «أيسرك أن يسوّرك الله بهما يوم القيامة سوارين من نار؟».', src: 'سنن أبي داود (1563) بإسناد صحيح' }
+          ]
+        },
+        {
+          id: 'jewel-haram', group: 'jewelry',
+          title: 'الأواني والحُلي المحرّم',
+          sub: 'الاستعمال واقتناء زينة البيت',
+          desc: 'تجب الزكاة في أواني الذهب والفضة، وما يتخذه الرجل من حُلي المرأة، وما تتحلى به المرأة من حُلي الرجل كالسيف؛ لأنه عُدل به عن أصله بفعل غير مباح فسقط حكم فعله وبقي على الأصل. ويحرم استعمال الأواني واقتناؤها لزينة البيت.',
+          points: [
+            'علة تحريم اقتناء الأواني للزينة (قياسًا على الأكل والشرب): ١) يجرّ إلى الاستعمال، ٢) لم يُؤذن به، ٣) الأصل التحريم.'
+          ],
+          evidence: [
+            { text: 'عن حذيفة بن اليمان: «لا تلبسوا الحرير ولا الديباج، ولا تشربوا في آنية الذهب والفضة ولا تأكلوا في صحافها، فإنها لهم في الدنيا ولنا في الآخرة».', src: 'البخاري (5426) ومسلم (2/2067)' }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const KHILAF_ROWS = [
+  {
+    cat: 'conditions',
+    issue: 'المال المشترك (الشركة) إذا بلغ المجموع نصابًا دون حصة الفرد',
+    op1: 'الشافعي: حكمه حكم مال واحد (قياسًا على خلطة الماشية).',
+    op2: 'الحنفية والمالكية: لا زكاة حتى يبلغ نصيب كل شريك نصابًا.',
+    rajih: 'قول الشافعي؛ لأنه الأيسر تطبيقًا والأنفع للفقراء.'
+  },
+  {
+    cat: 'conditions',
+    issue: 'نقصان النصاب أثناء الحول ثم اكتماله آخره',
+    op1: 'الجمهور (ومنهم الشافعية): ينقطع الحول ولو نقص يومًا ويُستأنف عند الاكتمال.',
+    op2: 'الحنفية: العبرة بأول الحول (للانعقاد) وآخره (للوجوب) ولا يضر نقصانه بينهما.',
+    rajih: 'قول الحنفية؛ لأنه الأنفع للمستحقين والأورع للمالكين.'
+  },
+  {
+    cat: 'conditions',
+    issue: 'أثر الدين المستغرق للنصاب أو المنقص له',
+    op1: 'الحنفية: الدين الذي له مطالب من العباد يمنع الزكاة (دون النذر والكفارة).',
+    op2: 'الشافعية: لا يمنع؛ لأن الزكاة تتعلق بالعين والدين بالذمة.',
+    rajih: 'قول الحنفية هو الراجح في الدرس.'
+  },
+  {
+    cat: 'nisab',
+    issue: 'ضم الذهب إلى الفضة في تكميل النصاب',
+    op1: 'الجمهور: يُضم أحدهما إلى الآخر بالقيمة لاتفاق مقاصدهما وزكاتهما.',
+    op2: 'الشافعية: لا يُضم؛ لأنهما جنسان مختلفان كالإبل والبقر.',
+    rajih: 'قول الجمهور؛ لأنه الأنفع للفقراء والأطهر لأصحاب الأموال.'
+  },
+  {
+    cat: 'nisab',
+    issue: 'الذهب والفضة المخلوطان (عيار 18 و21)',
+    op1: 'الشافعية والحنابلة: لا عبرة بالمغشوش حتى يبلغ خالصه نصابًا كاملًا (85 غ عيار 24).',
+    op2: 'عند الشك وخفاء قدر الخالص: يعمل بالأظهر احتياطًا.',
+    rajih: 'مذهب الشافعية والحنابلة (مثال 120 غ عيار 18 = 85 غ عيار 24).'
+  },
+  {
+    cat: 'jewelry',
+    issue: 'حُلي المرأة المباح وخاتم الفضة للرجل',
+    op1: 'الشافعية: لا زكاة فيه ما دام للاستعمال المباح ولم يبلغ حد السرف.',
+    op2: 'أما ما قُصد به الكنز أو بلغ السرف أو الاستعمال المحرم فتجب فيه الزكاة.',
+    rajih: 'الدرس يقرر مذهب الشافعية ويحمل حديث المسكتين على السرف.'
+  }
+];
+
+/* State */
+const nodeMap = new Map();
+const flatList = [];
+function indexTree(node, parent = null) {
+  node._parent = parent;
+  nodeMap.set(node.id, node);
+  flatList.push(node);
+  if (node.children) node.children.forEach(c => indexTree(c, node));
+}
+indexTree(TREE);
+
+const expanded = {};
+TREE.children.forEach(b => { expanded[b.id] = true; });
+
+let reviewed = {};
+try {
+  const saved = localStorage.getItem('zakat_mindmap_reviewed_v1');
+  if (saved) reviewed = JSON.parse(saved) || {};
+} catch (e) {}
+
+let selectedId = 'root';
+let scale = 1;
+let panX = 0;
+let panY = 0;
+let isDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let highlightGroup = null;
+let searchMatches = new Set();
+
+/* DOM Refs */
+const mapStage = document.getElementById('mapStage');
+const mapViewport = document.getElementById('mapViewport');
+const mapSvg = document.getElementById('mapSvg');
+const mapNodes = document.getElementById('mapNodes');
+const legendBar = document.getElementById('legendBar');
+const detailPanel = document.getElementById('detailPanel');
+const detailCat = document.getElementById('detailCat');
+const detailTitle = document.getElementById('detailTitle');
+const detailBody = document.getElementById('detailBody');
+const btnMarkReviewed = document.getElementById('btnMarkReviewed');
+const btnNextNode = document.getElementById('btnNextNode');
+const closeDrawer = document.getElementById('closeDrawer');
+const zoomLabel = document.getElementById('zoomLabel');
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const progressText = document.getElementById('progressText');
+const progressFill = document.getElementById('progressFill');
+
+/* Layout Computation */
+const ROOT_W = 240, ROOT_H = 84;
+const BRANCH_W = 228, BRANCH_H = 66;
+const LEAF_W = 238, LEAF_H = 62;
+const LEAF_GAP = 16;
+const BRANCH_GAP = 30;
+const X_BRANCH_OFFSET = 320;
+const X_LEAF_OFFSET = 610;
+
+let layoutBounds = { minX: 0, maxX: 1600, minY: 0, maxY: 900 };
+
+function computeLayout() {
+  const positions = new Map();
+  const edges = [];
+
+  const rightBranches = TREE.children.filter(b => b.side === 'right');
+  const leftBranches = TREE.children.filter(b => b.side === 'left');
+
+  function sideHeight(branches) {
+    return branches.reduce((acc, b, idx) => {
+      const ch = (expanded[b.id] && b.children) ? b.children.length : 0;
+      const h = ch > 0 ? Math.max(BRANCH_H, ch * LEAF_H + (ch - 1) * LEAF_GAP) : BRANCH_H;
+      return acc + h + (idx > 0 ? BRANCH_GAP : 0);
+    }, 0);
+  }
+
+  const rightH = sideHeight(rightBranches);
+  const leftH = sideHeight(leftBranches);
+  const totalH = Math.max(rightH, leftH, 540);
+  const centerX = 860;
+  const centerY = totalH / 2 + 80;
+
+  positions.set('root', { x: centerX - ROOT_W / 2, y: centerY - ROOT_H / 2, w: ROOT_W, h: ROOT_H, cx: centerX, cy: centerY });
+
+  function layoutSide(branches, dir) {
+    // dir = +1 means visually right in LTR coords (x increases); -1 means left
+    const hTotal = sideHeight(branches);
+    let cursorY = centerY - hTotal / 2;
+
+    branches.forEach(b => {
+      const ch = (expanded[b.id] && b.children) ? b.children : [];
+      const blockH = ch.length > 0 ? Math.max(BRANCH_H, ch.length * LEAF_H + (ch.length - 1) * LEAF_GAP) : BRANCH_H;
+      const bCenterY = cursorY + blockH / 2;
+      const bCenterX = centerX + dir * X_BRANCH_OFFSET;
+      const bx = bCenterX - BRANCH_W / 2;
+      const by = bCenterY - BRANCH_H / 2;
+
+      positions.set(b.id, { x: bx, y: by, w: BRANCH_W, h: BRANCH_H, cx: bCenterX, cy: bCenterY });
+
+      const rootAnchorX = dir > 0 ? (centerX + ROOT_W / 2) : (centerX - ROOT_W / 2);
+      const branchAnchorX = dir > 0 ? bx : (bx + BRANCH_W);
+      edges.push({
+        from: 'root', to: b.id, group: b.group, level: 1,
+        x1: rootAnchorX, y1: centerY, x2: branchAnchorX, y2: bCenterY
+      });
+
+      if (ch.length > 0) {
+        const leavesTotalH = ch.length * LEAF_H + (ch.length - 1) * LEAF_GAP;
+        let leafY = bCenterY - leavesTotalH / 2;
+        const lCenterX = centerX + dir * X_LEAF_OFFSET;
+        const lx = lCenterX - LEAF_W / 2;
+
+        ch.forEach(leaf => {
+          const lyCenter = leafY + LEAF_H / 2;
+          positions.set(leaf.id, { x: lx, y: leafY, w: LEAF_W, h: LEAF_H, cx: lCenterX, cy: lyCenter });
+          const bOutX = dir > 0 ? (bx + BRANCH_W) : bx;
+          const lInX = dir > 0 ? lx : (lx + LEAF_W);
+          edges.push({
+            from: b.id, to: leaf.id, group: b.group, level: 2,
+            x1: bOutX, y1: bCenterY, x2: lInX, y2: lyCenter
+          });
+          leafY += LEAF_H + LEAF_GAP;
+        });
+      }
+
+      cursorY += blockH + BRANCH_GAP;
+    });
+  }
+
+  layoutSide(rightBranches, 1);
+  layoutSide(leftBranches, -1);
+
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  positions.forEach(p => {
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x + p.w);
+    minY = Math.min(minY, p.y);
+    maxY = Math.max(maxY, p.y + p.h);
+  });
+  layoutBounds = { minX: minX - 40, maxX: maxX + 40, minY: minY - 40, maxY: maxY + 40 };
+
+  return { positions, edges };
+}
+
+function renderMap() {
+  const { positions, edges } = computeLayout();
+
+  /* Render SVG Edges */
+  const svgW = layoutBounds.maxX + 100;
+  const svgH = layoutBounds.maxY + 100;
+  mapSvg.setAttribute('width', svgW);
+  mapSvg.setAttribute('height', svgH);
+
+  let svgHtml = '';
+  edges.forEach(e => {
+    const col = BRANCH_COLORS[e.group].main;
+    const dx = Math.abs(e.x2 - e.x1) * 0.48;
+    const c1x = e.x2 > e.x1 ? e.x1 + dx : e.x1 - dx;
+    const c2x = e.x2 > e.x1 ? e.x2 - dx : e.x2 + dx;
+    const d = `M ${e.x1} ${e.y1} C ${c1x} ${e.y1}, ${c2x} ${e.y2}, ${e.x2} ${e.y2}`;
+    const isDim = highlightGroup && highlightGroup !== e.group;
+    const isHi = selectedId === e.to || selectedId === e.from;
+    const sw = e.level === 1 ? 3 : 2;
+    svgHtml += `<path class="edge-path${isDim ? ' dimmed' : ''}${isHi ? ' highlighted' : ''}" d="${d}" stroke="${col}" stroke-width="${sw}" opacity="${e.level === 1 ? 0.85 : 0.62}" />`;
+  });
+  mapSvg.innerHTML = svgHtml;
+
+  /* Render HTML Nodes */
+  mapNodes.innerHTML = '';
+  positions.forEach((pos, id) => {
+    const node = nodeMap.get(id);
+    const el = document.createElement('div');
+    const isRoot = id === 'root';
+    const isBranch = !isRoot && node._parent && node._parent.id === 'root';
+    const grp = node.group ? BRANCH_COLORS[node.group] : null;
+
+    let cls = 'map-node ' + (isRoot ? 'node-root' : isBranch ? 'node-branch' : 'node-leaf');
+    if (selectedId === id) cls += ' selected';
+    if (reviewed[id]) cls += ' reviewed';
+    if (highlightGroup && !isRoot && node.group !== highlightGroup) cls += ' dimmed';
+    if (searchMatches.size > 0 && searchMatches.has(id)) cls += ' search-match';
+
+    el.className = cls;
+    el.style.left = pos.x + 'px';
+    el.style.top = pos.y + 'px';
+    el.style.width = pos.w + 'px';
+    el.style.minHeight = pos.h + 'px';
+
+    if (grp && isBranch) {
+      el.style.borderColor = grp.main;
+      el.style.background = grp.bg;
+    } else if (grp && !isRoot) {
+      el.style.borderColor = grp.border;
+    }
+
+    const titleColor = isRoot ? '#FFF' : (isBranch && grp ? grp.main : 'var(--ink)');
+    let inner = `<div class="node-content" data-select="${id}">
+      <span class="node-title" style="color:${titleColor}">${node.title}</span>
+      ${node.sub ? `<span class="node-sub">${node.sub}</span>` : ''}
+    </div>`;
+
+    if (!isRoot) {
+      inner += `<div class="node-meta">
+        <span class="check-badge" title="أُتمت مراجعته">✓</span>
+        ${isBranch ? `<button class="toggle-btn" data-toggle="${id}" style="color:${grp.main}" title="${expanded[id] ? 'طيّ الفرع' : 'توسيع الفرع'}">${expanded[id] ? '−' : '+'}</button>` : ''}
+      </div>`;
+    }
+
+    el.innerHTML = inner;
+    mapNodes.appendChild(el);
+  });
+
+  mapNodes.querySelectorAll('[data-select]').forEach(el => {
+    el.addEventListener('click', ev => {
+      ev.stopPropagation();
+      selectNode(el.dataset.select, true);
+    });
+  });
+  mapNodes.querySelectorAll('[data-toggle]').forEach(btn => {
+    btn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const id = btn.dataset.toggle;
+      expanded[id] = !expanded[id];
+      renderMap();
+    });
+  });
+
+  applyTransform();
+}
+
+function applyTransform() {
+  mapViewport.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+  zoomLabel.textContent = Math.round(scale * 100) + '%';
+}
+
+function fitToView() {
+  const rect = mapStage.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const contentW = layoutBounds.maxX - layoutBounds.minX;
+  const contentH = layoutBounds.maxY - layoutBounds.minY;
+  const pad = 48;
+  const s = Math.min((rect.width - pad) / contentW, (rect.height - pad) / contentH, 1.05);
+  scale = Math.max(0.35, Math.min(s, 1.15));
+  panX = (rect.width - contentW * scale) / 2 - layoutBounds.minX * scale;
+  panY = (rect.height - contentH * scale) / 2 - layoutBounds.minY * scale + 14;
+  applyTransform();
+}
+
+function focusNode(id) {
+  const node = nodeMap.get(id);
+  if (node && node._parent && node._parent.id !== 'root') {
+    expanded[node._parent.id] = true;
+    renderMap();
+  }
+  const { positions } = computeLayout();
+  const pos = positions.get(id);
+  if (!pos) return;
+  const rect = mapStage.getBoundingClientRect();
+  scale = Math.max(scale, 0.85);
+  panX = rect.width / 2 - pos.cx * scale;
+  panY = rect.height / 2 - pos.cy * scale;
+  applyTransform();
+}
+
+/* Detail Panel */
+function selectNode(id, openMobile = false) {
+  selectedId = id;
+  const node = nodeMap.get(id);
+  if (!node) return;
+
+  const grp = node.group ? BRANCH_COLORS[node.group] : { main:'#0F766E', bg:'#ECFDF5', label:'الدرس الأول' };
+  detailCat.textContent = grp.label;
+  detailCat.style.background = grp.bg;
+  detailCat.style.color = grp.main;
+  detailTitle.textContent = node.title;
+
+  let html = '';
+  if (node.desc) html += `<p class="detail-desc">${node.desc}</p>`;
+
+  if (node.facts && node.facts.length) {
+    html += `<div><span class="section-label">أرقام وضوابط مفتاحية</span><div class="pills-row">${node.facts.map(f => `<span class="fact-pill">${f}</span>`).join('')}</div></div>`;
+  }
+
+  if (node.points && node.points.length) {
+    html += `<div><span class="section-label">تفصيل المسألة</span><ul class="points-list">${node.points.map(p => `<li>${p}</li>`).join('')}</ul></div>`;
+  }
+
+  if (node.evidence && node.evidence.length) {
+    html += `<div><span class="section-label">الأدلة والآثار من الدرس</span><div style="display:flex;flex-direction:column;gap:8px">${node.evidence.map(ev => `<div class="evidence-box"><div class="ev-text">${ev.text}</div><div class="ev-src">${ev.src}</div></div>`).join('')}</div></div>`;
+  }
+
+  if (node.khilaf && node.khilaf.length) {
+    html += `<div><span class="section-label">الخلاف الفقهي والراجح</span><div class="khilaf-grid">${node.khilaf.map(k => `<div class="khilaf-card${k.rajih ? ' rajih' : ''}"><div class="khilaf-head"><strong>${k.school}</strong>${k.rajih ? '<span class="rajih-tag">الراجح في الدرس</span>' : ''}</div><p>${k.text}</p></div>`).join('')}</div></div>`;
+  }
+
+  detailBody.innerHTML = html;
+  updateReviewButton();
+  renderMap();
+
+  if (openMobile && window.innerWidth <= 900) {
+    detailPanel.classList.add('mobile-open');
+  }
+}
+
+function updateReviewButton() {
+  const isDone = !!reviewed[selectedId];
+  btnMarkReviewed.classList.toggle('done', isDone);
+  btnMarkReviewed.textContent = isDone ? '✓ أُتمت مراجعته' : 'أتممت مراجعته';
+}
+
+function updateProgress() {
+  const total = flatList.length;
+  const done = flatList.filter(n => reviewed[n.id]).length;
+  progressText.textContent = `${done} / ${total}`;
+  progressFill.style.width = `${Math.round((done / total) * 100)}%`;
+}
+
+/* Legend Bar */
+function renderLegend() {
+  let html = `<button class="legend-chip" data-group="all" style="border-color:${!highlightGroup ? 'var(--emerald)' : 'var(--border)'}"><span class="legend-dot" style="background:var(--emerald)"></span>الكل</button>`;
+  Object.keys(BRANCH_COLORS).forEach(k => {
+    const c = BRANCH_COLORS[k];
+    const active = highlightGroup === k;
+    html += `<button class="legend-chip" data-group="${k}" style="border-color:${active ? c.main : 'var(--border)'};background:${active ? c.bg : 'rgba(255,255,255,0.92)'}"><span class="legend-dot" style="background:${c.main}"></span>${c.label}</button>`;
+  });
+  legendBar.innerHTML = html;
+  legendBar.querySelectorAll('[data-group]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const g = btn.dataset.group;
+      highlightGroup = (g === 'all' || highlightGroup === g) ? null : g;
+      renderLegend();
+      renderMap();
+    });
+  });
+}
+
+/* Comparisons Table */
+function renderKhilafTable(filter = 'all') {
+  const rows = filter === 'all' ? KHILAF_ROWS : KHILAF_ROWS.filter(r => r.cat === filter);
+  document.getElementById('khilafTableBody').innerHTML = rows.map(r => `
+    <tr>
+      <td><strong>${r.issue}</strong></td>
+      <td>${r.op1}</td>
+      <td>${r.op2}</td>
+      <td><span class="badge-adopted">${r.rajih}</span></td>
+    </tr>
+  `).join('');
+}
+
+document.querySelectorAll('#khilafFilters .filter-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#khilafFilters .filter-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderKhilafTable(btn.dataset.filter);
+  });
+});
+
+/* Zakat Calculator */
+function updateCalculators() {
+  /* 1. Gold */
+  const gW = Math.max(0, parseFloat(document.getElementById('goldWeight').value) || 0);
+  const gK = parseFloat(document.getElementById('goldKarat').value) || 24;
+  const pureGold = gW * (gK / 24);
+  const goldDue = pureGold >= 85;
+  const goldZakatPure = goldDue ? pureGold * 0.025 : 0;
+  const goldZakatOrig = goldDue ? gW * 0.025 : 0;
+  const goldEl = document.getElementById('goldResult');
+  goldEl.className = 'calc-result ' + (goldDue ? 'due' : 'exempt');
+  goldEl.innerHTML = `
+    <span class="section-label" style="margin:0">النتيجة (نصاب العراقي: 85 غ خالص)</span>
+    <div class="big-num">${goldDue ? 'تجب الزكاة: ' + goldZakatPure.toFixed(2) + ' غ ذهب خالص' : 'لا تجب الزكاة'}</div>
+    <div class="calc-note">
+      الوزن الصافي المكافئ لعيار 24: <strong>${pureGold.toFixed(2)} غ</strong>
+      ${goldDue ? `— أو ما يعادل <strong>${goldZakatOrig.toFixed(2)} غ</strong> من عيار ${gK} (ربع العشر 2.5%).` : `— ينقص عن النصاب بـ <strong>${(85 - pureGold).toFixed(2)} غ</strong> من الذهب الصافي (على مذهب الشافعية والحنابلة).`}
+    </div>
+  `;
+
+  /* 2. Silver */
+  const sW = Math.max(0, parseFloat(document.getElementById('silverWeight').value) || 0);
+  const sNisab = parseFloat(document.getElementById('silverBasis').value) || 672;
+  const sDue = sW >= sNisab;
+  const sZakat = sDue ? sW * 0.025 : 0;
+  const silverEl = document.getElementById('silverResult');
+  silverEl.className = 'calc-result ' + (sDue ? 'due' : 'exempt');
+  silverEl.innerHTML = `
+    <span class="section-label" style="margin:0">النتيجة (نصاب الفضة: ${sNisab} غ)</span>
+    <div class="big-num">${sDue ? 'تجب الزكاة: ' + sZakat.toFixed(2) + ' غ فضة' : 'لا تجب الزكاة'}</div>
+    <div class="calc-note">
+      ${sDue ? `بلغت الفضة النصاب ووجب فيها ربع العشر (2.5%) عند حولان الحول.` : `ينقص عن النصاب بـ <strong>${(sNisab - sW).toFixed(2)} غ</strong> من الفضة.`}
+    </div>
+  `;
+
+  /* 3. Cash */
+  const cAmt = Math.max(0, parseFloat(document.getElementById('cashAmount').value) || 0);
+  const cStd = document.getElementById('cashStandard').value;
+  const gPrice = Math.max(0, parseFloat(document.getElementById('gramPrice').value) || 0);
+  const gramsNeeded = cStd === 'gold' ? 85 : 672;
+  const cashNisab = gramsNeeded * gPrice;
+  const cDue = gPrice > 0 && cAmt >= cashNisab;
+  const cZakat = cDue ? cAmt * 0.025 : 0;
+  const cashEl = document.getElementById('cashResult');
+  cashEl.className = 'calc-result ' + (cDue ? 'due' : 'exempt');
+  cashEl.innerHTML = `
+    <span class="section-label" style="margin:0">النتيجة (قيمة النصاب: ${cashNisab.toLocaleString('en-US', {maximumFractionDigits:2})})</span>
+    <div class="big-num">${cDue ? 'تجب الزكاة: ' + cZakat.toLocaleString('en-US', {maximumFractionDigits:2}) : 'لا تجب الزكاة'}</div>
+    <div class="calc-note">
+      ${gPrice <= 0 ? 'أدخل سعر الغرام لحساب قيمة النصاب.' : (cDue ? `بلغ المال النصاب (${gramsNeeded} غ × ${gPrice}) ووجب فيه ربع العشر (2.5%) بعد حولان الحول.` : `المبلغ دون قيمة النصاب المحددة بـ ${(cashNisab - cAmt).toLocaleString('en-US', {maximumFractionDigits:2})}.`)}
+    </div>
+  `;
+}
+
+['goldWeight','goldKarat','silverWeight','silverBasis','cashAmount','cashStandard','gramPrice'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateCalculators);
+  document.getElementById(id).addEventListener('change', updateCalculators);
+});
+
+/* Tabs */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.view;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + target).classList.add('active');
+    if (target === 'map') setTimeout(fitToView, 30);
+  });
+});
+
+/* Pan & Zoom Interactions */
+mapStage.addEventListener('pointerdown', e => {
+  if (e.target.closest('.map-node') || e.target.closest('.map-controls') || e.target.closest('.legend-bar')) return;
+  isDragging = true;
+  dragStartX = e.clientX - panX;
+  dragStartY = e.clientY - panY;
+  mapStage.classList.add('dragging');
+  mapStage.setPointerCapture(e.pointerId);
+});
+
+mapStage.addEventListener('pointermove', e => {
+  if (!isDragging) return;
+  panX = e.clientX - dragStartX;
+  panY = e.clientY - dragStartY;
+  applyTransform();
+});
+
+mapStage.addEventListener('pointerup', () => {
+  isDragging = false;
+  mapStage.classList.remove('dragging');
+});
+
+mapStage.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rect = mapStage.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const delta = e.deltaY < 0 ? 1.1 : 0.91;
+  const nextScale = Math.max(0.32, Math.min(2.1, scale * delta));
+  panX = mx - (mx - panX) * (nextScale / scale);
+  panY = my - (my - panY) * (nextScale / scale);
+  scale = nextScale;
+  applyTransform();
+}, { passive: false });
+
+document.getElementById('btnZoomIn').addEventListener('click', () => {
+  scale = Math.min(2.1, scale * 1.15);
+  applyTransform();
+});
+document.getElementById('btnZoomOut').addEventListener('click', () => {
+  scale = Math.max(0.32, scale * 0.87);
+  applyTransform();
+});
+document.getElementById('btnFit').addEventListener('click', fitToView);
+document.getElementById('btnExpandAll').addEventListener('click', () => {
+  TREE.children.forEach(b => { expanded[b.id] = true; });
+  renderMap();
+  fitToView();
+});
+document.getElementById('btnCollapseAll').addEventListener('click', () => {
+  TREE.children.forEach(b => { expanded[b.id] = false; });
+  renderMap();
+  fitToView();
+});
+
+/* Detail Panel Actions */
+btnMarkReviewed.addEventListener('click', () => {
+  if (reviewed[selectedId]) delete reviewed[selectedId];
+  else reviewed[selectedId] = true;
+  try { localStorage.setItem('zakat_mindmap_reviewed_v1', JSON.stringify(reviewed)); } catch (e) {}
+  updateReviewButton();
+  updateProgress();
+  renderMap();
+});
+
+btnNextNode.addEventListener('click', () => {
+  const idx = flatList.findIndex(n => n.id === selectedId);
+  const next = flatList[(idx + 1) % flatList.length];
+  selectNode(next.id, false);
+  focusNode(next.id);
+});
+
+closeDrawer.addEventListener('click', () => {
+  detailPanel.classList.remove('mobile-open');
+});
+
+/* Search */
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  searchMatches.clear();
+  if (!q) {
+    searchResults.classList.remove('open');
+    searchResults.innerHTML = '';
+    renderMap();
+    return;
+  }
+  const hits = flatList.filter(n => {
+    const blob = [
+      n.title, n.sub, n.desc,
+      ...(n.facts || []),
+      ...(n.points || []),
+      ...(n.evidence || []).map(e => e.text + ' ' + e.src),
+      ...(n.khilaf || []).map(k => k.school + ' ' + k.text)
+    ].join(' ').toLowerCase();
+    return blob.includes(q);
+  });
+  hits.forEach(h => searchMatches.add(h.id));
+  if (hits.length) {
+    searchResults.innerHTML = hits.map(h => `
+      <button class="search-item" data-jump="${h.id}">
+        <strong>${h.title}</strong>
+        <span>${h.sub || (h.group ? BRANCH_COLORS[h.group].label : 'الدرس الأول')}</span>
+      </button>
+    `).join('');
+    searchResults.classList.add('open');
+    searchResults.querySelectorAll('[data-jump]').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelector('.tab-btn[data-view="map"]').click();
+        selectNode(b.dataset.jump, true);
+        focusNode(b.dataset.jump);
+        searchResults.classList.remove('open');
+      });
+    });
+  } else {
+    searchResults.innerHTML = '<div style="padding:10px 12px;font-size:12.5px;color:var(--muted)">لا توجد نتائج مطابقة.</div>';
+    searchResults.classList.add('open');
+  }
+  renderMap();
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap')) searchResults.classList.remove('open');
+});
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('view-map').classList.contains('active')) fitToView();
+});
+
+/* Init */
+renderLegend();
+renderKhilafTable('all');
+updateCalculators();
+updateProgress();
+selectNode('root', false);
+setTimeout(fitToView, 60);
+})();
+</script>
+</body>
+</html>
