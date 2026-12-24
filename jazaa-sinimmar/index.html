@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جَزاءُ سِنِمَّار — قصر الخَوَرْنَق | سردٌ بصري بتأثير التوازي العميق</title>
+
+  <!-- الخطوط العربية: Amiri للنص الأدبي والعناوين، و IBM Plex Sans Arabic لواجهة التحكم -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. المتغيرات اللونية والطباعية
+       ========================================================================== */
+    :root {
+      --indigo-deep: #0D1117;
+      --indigo-mid: #161E2E;
+      --sandstone-gold: #C89D5C;
+      --sandstone-light: #E8D2A6;
+      --crimson: #8B1E24;
+      --crimson-glow: #D9434B;
+      --parchment: #F7F3EA;
+      --ink: #1A1815;
+      --ink-muted: #5C554B;
+      --glass-dark: rgba(13, 17, 23, 0.78);
+      --glass-border: rgba(200, 157, 92, 0.28);
+      --font-literary: 'Amiri', Georgia, serif;
+      --font-ui: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--indigo-deep);
+      color: var(--parchment);
+      font-family: var(--font-ui);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--indigo-deep);
+      color: var(--parchment);
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. شريط التحكم العلوي العائم (Minimalist HUD)
+       ========================================================================== */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      background: linear-gradient(to bottom, rgba(13, 17, 23, 0.88) 0%, rgba(13, 17, 23, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hud-brand {
+      pointer-events: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    .hud-title {
+      font-family: var(--font-literary);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sandstone-light);
+      letter-spacing: 0.01em;
+    }
+
+    .hud-subtitle {
+      font-size: 0.78rem;
+      color: rgba(247, 243, 234, 0.65);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .hud-subtitle {
+        display: inline;
+      }
+    }
+
+    .hud-controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .hud-btn {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--parchment);
+      background: rgba(13, 17, 23, 0.72);
+      border: 1px solid rgba(200, 157, 92, 0.35);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--sandstone-gold);
+      background: rgba(200, 157, 92, 0.16);
+    }
+
+    .hud-btn[aria-pressed="true"] {
+      background: var(--sandstone-gold);
+      color: var(--indigo-deep);
+      border-color: var(--sandstone-gold);
+      font-weight: 600;
+    }
+
+    .hud-btn .dot-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.75;
+    }
+
+    /* شريط التقدم الجانبي للفصول الخمسة */
+    .chapter-nav {
+      position: fixed;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0.75rem 0.45rem;
+      background: rgba(13, 17, 23, 0.55);
+      border: 1px solid rgba(200, 157, 92, 0.2);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .chapter-dot-btn {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232, 210, 166, 0.6);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .chapter-dot-btn:hover,
+    .chapter-dot-btn.active {
+      background: var(--sandstone-gold);
+      border-color: var(--sandstone-light);
+      transform: scale(1.25);
+    }
+
+    .chapter-dot-tooltip {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%) translateX(-6px);
+      white-space: nowrap;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--parchment);
+      background: rgba(13, 17, 23, 0.9);
+      border: 1px solid rgba(200, 157, 92, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .chapter-dot-btn:hover .chapter-dot-tooltip,
+    .chapter-dot-btn:focus-visible .chapter-dot-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    @media (max-width: 640px) {
+      .chapter-nav {
+        left: 0.6rem;
+        gap: 0.8rem;
+        padding: 0.55rem 0.35rem;
+      }
+      .hud-top {
+        padding: 0.7rem 0.9rem;
+      }
+      .hud-btn {
+        font-size: 0.72rem;
+        padding: 0.35rem 0.65rem;
+      }
+    }
+
+    /* شريط تقدم التمرير العلوي الرفيع */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 110;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to left, var(--sandstone-gold), var(--crimson-glow));
+      transform-origin: right center;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       3. بنية الفصول ومحرك الطبقات (2.5D Multi-Plane Stage)
+       ========================================================================== */
+    .chapter-stage {
+      position: relative;
+      height: 185vh;
+      width: 100%;
+    }
+
+    .chapter-stage--final {
+      height: 135vh;
+    }
+
+    .sticky-viewport {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      perspective: 1200px;
+      background-color: var(--indigo-deep);
+    }
+
+    /* الطبقات الخمس داخل كل مشهد */
+    .parallax-plane {
+      position: absolute;
+      inset: -8% -4%;
+      width: 108%;
+      height: 116%;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      pointer-events: none;
+    }
+
+    .parallax-plane svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. وضع فحص الطبقات (Depth Inspector)
+       ========================================================================== */
+    .plane-badge {
+      display: none;
+      position: absolute;
+      top: 10%;
+      right: 6%;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      direction: ltr;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      background: rgba(13, 17, 23, 0.9);
+      color: #fff;
+      border: 1px solid currentColor;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    body.inspector-active .plane-badge {
+      display: inline-block;
+    }
+
+    body.inspector-active .parallax-plane[data-plane="0"] {
+      outline: 2px dashed #60A5FA;
+      outline-offset: -14px;
+    }
+    body.inspector-active .parallax-plane[data-plane="0"] .plane-badge {
+      color: #60A5FA;
+      top: 11%;
+    }
+
+    body.inspector-active .parallax-plane[data-plane="1"] {
+      outline: 2px dashed #34D399;
+      outline-offset: -22px;
+    }
+    body.inspector-active .parallax-plane[data-plane="1"] .plane-badge {
+      color: #34D399;
+      top: 16%;
+    }
+
+    body.inspector-active .parallax-plane[data-plane="2"] {
+      outline: 2px dashed #FBBF24;
+      outline-offset: -30px;
+    }
+    body.inspector-active .parallax-plane[data-plane="2"] .plane-badge {
+      color: #FBBF24;
+      top: 21%;
+    }
+
+    body.inspector-active .parallax-plane[data-plane="3"] {
+      outline: 2px dashed #F87171;
+      outline-offset: -38px;
+    }
+    body.inspector-active .parallax-plane[data-plane="3"] .plane-badge {
+      color: #F87171;
+      top: 26%;
+    }
+
+    body.inspector-active .parallax-plane[data-plane="4"] {
+      outline: 2px dashed #C084FC;
+      outline-offset: -46px;
+    }
+    body.inspector-active .parallax-plane[data-plane="4"] .plane-badge {
+      color: #C084FC;
+      top: 31%;
+    }
+
+    /* ==========================================================================
+       5. بطاقات السرد الأدبي (توضع في المساحات المفتوحة بلا حجب للعمارة)
+       ========================================================================== */
+    .narrative-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      padding: 5.2rem 2.2rem 2.8rem 4.2rem;
+    }
+
+    .narrative-layer--top-right {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .narrative-layer--top-left {
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+
+    .narrative-layer--bottom-right {
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+
+    .narrative-layer--center {
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem 2.5rem;
+    }
+
+    .narrative-card {
+      pointer-events: auto;
+      max-width: 470px;
+      background: var(--glass-dark);
+      border: 1px solid var(--glass-border);
+      border-right: 3px solid var(--sandstone-gold);
+      border-radius: 12px;
+      padding: 1.55rem 1.75rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .narrative-card--crimson {
+      border-right-color: var(--crimson-glow);
+    }
+
+    .chapter-kicker {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sandstone-gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+
+    .chapter-kicker--crimson {
+      color: #F28B90;
+    }
+
+    .chapter-heading {
+      font-family: var(--font-literary);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--parchment);
+      margin-bottom: 0.85rem;
+    }
+
+    .chapter-prose {
+      font-family: var(--font-literary);
+      font-size: clamp(1.12rem, 1.65vw, 1.28rem);
+      line-height: 1.9;
+      color: rgba(247, 243, 234, 0.94);
+    }
+
+    .chapter-quote {
+      margin-top: 0.9rem;
+      padding-right: 0.9rem;
+      border-right: 2px solid rgba(200, 157, 92, 0.5);
+      font-family: var(--font-literary);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--sandstone-light);
+    }
+
+    /* مؤشر التمرير في الفصل الأول */
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: rgba(232, 210, 166, 0.8);
+      pointer-events: none;
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, var(--sandstone-gold), transparent);
+      animation: pulseLine 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.35; transform: scaleY(0.75); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* شارة تحول السماء في الفصل الثاني */
+    .sky-phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.95rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(200, 157, 92, 0.14);
+      border: 1px solid rgba(200, 157, 92, 0.35);
+      color: var(--sandstone-light);
+    }
+
+    /* ==========================================================================
+       6. الفصل الخامس — مضرب المثل (بطاقة الرقّ الكلاسيكية)
+       ========================================================================== */
+    .proverb-card {
+      pointer-events: auto;
+      max-width: 720px;
+      width: 100%;
+      text-align: center;
+      background: rgba(247, 243, 234, 0.95);
+      color: var(--ink);
+      border: 1px solid rgba(200, 157, 92, 0.65);
+      border-radius: 16px;
+      padding: 2.6rem 2.4rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .proverb-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--crimson);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .proverb-display {
+      font-family: var(--font-literary);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .proverb-ornament {
+      width: 96px;
+      height: 2px;
+      margin: 0 auto 1.4rem;
+      background: linear-gradient(to right, transparent, var(--sandstone-gold), transparent);
+    }
+
+    .proverb-meaning {
+      font-family: var(--font-literary);
+      font-size: clamp(1.18rem, 2vw, 1.38rem);
+      line-height: 1.95;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+    }
+
+    .proverb-note {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(26, 24, 21, 0.12);
+      padding-top: 1.1rem;
+    }
+
+    /* ==========================================================================
+       7. تأثيرات بصرية خفيفة (وميض الآجرة السرية والنجوم)
+       ========================================================================== */
+    @keyframes keystonePulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .keystone-glow {
+      animation: keystonePulse 3.2s ease-in-out infinite;
+    }
+
+    body.reduce-motion .keystone-glow,
+    body.reduce-motion .scroll-cue-line {
+      animation: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .keystone-glow,
+      .scroll-cue-line {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .narrative-layer {
+        padding: 4.5rem 1.1rem 1.8rem 2.6rem;
+      }
+      .narrative-card {
+        padding: 1.15rem 1.25rem;
+      }
+      .proverb-card {
+        padding: 1.8rem 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط تقدم التمرير العلوي -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- شريط التحكم العائم -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="hud-title">جَزاءُ سِنِمَّار</span>
+      <span class="hud-subtitle">قصر الخَوَرْنَق · سردٌ بصري متعدد الطبقات</span>
+    </div>
+    <div class="hud-controls">
+      <button type="button" class="hud-btn" id="inspectorToggle" aria-pressed="false" title="معاينة طبقات العمق الخمس وإزاحتها الحية">
+        <span class="dot-indicator" aria-hidden="true"></span>
+        <span>فحص الطبقات</span>
+      </button>
+      <button type="button" class="hud-btn" id="motionToggle" aria-pressed="false" title="تخفيف حركة التوازي العميق">
+        <span>تخفيف الحركة</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- شريط التنقل الجانبي بين الفصول -->
+  <nav class="chapter-nav" aria-label="فصول القصة">
+    <button type="button" class="chapter-dot-btn active" data-target="chapter-1" aria-label="الفصل الأول: الحِيرةُ والوَعد">
+      <span class="chapter-dot-tooltip">١. الحِيرةُ والوَعد</span>
+    </button>
+    <button type="button" class="chapter-dot-btn" data-target="chapter-2" aria-label="الفصل الثاني: صرحُ الخَوَرْنَق">
+      <span class="chapter-dot-tooltip">٢. صرحُ الخَوَرْنَق</span>
+    </button>
+    <button type="button" class="chapter-dot-btn" data-target="chapter-3" aria-label="الفصل الثالث: الآجُرَّةُ الواحدة">
+      <span class="chapter-dot-tooltip">٣. الآجُرَّةُ الواحدة</span>
+    </button>
+    <button type="button" class="chapter-dot-btn" data-target="chapter-4" aria-label="الفصل الرابع: شُرفةُ الغَدر">
+      <span class="chapter-dot-tooltip">٤. شُرفةُ الغَدر</span>
+    </button>
+    <button type="button" class="chapter-dot-btn" data-target="chapter-5" aria-label="الفصل الخامس: مَضرِبُ المَثَل">
+      <span class="chapter-dot-tooltip">٥. مَضرِبُ المَثَل</span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ======================================================================
+         الفصل الأول — الحِيرةُ والوَعد
+         ====================================================================== -->
+    <section class="chapter-stage" id="chapter-1" data-chapter="0">
+      <div class="sticky-viewport">
+
+        <!-- Plane 0: سماء الليل والنجوم والهلال -->
+        <div class="parallax-plane" data-plane="0" data-depth="0.05">
+          <span class="plane-badge">Plane 0 · depth: 0.05 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="c1-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#070A12" />
+                <stop offset="55%" stop-color="#111A2E" />
+                <stop offset="100%" stop-color="#1F2940" />
+              </linearGradient>
+              <radialGradient id="c1-moon-glow" cx="24%" cy="22%" r="22%">
+                <stop offset="0%" stop-color="#E8D2A6" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#E8D2A6" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#c1-sky)" />
+            <rect width="1440" height="900" fill="url(#c1-moon-glow)" />
+            <!-- هلال الليل -->
+            <path d="M 355 160 A 38 38 0 1 0 385 218 A 30 30 0 1 1 355 160 Z" fill="#F2E2BF" opacity="0.92" />
+            <!-- نجوم متفرقة -->
+            <g fill="#F7F3EA">
+              <circle cx="140" cy="110" r="1.5" opacity="0.8" />
+              <circle cx="240" cy="75" r="1.1" opacity="0.6" />
+              <circle cx="460" cy="130" r="1.8" opacity="0.9" />
+              <circle cx="590" cy="88" r="1.2" opacity="0.65" />
+              <circle cx="710" cy="145" r="1.5" opacity="0.75" />
+              <circle cx="840" cy="95" r="2" opacity="0.85" />
+              <circle cx="980" cy="160" r="1.3" opacity="0.6" />
+              <circle cx="1120" cy="105" r="1.7" opacity="0.8" />
+              <circle cx="1270" cy="140" r="1.2" opacity="0.7" />
+              <circle cx="1340" cy="80" r="1.6" opacity="0.85" />
+              <circle cx="510" cy="230" r="1.1" opacity="0.5" />
+              <circle cx="780" cy="210" r="1.2" opacity="0.55" />
+              <circle cx="1050" cy="240" r="1.4" opacity="0.6" />
+              <circle cx="195" cy="250" r="1.2" opacity="0.55" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Plane 1: الكثبان الرملية البعيدة وأفق الحيرة -->
+        <div class="parallax-plane" data-plane="1" data-depth="0.15">
+          <span class="plane-badge">Plane 1 · depth: 0.15 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M 0 560 Q 240 490 520 545 T 1060 520 T 1440 555 L 1440 900 L 0 900 Z" fill="#1B2233" />
+            <path d="M 0 610 Q 360 545 720 605 T 1440 585 L 1440 900 L 0 900 Z" fill="#23293A" />
+          </svg>
+        </div>
+
+        <!-- Plane 2: نهر الفرات اللامع تحت ضوء القمر وأطلال أسوار الحيرة البعيدة -->
+        <div class="parallax-plane" data-plane="2" data-depth="0.35">
+          <span class="plane-badge">Plane 2 · depth: 0.35 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="c1-river" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1A2B42" />
+                <stop offset="30%" stop-color="#5C6E85" />
+                <stop offset="55%" stop-color="#223550" />
+                <stop offset="100%" stop-color="#142033" />
+              </linearGradient>
+            </defs>
+            <!-- شريط الفرات -->
+            <path d="M 0 645 Q 320 620 680 658 T 1440 640 L 1440 705 Q 1080 725 680 695 T 0 710 Z" fill="url(#c1-river)" opacity="0.88" />
+            <!-- انعكاس ضوء الهلال على الماء -->
+            <g stroke="#E8D2A6" stroke-linecap="round" opacity="0.45">
+              <line x1="315" y1="655" x2="395" y2="655" stroke-width="2.5" />
+              <line x1="330" y1="668" x2="385" y2="668" stroke-width="2" />
+              <line x1="342" y1="680" x2="376" y2="680" stroke-width="1.5" />
+            </g>
+            <!-- كثبان الضفة القريبة -->
+            <path d="M 0 695 Q 340 660 720 715 T 1440 685 L 1440 900 L 0 900 Z" fill="#181A22" />
+          </svg>
+        </div>
+
+        <!-- Plane 3: أعمدة حجرية أمامية ومشارف الموقع المختار -->
+        <div class="parallax-plane" data-plane="3" data-depth="0.65">
+          <span class="plane-badge">Plane 3 · depth: 0.65 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- قوس حجري أمامي على اليسار -->
+            <path d="M 0 900 L 0 380 L 130 380 L 130 510 Q 130 430 220 430 L 220 900 Z" fill="#0F1117" />
+            <rect x="0" y="370" width="145" height="16" fill="#2A241D" />
+            <!-- كتل حجرية أسفل المشهد -->
+            <path d="M 0 770 Q 380 735 790 790 T 1440 760 L 1440 900 L 0 900 Z" fill="#0B0D12" />
+          </svg>
+        </div>
+
+        <!-- Plane 4: غبار صحراوي وسديم ليلي -->
+        <div class="parallax-plane" data-plane="4" data-depth="0.9">
+          <span class="plane-badge">Plane 4 · depth: 0.90 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="#E8D2A6" opacity="0.22">
+              <circle cx="280" cy="480" r="3" />
+              <circle cx="490" cy="560" r="2.2" />
+              <circle cx="760" cy="430" r="2.8" />
+              <circle cx="940" cy="610" r="3.4" />
+              <circle cx="1180" cy="510" r="2.5" />
+              <circle cx="620" cy="700" r="2.2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- طبقة السرد الأدبي -->
+        <div class="narrative-layer narrative-layer--top-right">
+          <article class="narrative-card">
+            <span class="chapter-kicker">الفصل الأول</span>
+            <h1 class="chapter-heading">الحِيرةُ والوَعد</h1>
+            <p class="chapter-prose">
+              على ضفاف الفرات في أطراف الحِيرة، أراد النعمانُ بنُ امرئ القيس صرحًا يُخلّد ملكَه ويُبهر العربَ والعجم، فاستدعى البَنّاء الروميّ البارع سِنِمَّار، وعاهده على الجزاء الأوفى إن هو أقام قصرًا لا يُضاهى في الأرض.
+            </p>
+            <p class="chapter-quote">
+              فأقبل البناءُ يخطّط في سكون الصحراء، ويعقد العزم على أعجوبةٍ من الحجر والضوء.
+            </p>
+          </article>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>مرِّر للأسفل لمتابعة القصة</span>
+          <span class="scroll-cue-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         الفصل الثاني — صرحُ الخَوَرْنَق (مع تحوّل لون السماء: صباح ← ظهيرة ← أصيل)
+         ====================================================================== -->
+    <section class="chapter-stage" id="chapter-2" data-chapter="1">
+      <div class="sticky-viewport">
+
+        <!-- Plane 0: سماء متغيرة مع التمرير + قرص الشمس -->
+        <div class="parallax-plane" data-plane="0" data-depth="0.05">
+          <span class="plane-badge">Plane 0 · depth: 0.05 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="c2-sky-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="c2-stop-top" offset="0%" stop-color="#D9C7A7" />
+                <stop id="c2-stop-mid" offset="52%" stop-color="#EBD9B7" />
+                <stop id="c2-stop-bot" offset="100%" stop-color="#F7EFE0" />
+              </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#c2-sky-grad)" />
+            <!-- الشمس -->
+            <circle id="c2-sun" cx="380" cy="240" r="68" fill="#FFF7E2" opacity="0.88" />
+          </svg>
+        </div>
+
+        <!-- Plane 1: جبال بعيدة وسحب خفيفة -->
+        <div class="parallax-plane" data-plane="1" data-depth="0.15">
+          <span class="plane-badge">Plane 1 · depth: 0.15 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M 0 640 L 210 545 L 430 610 L 680 530 L 960 605 L 1220 550 L 1440 620 L 1440 900 L 0 900 Z" fill="#8D735B" opacity="0.45" />
+            <!-- سحب أفقية رقيقة -->
+            <ellipse cx="320" cy="310" rx="190" ry="18" fill="#FFF8EB" opacity="0.28" />
+            <ellipse cx="1080" cy="240" rx="230" ry="20" fill="#FFF8EB" opacity="0.22" />
+          </svg>
+        </div>
+
+        <!-- Plane 2: صرح الخورنق المهيب (أبراج وقباب وأقواس حجرية متعددة الطوابق) -->
+        <div class="parallax-plane" data-plane="2" data-depth="0.35">
+          <span class="plane-badge">Plane 2 · depth: 0.35 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="palace-stone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D9BA84" />
+                <stop offset="55%" stop-color="#B08952" />
+                <stop offset="100%" stop-color="#6B4E2D" />
+              </linearGradient>
+              <linearGradient id="palace-shadow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#523A20" />
+                <stop offset="100%" stop-color="#87653A" />
+              </linearGradient>
+            </defs>
+
+            <!-- القاعدة الصخرية العريضة للقصر -->
+            <polygon points="120,760 210,630 890,630 980,760 980,900 120,900" fill="#4A3622" />
+
+            <!-- الجناح الأيمن -->
+            <rect x="650" y="380" width="210" height="260" fill="url(#palace-stone)" />
+            <rect x="830" y="380" width="30" height="260" fill="url(#palace-shadow)" />
+            <!-- شرفات الجناح الأيمن -->
+            <path d="M 650 380 L 650 362 L 672 362 L 672 374 L 694 374 L 694 362 L 716 362 L 716 374 L 738 374 L 738 362 L 760 362 L 760 374 L 782 374 L 782 362 L 804 362 L 804 374 L 826 374 L 826 362 L 860 362 L 860 380 Z" fill="#C89D5C" />
+
+            <!-- الجناح الأيسر -->
+            <rect x="240" y="400" width="190" height="240" fill="url(#palace-stone)" />
+            <rect x="240" y="400" width="32" height="240" fill="url(#palace-shadow)" />
+
+            <!-- البرج المركزي الشاهق للخورنق -->
+            <rect x="415" y="210" width="250" height="430" fill="url(#palace-stone)" />
+            <rect x="415" y="210" width="38" height="430" fill="url(#palace-shadow)" opacity="0.65" />
+            <!-- التاج والقبّة العلوية -->
+            <path d="M 465 210 Q 540 125 615 210 Z" fill="#C89D5C" />
+            <rect x="537" y="106" width="6" height="32" fill="#E8D2A6" />
+            <circle cx="540" cy="102" r="7" fill="#E8D2A6" />
+
+            <!-- صف الأقواس الكبرى في الطابق الأوسط -->
+            <g fill="#2A1E13">
+              <path d="M 455 430 L 455 345 Q 485 310 515 345 L 515 430 Z" />
+              <path d="M 565 430 L 565 345 Q 595 310 625 345 L 625 430 Z" />
+              <!-- البوابة الرئيسية -->
+              <path d="M 495 640 L 495 510 Q 540 462 585 510 L 585 640 Z" />
+              <!-- نوافذ الجناحين -->
+              <path d="M 295 520 L 295 468 Q 315 448 335 468 L 335 520 Z" />
+              <path d="M 360 520 L 360 468 Q 380 448 400 468 L 400 520 Z" />
+              <path d="M 695 510 L 695 458 Q 715 438 735 458 L 735 510 Z" />
+              <path d="M 760 510 L 760 458 Q 780 438 800 458 L 800 510 Z" />
+            </g>
+
+            <!-- خطوط إفريز معماري -->
+            <rect x="405" y="210" width="270" height="12" fill="#E8D2A6" opacity="0.8" />
+            <rect x="415" y="445" width="250" height="8" fill="#E8D2A6" opacity="0.55" />
+          </svg>
+        </div>
+
+        <!-- Plane 3: درابزين وشرفات حجرية أمامية -->
+        <div class="parallax-plane" data-plane="3" data-depth="0.65">
+          <span class="plane-badge">Plane 3 · depth: 0.65 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M 0 775 L 1440 740 L 1440 900 L 0 900 Z" fill="#1D1712" />
+            <rect x="0" y="758" width="1440" height="14" fill="#3B2E22" transform="rotate(-1.3 720 765)" />
+          </svg>
+        </div>
+
+        <!-- Plane 4: هباء ضوئي وغبار ذهبي -->
+        <div class="parallax-plane" data-plane="4" data-depth="0.9">
+          <span class="plane-badge">Plane 4 · depth: 0.90 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="#FFF4D6" opacity="0.35">
+              <circle cx="240" cy="340" r="3" />
+              <circle cx="510" cy="270" r="2.5" />
+              <circle cx="880" cy="390" r="3.5" />
+              <circle cx="1140" cy="470" r="2.2" />
+              <circle cx="680" cy="590" r="3" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- طبقة السرد الأدبي -->
+        <div class="narrative-layer narrative-layer--top-right">
+          <article class="narrative-card">
+            <span class="chapter-kicker">الفصل الثاني</span>
+            <h2 class="chapter-heading">صرحُ الخَوَرْنَق</h2>
+            <p class="chapter-prose">
+              أقام سِنِمَّار قصرَ الخَوَرْنَق في عشرين عامًا، فجاء آيةً في الإحكام والبهاء؛ تتبدّل ألوانُ حجارته مع تعاقب النهار، فتُشرق بالغداة بياضًا صافيًا، وتتلألأ بالظهيرة ذهبًا، وتميل عند الأصيل إلى الحمرة الأرجوانية.
+            </p>
+            <div class="sky-phase-pill" id="skyPhaseLabel">طور الضوء: إشراقة الغداة</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         الفصل الثالث — الآجُرَّةُ الواحدة
+         ====================================================================== -->
+    <section class="chapter-stage" id="chapter-3" data-chapter="2">
+      <div class="sticky-viewport">
+
+        <!-- Plane 0: عمق الرواق الداخلي المظلم -->
+        <div class="parallax-plane" data-plane="0" data-depth="0.05">
+          <span class="plane-badge">Plane 0 · depth: 0.05 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="c3-depth" cx="38%" cy="52%" r="60%">
+                <stop offset="0%" stop-color="#29211A" />
+                <stop offset="60%" stop-color="#14110E" />
+                <stop offset="100%" stop-color="#090807" />
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#c3-depth)" />
+          </svg>
+        </div>
+
+        <!-- Plane 1: الجدار الحجري العميق والآجرة السرية المتوهجة -->
+        <div class="parallax-plane" data-plane="1" data-depth="0.15">
+          <span class="plane-badge">Plane 1 · depth: 0.15 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="keystone-aura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F5C36A" stop-opacity="0.75" />
+                <stop offset="50%" stop-color="#C89D5C" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#C89D5C" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- صفوف حجارة الجدار الداخلي -->
+            <g stroke="#2F261D" stroke-width="2" fill="#1C1611">
+              <rect x="260" y="260" width="110" height="50" />
+              <rect x="370" y="260" width="110" height="50" />
+              <rect x="480" y="260" width="110" height="50" />
+              <rect x="590" y="260" width="110" height="50" />
+              <rect x="315" y="310" width="110" height="50" />
+              <rect x="425" y="310" width="110" height="50" />
+              <rect x="535" y="310" width="110" height="50" />
+              <rect x="260" y="360" width="110" height="50" />
+              <rect x="370" y="360" width="110" height="50" />
+              <rect x="590" y="360" width="110" height="50" />
+              <rect x="315" y="410" width="110" height="50" />
+              <rect x="425" y="410" width="110" height="50" />
+              <rect x="535" y="410" width="110" height="50" />
+              <rect x="260" y="460" width="110" height="50" />
+              <rect x="370" y="460" width="110" height="50" />
+              <rect x="480" y="460" width="110" height="50" />
+              <rect x="590" y="460" width="110" height="50" />
+            </g>
+
+            <!-- هالة الآجرة الواحدة السرية -->
+            <circle cx="535" cy="385" r="140" fill="url(#keystone-aura)" class="keystone-glow" />
+            <!-- الآجرة السرية (Keystone Brick) -->
+            <rect x="480" y="360" width="110" height="50" fill="#D9A754" stroke="#FFF2CC" stroke-width="2.5" class="keystone-glow" />
+            <!-- خطوط ضغط هندسية تتفرع من الآجرة -->
+            <g stroke="#E8D2A6" stroke-width="1" stroke-dasharray="4 6" opacity="0.4">
+              <line x1="535" y1="360" x2="535" y2="180" />
+              <line x1="480" y1="385" x2="290" y2="385" />
+              <line x1="590" y1="385" x2="770" y2="385" />
+              <line x1="535" y1="410" x2="535" y2="620" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Plane 2: أقواس الرواق الوسطى المتتابعة -->
+        <div class="parallax-plane" data-plane="2" data-depth="0.35">
+          <span class="plane-badge">Plane 2 · depth: 0.35 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M 0 0 L 1440 0 L 1440 900 L 0 900 Z M 300 840 L 300 340 Q 535 120 770 340 L 770 840 Z" fill="#171310" fill-rule="evenodd" />
+            <!-- حافة القوس الحجرية -->
+            <path d="M 300 840 L 300 340 Q 535 120 770 340 L 770 840" fill="none" stroke="#6E5539" stroke-width="6" opacity="0.65" />
+          </svg>
+        </div>
+
+        <!-- Plane 3: القوس الأمامي الضخم والأعمدة القريبة -->
+        <div class="parallax-plane" data-plane="3" data-depth="0.65">
+          <span class="plane-badge">Plane 3 · depth: 0.65 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M 0 0 L 1440 0 L 1440 900 L 0 900 Z M 150 900 L 150 280 Q 535 -20 920 280 L 920 900 Z" fill="#0C0A09" fill-rule="evenodd" />
+            <path d="M 150 900 L 150 280 Q 535 -20 920 280 L 920 900" fill="none" stroke="#3D2F21" stroke-width="8" opacity="0.8" />
+          </svg>
+        </div>
+
+        <!-- Plane 4: ذرات غبار تسبح في شعاع الضوء -->
+        <div class="parallax-plane" data-plane="4" data-depth="0.9">
+          <span class="plane-badge">Plane 4 · depth: 0.90 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="#F5C36A" opacity="0.32">
+              <circle cx="440" cy="310" r="2.2" />
+              <circle cx="590" cy="430" r="3" />
+              <circle cx="490" cy="520" r="2" />
+              <circle cx="640" cy="340" r="2.6" />
+              <circle cx="380" cy="470" r="2.4" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- طبقة السرد الأدبي -->
+        <div class="narrative-layer narrative-layer--top-right">
+          <article class="narrative-card">
+            <span class="chapter-kicker">الفصل الثالث</span>
+            <h2 class="chapter-heading">الآجُرَّةُ الواحدة</h2>
+            <p class="chapter-prose">
+              ولمّا استوى البنيانُ وقف سِنِمَّار يُري الملكَ أعاجيبَ صنعته، فأفشى له سرّاً لم يكن يعلمه أحدٌ سواه: إن في هذا القصر آجُرّةً واحدةً إن زالت من موضعها انقضّ الصرحُ كلّه وهوى من أساسه.
+            </p>
+            <p class="chapter-quote">
+              «لو علمتُ أنكم توفّونني أجري وتصنعون بي ما أنا أهله، لبنيتُ بناءً يدور مع الشمس حيثما دارت.»
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         الفصل الرابع — شُرفةُ الغَدر
+         ====================================================================== -->
+    <section class="chapter-stage" id="chapter-4" data-chapter="3">
+      <div class="sticky-viewport">
+
+        <!-- Plane 0: سماء الغروب القرمزية الداكنة فوق الهاوية -->
+        <div class="parallax-plane" data-plane="0" data-depth="0.05">
+          <span class="plane-badge">Plane 0 · depth: 0.05 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="c4-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14090C" />
+                <stop offset="48%" stop-color="#3E1419" />
+                <stop offset="100%" stop-color="#7A2825" />
+              </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#c4-sky)" />
+          </svg>
+        </div>
+
+        <!-- Plane 1: قاع الصحراء السحيق في الأسفل (منظور علوي شاهق) -->
+        <div class="parallax-plane" data-plane="1" data-depth="0.15">
+          <span class="plane-badge">Plane 1 · depth: 0.15 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- خطوط الكثبان البعيدة جداً في الأسفل -->
+            <path d="M 0 650 Q 360 610 720 660 T 1440 630 L 1440 900 L 0 900 Z" fill="#2A1614" />
+            <path d="M 0 730 Q 420 695 840 745 T 1440 715 L 1440 900 L 0 900 Z" fill="#1D0F0E" />
+            <!-- مجرى الفرات البعيد كخيط رفيع في القاع -->
+            <path d="M 0 795 Q 480 770 960 810 T 1440 785" fill="none" stroke="#8C5A4C" stroke-width="5" opacity="0.45" />
+          </svg>
+        </div>
+
+        <!-- Plane 2: سحب عابرة بين الشرفة والأرض السحيقة -->
+        <div class="parallax-plane" data-plane="2" data-depth="0.35">
+          <span class="plane-badge">Plane 2 · depth: 0.35 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <ellipse cx="340" cy="540" rx="290" ry="38" fill="#B86B5E" opacity="0.22" />
+            <ellipse cx="980" cy="610" rx="340" ry="44" fill="#9E4A42" opacity="0.24" />
+            <ellipse cx="620" cy="460" rx="220" ry="26" fill="#D48C78" opacity="0.16" />
+          </svg>
+        </div>
+
+        <!-- Plane 3: شرفة الخورنق العالية وحافة الهاوية الحجرية -->
+        <div class="parallax-plane" data-plane="3" data-depth="0.65">
+          <span class="plane-badge">Plane 3 · depth: 0.65 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- جدار البرج الهابط نحو العمق على اليمين -->
+            <polygon points="1080,0 1440,0 1440,900 1230,900" fill="#120D0C" />
+            <!-- حافة الشرفة العلوية المسننة -->
+            <polygon points="0,780 340,720 340,900 0,900" fill="#16100F" />
+            <rect x="0" y="745" width="340" height="22" fill="#2E1E1B" transform="rotate(-10 170 755)" />
+            <!-- خطوط حجرية تبرز الارتفاع الشاهق -->
+            <g stroke="#3A2622" stroke-width="2" opacity="0.6">
+              <line x1="1120" y1="180" x2="1440" y2="150" />
+              <line x1="1150" y1="360" x2="1440" y2="330" />
+              <line x1="1180" y1="540" x2="1440" y2="510" />
+              <line x1="1210" y1="720" x2="1440" y2="690" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Plane 4: ضباب متصاعد وهباء الريح -->
+        <div class="parallax-plane" data-plane="4" data-depth="0.9">
+          <span class="plane-badge">Plane 4 · depth: 0.90 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="#E8B4A0" stroke-width="1.5" opacity="0.22" stroke-linecap="round">
+              <line x1="220" y1="260" x2="360" y2="250" />
+              <line x1="640" y1="380" x2="820" y2="365" />
+              <line x1="410" y1="620" x2="570" y2="608" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- طبقة السرد الأدبي -->
+        <div class="narrative-layer narrative-layer--top-right">
+          <article class="narrative-card narrative-card--crimson">
+            <span class="chapter-kicker chapter-kicker--crimson">الفصل الرابع</span>
+            <h2 class="chapter-heading">شُرفةُ الغَدر</h2>
+            <p class="chapter-prose">
+              خشي النعمانُ أن يبني سِنِمَّار لغيره قصرًا يفوق الخَوَرْنَق، أو أن يبوح بسرّ الآجرة الواحدة؛ فما كان منه إلا أن أمر بإلقائه من أعلى شرفةٍ في القصر الذي أفنى فيه عمره، فهوى من شاهقٍ لقي به حتفه.
+            </p>
+            <p class="chapter-quote">
+              وهكذا انقلب الإحسانُ المتقنُ سببًا للهلاك، وصار الوعدُ غدرًا لا يُمحى ذكره.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         الفصل الخامس — مَضرِبُ المَثَل
+         ====================================================================== -->
+    <section class="chapter-stage chapter-stage--final" id="chapter-5" data-chapter="4">
+      <div class="sticky-viewport">
+
+        <!-- Plane 0: سماء الشفق الهادئ -->
+        <div class="parallax-plane" data-plane="0" data-depth="0.05">
+          <span class="plane-badge">Plane 0 · depth: 0.05 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="c5-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0D1117" />
+                <stop offset="65%" stop-color="#1A2233" />
+                <stop offset="100%" stop-color="#2B2724" />
+              </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#c5-sky)" />
+          </svg>
+        </div>
+
+        <!-- Plane 1: طيف القصر البعيد في الأفق -->
+        <div class="parallax-plane" data-plane="1" data-depth="0.15">
+          <span class="plane-badge">Plane 1 · depth: 0.15 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M 0 760 L 420 760 L 440 690 L 540 690 L 560 620 L 660 620 L 680 690 L 780 690 L 800 760 L 1440 760 L 1440 900 L 0 900 Z" fill="#141821" opacity="0.7" />
+          </svg>
+        </div>
+
+        <!-- Plane 2: زخرفة هندسية أفقية خفيفة -->
+        <div class="parallax-plane" data-plane="2" data-depth="0.35">
+          <span class="plane-badge">Plane 2 · depth: 0.35 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <line x1="120" y1="810" x2="1320" y2="810" stroke="#C89D5C" stroke-width="1" opacity="0.22" />
+          </svg>
+        </div>
+
+        <!-- Plane 3: إطار معماري سفلي هادئ -->
+        <div class="parallax-plane" data-plane="3" data-depth="0.65">
+          <span class="plane-badge">Plane 3 · depth: 0.65 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect x="0" y="855" width="1440" height="45" fill="#0B0E14" />
+          </svg>
+        </div>
+
+        <!-- Plane 4: نجوم الشفق -->
+        <div class="parallax-plane" data-plane="4" data-depth="0.9">
+          <span class="plane-badge">Plane 4 · depth: 0.90 · Y: 0px</span>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="#E8D2A6" opacity="0.35">
+              <circle cx="190" cy="180" r="1.8" />
+              <circle cx="1220" cy="210" r="2" />
+              <circle cx="1090" cy="130" r="1.4" />
+              <circle cx="310" cy="120" r="1.5" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- بطاقة المثل العربي -->
+        <div class="narrative-layer narrative-layer--center">
+          <article class="proverb-card">
+            <p class="proverb-eyebrow">مَضرِبُ المَثَل في لسان العرب</p>
+            <h2 class="proverb-display">«جَزاءُ سِنِمَّار»</h2>
+            <div class="proverb-ornament" aria-hidden="true"></div>
+            <p class="proverb-meaning">
+              مَثَلٌ عربيٌّ قديمٌ يُضرب لمن يُقابل الإحسانَ بالإساءة، ويُجازي المُتقِنَ الأمينَ على صنيعه بالغدر والضرر؛ وقد سارت به الركبان وتناقلته كتب الأمثال والأدب منذ الجاهلية.
+            </p>
+            <p class="proverb-note">
+              صُمّمت هذه التجربة السردية وفق منهج التوازي العميق متعدد الطبقات (2.5D Multi-Plane Parallax) برسومٍ معماريةٍ وطبيعيةٍ خالصةٍ بـ SVG، بلا صور خارجية ولا كائنات حية، مع دعم كامل للغة العربية وفحص الطبقات الحي.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * محرك التوازي العميق متعدد الطبقات (2.5D Multi-Plane Parallax Engine)
+     * يعتمد على requestAnimationFrame والاستيفاء الخطي (lerp) لحركة ناعمة بسرعة 60 إطارًا/ثانية.
+     */
+    (function () {
+      try {
+        const stages = Array.from(document.querySelectorAll('.chapter-stage'));
+        const navDots = Array.from(document.querySelectorAll('.chapter-dot-btn'));
+        const progressBar = document.getElementById('scrollProgressBar');
+        const inspectorToggle = document.getElementById('inspectorToggle');
+        const motionToggle = document.getElementById('motionToggle');
+
+        // عناصر تحوّل السماء في الفصل الثاني
+        const c2StopTop = document.getElementById('c2-stop-top');
+        const c2StopMid = document.getElementById('c2-stop-mid');
+        const c2StopBot = document.getElementById('c2-stop-bot');
+        const c2Sun = document.getElementById('c2-sun');
+        const skyPhaseLabel = document.getElementById('skyPhaseLabel');
+
+        let reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let inspectorActive = false;
+
+        if (reduceMotion) {
+          document.body.classList.add('reduce-motion');
+          motionToggle.setAttribute('aria-pressed', 'true');
+        }
+
+        // حالة التمرير السلس
+        let currentScrollY = window.scrollY || 0;
+        let targetScrollY = currentScrollY;
+
+        // دالة الاستيفاء الخطي
+        function lerp(start, end, factor) {
+          return start + (end - start) * factor;
+        }
+
+        // دالة مزج الألوان بصيغة Hex
+        function mixHex(hexA, hexB, t) {
+          const a = parseInt(hexA.slice(1), 16);
+          const b = parseInt(hexB.slice(1), 16);
+          const rA = (a >> 16) & 255, gA = (a >> 8) & 255, bA = a & 255;
+          const rB = (b >> 16) & 255, gB = (b >> 8) & 255, bB = b & 255;
+          const r = Math.round(lerp(rA, rB, t));
+          const g = Math.round(lerp(gA, gB, t));
+          const bl = Math.round(lerp(bA, bB, t));
+          return '#' + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
+        }
+
+        // تحديث ألوان سماء الفصل الثاني (صباح ← ظهيرة ← أصيل)
+        function updateChapter2Sky(progress) {
+          const p = Math.max(0, Math.min(1, progress));
+          let topC, midC, botC, label;
+
+          if (p < 0.5) {
+            const t = p * 2;
+            // من إشراقة الغداة العاجية إلى ذهب الظهيرة
+            topC = mixHex('#D9C7A7', '#C98A3A', t);
+            midC = mixHex('#EBD9B7', '#E6B360', t);
+            botC = mixHex('#F7EFE0', '#F5D693', t);
+            label = t < 0.45 ? 'طور الضوء: إشراقة الغداة (بياضٌ صافٍ)' : 'طور الضوء: وهج الظهيرة (ذهبٌ متلألئ)';
+          } else {
+            const t = (p - 0.5) * 2;
+            // من ذهب الظهيرة إلى حمرة الأصيل الأرجوانية
+            topC = mixHex('#C98A3A', '#3B1D36', t);
+            midC = mixHex('#E6B360', '#7D2E3F', t);
+            botC = mixHex('#F5D693', '#C96B52', t);
+            label = t < 0.35 ? 'طور الضوء: وهج الظهيرة (ذهبٌ متلألئ)' : 'طور الضوء: حُمرة الأصيل الأرجوانية';
+          }
+
+          if (c2StopTop) c2StopTop.setAttribute('stop-color', topC);
+          if (c2StopMid) c2StopMid.setAttribute('stop-color', midC);
+          if (c2StopBot) c2StopBot.setAttribute('stop-color', botC);
+          if (skyPhaseLabel) skyPhaseLabel.textContent = label;
+
+          if (c2Sun) {
+            const sunCx = lerp(340, 1020, p);
+            const sunCy = 260 - Math.sin(p * Math.PI) * 110;
+            c2Sun.setAttribute('cx', sunCx.toFixed(1));
+            c2Sun.setAttribute('cy', sunCy.toFixed(1));
+          }
+        }
+
+        // تحديث مواضع الطبقات في كل إطار
+        function renderFrame() {
+          targetScrollY = window.scrollY || window.pageYOffset || 0;
+          currentScrollY = reduceMotion ? targetScrollY : lerp(currentScrollY, targetScrollY, 0.1);
+
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const totalProgress = docHeight > 0 ? Math.min(1, Math.max(0, currentScrollY / docHeight)) : 0;
+          if (progressBar) {
+            progressBar.style.width = (totalProgress * 100).toFixed(2) + '%';
+          }
+
+          let activeChapterIdx = 0;
+
+          stages.forEach(function (stage, idx) {
+            const stageTop = stage.offsetTop;
+            const stageHeight = stage.offsetHeight;
+            const scrollRange = Math.max(1, stageHeight - window.innerHeight);
+            const rawProgress = (currentScrollY - stageTop) / scrollRange;
+            const clamped = Math.max(-0.5, Math.min(1.5, rawProgress));
+
+            if (currentScrollY >= stageTop - window.innerHeight * 0.35) {
+              activeChapterIdx = idx;
+            }
+
+            // تحوّل سماء الفصل الثاني
+            if (idx === 1) {
+              updateChapter2Sky(rawProgress);
+            }
+
+            // تحريك الطبقات الخمس
+            const planes = stage.querySelectorAll('.parallax-plane');
+            planes.forEach(function (plane) {
+              const depth = parseFloat(plane.getAttribute('data-depth')) || 0;
+              const planeNum = plane.getAttribute('data-plane');
+              const translateY = reduceMotion ? 0 : -(clamped - 0.5) * depth * 170;
+              const scale = reduceMotion ? 1 : 1 + Math.max(0, clamped) * depth * 0.055;
+
+              plane.style.transform =
+                'translate3d(0, ' + translateY.toFixed(2) + 'px, 0) scale(' + scale.toFixed(4) + ')';
+
+              if (inspectorActive) {
+                const badge = plane.querySelector('.plane-badge');
+                if (badge) {
+                  const sign = translateY >= 0 ? '+' : '';
+                  badge.textContent =
+                    'Plane ' + planeNum + ' · depth: ' + depth.toFixed(2) + ' · Y: ' + sign + Math.round(translateY) + 'px';
+                }
+              }
+            });
+          });
+
+          // تحديث النقطة النشطة في شريط التنقل الجانبي
+          navDots.forEach(function (dot, i) {
+            dot.classList.toggle('active', i === activeChapterIdx);
+          });
+
+          window.requestAnimationFrame(renderFrame);
+        }
+
+        // زر فحص الطبقات
+        if (inspectorToggle) {
+          inspectorToggle.addEventListener('click', function () {
+            inspectorActive = !inspectorActive;
+            document.body.classList.toggle('inspector-active', inspectorActive);
+            inspectorToggle.setAttribute('aria-pressed', String(inspectorActive));
+          });
+        }
+
+        // زر تخفيف الحركة
+        if (motionToggle) {
+          motionToggle.addEventListener('click', function () {
+            reduceMotion = !reduceMotion;
+            document.body.classList.toggle('reduce-motion', reduceMotion);
+            motionToggle.setAttribute('aria-pressed', String(reduceMotion));
+          });
+        }
+
+        // التنقل السلس عند النقر على نقاط الفصول
+        navDots.forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            const targetId = dot.getAttribute('data-target');
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
+          });
+        });
+
+        window.onload = function () {
+          window.requestAnimationFrame(renderFrame);
+        };
+      } catch (err) {
+        console.error('خطأ في محرك التوازي العميق:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
