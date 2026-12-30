@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الموسوعة الاستقصائية لأقوال علماء المذاهب الأربعة في تهنئة غير المسلمين بأعيادهم (87 نصًا)</title>
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --ink: #1e242b;
+  --muted: #5a6470;
+  --border: #e2ddd3;
+  --accent: #1d4e4f;
+  --accent-soft: #e6f0f0;
+  --gold: #9a6b24;
+  --gold-soft: #fdf4e3;
+  --hanafi: #1d4e89;
+  --maliki: #2d6a4f;
+  --shafii: #7b2cbf;
+  --hanbali: #9d0208;
+  --ruling-allow: #1b6b4b;
+  --ruling-forbid: #8d1b1b;
+  --ruling-kufr: #5c1a1b;
+  --ruling-makruh: #9a6b24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Amiri", "Traditional Arabic", "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+}
+header {
+  background: linear-gradient(135deg, #163a3b 0%, #235354 100%);
+  color: #fff;
+  padding: 2rem 1.5rem 1.6rem;
+  border-bottom: 4px solid #c59b47;
+}
+.header-inner { max-width: 1180px; margin: 0 auto; }
+header h1 { margin: 0 0 .4rem; font-size: 1.85rem; font-weight: 700; }
+header p { margin: 0; color: #dce7e7; font-size: 1.05rem; }
+.container { max-width: 1180px; margin: 1.4rem auto 3rem; padding: 0 1rem; }
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: .75rem;
+  margin-bottom: 1.2rem;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .85rem .9rem;
+  text-align: center;
+}
+.stat-num { font-size: 1.55rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+.stat-lbl { font-size: .88rem; color: var(--muted); }
+.tabs { display: flex; gap: .5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.tab-btn {
+  padding: .55rem 1.15rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.filters {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: .7rem;
+}
+.filters input, .filters select {
+  width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid #cfc9bd;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: .95rem;
+  background: #fff;
+}
+.ruling-pills {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.pill-btn {
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .92rem;
+  color: var(--ink);
+}
+.pill-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .8rem;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.count-info { font-size: .95rem; color: var(--muted); font-weight: 600; }
+.reset-btn {
+  background: #eee9de;
+  border: 1px solid #d5cebf;
+  padding: .4rem .85rem;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.card[data-madhab="حنفي"] { border-right-color: var(--hanafi); }
+.card[data-madhab="مالكي"] { border-right-color: var(--maliki); }
+.card[data-madhab="شافعي"] { border-right-color: var(--shafii); }
+.card[data-madhab="حنبلي"] { border-right-color: var(--hanbali); }
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+.scholar-name { margin: 0; font-size: 1.22rem; color: var(--ink); }
+.death-year { font-size: .9rem; color: var(--gold); font-weight: 700; background: var(--gold-soft); padding: .15rem .6rem; border-radius: 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+.badge {
+  font-size: .84rem;
+  padding: .15rem .55rem;
+  border-radius: 6px;
+  background: #f1eee7;
+  color: #36414c;
+}
+.badge.madhab-حنفي { background: #e3eefc; color: var(--hanafi); font-weight: 700; }
+.badge.madhab-مالكي { background: #e3f5ec; color: var(--maliki); font-weight: 700; }
+.badge.madhab-شافعي { background: #f2e6fc; color: var(--shafii); font-weight: 700; }
+.badge.madhab-حنبلي { background: #fde6e7; color: var(--hanbali); font-weight: 700; }
+.badge.ruling-allow { background: #ddf3e8; color: var(--ruling-allow); font-weight: 700; }
+.badge.ruling-forbid { background: #fae4e4; color: var(--ruling-forbid); font-weight: 700; }
+.badge.ruling-kufr { background: #f3dada; color: var(--ruling-kufr); font-weight: 700; }
+.badge.ruling-makruh { background: #fdf1d6; color: var(--ruling-makruh); font-weight: 700; }
+.quote-box {
+  background: #faf8f3;
+  border-right: 3px solid #c59b47;
+  padding: .8rem 1rem;
+  border-radius: 6px;
+  font-size: 1.07rem;
+  margin-bottom: .8rem;
+  color: #161b20;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: .45rem 1rem;
+  font-size: .9rem;
+  color: #3a4450;
+}
+.meta-item strong { color: var(--ink); }
+.card-actions { margin-top: .75rem; display: flex; justify-content: flex-end; }
+.copy-btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid #bfd7d7;
+  padding: .35rem .85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.hidden { display: none; }
+.warnings-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem;
+  white-space: pre-wrap;
+  font-size: 1rem;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>الموسوعة الاستقصائية لأقوال علماء المذاهب الأربعة في تهنئة غير المسلمين بأعيادهم</h1>
+    <p>الإصدار الثاني الموسّع (87 نصًا موثّقًا) — توثيق مباشر من المكتبة الشاملة ومكتبة الجامع حصرًا (يشمل الروايات الحنبلية الأربعة وأقوال المعاصرين المتوفّين المجيزين والمفصّلين والمحرّمين)</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="stats-bar" id="statsBar"></section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('entries', this)">الموسوعة النصية (87)</button>
+    <button class="tab-btn" onclick="switchTab('warnings', this)">التنبيهات المنهجية وتحرير الخلاف</button>
+  </nav>
+
+  <section id="entriesSection">
+    <div class="ruling-pills" id="rulingPills">
+      <button class="pill-btn active" data-rg="" onclick="setRulingGroup('', this)">جميع اتجاهات الحكم</button>
+      <button class="pill-btn" data-rg="جواز وتفصيل وروايات مخالفة" onclick="setRulingGroup('جواز وتفصيل وروايات مخالفة', this)">جواز وتفصيل وروايات مخالفة</button>
+      <button class="pill-btn" data-rg="تحريم ومنع" onclick="setRulingGroup('تحريم ومنع', this)">تحريم ومنع</button>
+      <button class="pill-btn" data-rg="تكفير بالتعظيم وتحريم" onclick="setRulingGroup('تكفير بالتعظيم وتحريم', this)">تكفير بالتعظيم وتحريم</button>
+      <button class="pill-btn" data-rg="كراهة" onclick="setRulingGroup('كراهة', this)">كراهة</button>
+    </div>
+
+    <div class="filters">
+      <input type="search" id="q" placeholder="ابحث باسم عالم أو كتاب أو نص..." oninput="render()">
+      <select id="fMadhab" onchange="render()">
+        <option value="">جميع المذاهب</option>
+        <option value="حنفي">حنفي</option>
+        <option value="مالكي">مالكي</option>
+        <option value="شافعي">شافعي</option>
+        <option value="حنبلي">حنبلي</option>
+      </select>
+      <select id="fAqida" onchange="render()">
+        <option value="">جميع العقائد</option>
+        <option value="أشعري">أشعري</option>
+        <option value="ماتريدي">ماتريدي</option>
+        <option value="أثري">أثري</option>
+      </select>
+      <select id="fTasawuf" onchange="render()">
+        <option value="">التصوف (الكل)</option>
+        <option value="صوفي">صوفي صريح</option>
+      </select>
+      <select id="fCentury" onchange="render()">
+        <option value="">جميع القرون</option>
+      </select>
+      <select id="fRole" onchange="render()">
+        <option value="">الأصل والناقل (الكل)</option>
+        <option value="أصل">أصل ومصدر / مجتهد</option>
+        <option value="ناقل">ناقل / شارح / محشٍّ</option>
+      </select>
+    </div>
+
+    <div class="toolbar">
+      <div class="count-info" id="countInfo"></div>
+      <button class="reset-btn" onclick="resetFilters()">إعادة ضبط المرشحات</button>
+    </div>
+
+    <div id="cardsContainer"></div>
+  </section>
+
+  <section id="warningsSection" class="hidden">
+    <div class="warnings-box"># سجل التنبيهات والمنهجية والاستدراكات (الإصدار الثاني — الجولة الثانية)
+
+**تاريخ التحديث:** 2026-12-30 | **إجمالي النصوص الموثّقة:** 87 نصًا (منها 54 من الجولة الأولى، و33 إضافة جديدة في الجولة الثانية).
+
+## 1. الخلاصة المنهجية للسؤال المركزي: هل ورد رأي مخالف في المصادر؟
+
+بعد مسحٍ استقصائي موسّع في المكتبة الشاملة ومكتبة الجامع عبر المذاهب الأربعة، تبيّن أن المسألة تنقسم بدقة علمية إلى **ثلاث دوائر متمايزة** يمنع الخلط بينها فهمَ حقيقة الخلاف:
+
+1. **الدائرة الأولى — التهنئة بشعائر الكفر المختصة به (مثل «عيد مبارك عليك» تعظيمًا للعيد أو إقرارًا لشعيرة الكفر):**
+   لم يرد في كتب المذاهب الأربعة المتقدمة قولٌ بجوازها البتة، بل حُكي فيها **الاتفاق على التحريم** (كما قرّر ابن القيم في *أحكام أهل الذمة*)، وشدّد الحنفية (أبو حفص الكبير، الزيلعي، ابن نجيم، الحصكفي، ابن عابدين، والفتاوى الهندية) فحكموا بـ**الكفر** إن قُصد بالإهداء تعظيم ذلك اليوم، وقرّر الشافعية (الدميري، الرملي، ابن حجر الهيتمي، الشربيني، القليوبي، البجيرمي، وحسين المحلي) **التعزير** على من وافقهم في أعيادهم، ومنع المالكية (مالك، ابن القاسم، ابن حبيب، ابن رشد، ابن الحاج، الونشريسي) الإعانة والتهادي والتوسعة في أعيادهم.
+
+2. **الدائرة الثانية — الروايات الحنبلية الأربعة والتخريجات الفقهية المتقدمة (محل التوسع في الجولة الثانية):**
+   حصر علاء الدين المرداوي في *الإنصاف* (4/234–235) **أربع روايات عن الإمام أحمد** في **تهنئة أهل الذمة وتعزيتهم وعيادتهم** (الرواية الأولى: التحريم وهو المذهب؛ الثانية: الكراهة وقدّمه في الرعاية والحاويين؛ الثالثة: الإباحة وجزم به ابن عبدوس في تذكرته؛ الرابعة: الجواز لمصلحة راجحة كرجاء إسلامه واختاره ابن تيمية والآجري والمرداوي وقال: «هذا هو الصواب»).
+   **تنبيه تحقيقي مهم:** هذه الروايات الأربع — كما أوضح ابن أبي عمر في *الشرح الكبير* وابن القيم في *أحكام أهل الذمة* — إنما وردت في **تهنئتهم بالمباحات الدنيوية** (كالولد والقدوم والعافية) مخرّجةً على عيادة المريض، لا في التهنئة بشعائر الكفر. كما وردت عن الإمام أحمد **رواية مهنا** (*أحكام أهل الملل* للخلال ص51) بجواز **شهود أسواقهم** يوم عيدهم للبيع والشراء دون دخول بيَعهم، وورد الخلاف بين *الإقناع* (التحريم) و*المنتهى* (الجواز) في **البيع لهم في أعيادهم**.
+
+3. **الدائرة الثالثة — اتجاهات العلماء المعاصرين المتوفّين (ت ≤ 1447هـ):**
+   ظهر الخلاف الصريح في «تهنئة غير المسلمين بأعيادهم» **عند بعض المعاصرين**، وانقسم المتوفّون منهم إلى اتجاهين موثّقين بالنص الحرفي في المصادر:
+   - **اتجاه التفصيل والجواز الاجتماعي (بشروط):** مثّله من المتوفّين الموثّقين في الجامع: **مصطفى أحمد الزرقا (ت 1420هـ)** في *فتاواه* (ص375)، و**وهبة مصطفى الزحيلي (ت 1436هـ)** في *قضايا الفقه والفكر المعاصر* (ص43–44)، و**يوسف عبد الله القرضاوي (ت 1444هـ)** في *فقه الأقليات المسلمة* (ص146–150). وقد اشترطوا جميعًا خلوّ التهنئة من شعارات الكفر أو الرضا بالعقيدة المخالفة، ومنعوا المشاركة في الطقوس والمنكرات، وأدرجوا المجاملة العرفية في باب البر والإقساط (الممتحنة: 8) وردّ التحية (النساء: 86).
+   - **اتجاه التحريم المطلق:** مثّله من المتوفّين الموثّقين في الشاملة والجامع: **محمد بن إبراهيم آل الشيخ (ت 1389هـ)**، **عبد الرحمن بن قاسم (ت 1392هـ)**، **عبد العزيز بن باز واللجنة الدائمة (ت 1420هـ)**، **محمد بن صالح العثيمين (ت 1421هـ)**، **عبد العزيز السلمان (ت 1422هـ)**، **عبد الله بن عبد الرحمن الجبرين (ت 1430هـ)**، **محمد بن جميل زينو (ت 1431هـ)**، **عبد الكريم النملة (ت 1435هـ)**، و**عبد الله بن عبد العزيز الجبرين (ت 1438هـ)**.
+
+## 2. ضابط الاستبعاد: المعاصرون الأحياء
+
+التزامًا بشرط البحث الصارم (حصر المعاصرين في المتوفّين فقط، ت ≤ 1447هـ)، استُبعدت أقوال العلماء المعاصرين الأحياء (مثل عبد الله بن بيه، وعلي جمعة، وصالح الفوزان، وراغب السرجاني، وصلاح الصاوي، ونصر فريد واصل، وغيرهم)، ولم تُدرج في جداول البحث ولا في ملف `entries.jsonl`.
+
+## 3. تنقية النِّسَب وتصحيح الإحالات
+
+1. **ابن قدامة في المغني والكافي والمقنع:** أشار في *المقنع* و*عمدة الحازم* إلى الروايتين في التهنئة والتعزية والعيادة، وأوضح الشراح (البهاء المقدسي، ابن أبي عمر، ابن المنجى) أن ذلك مخرّج على العيادة، بخلاف شعائر الأعياد.
+2. **نسبة القول بالكفر إلى عموم الحنفية:** مقيّدة عندهم (الزيلعي، ابن نجيم، الحصكفي، ابن عابدين، ونجله علاء الدين) بقصد تعظيم ذلك اليوم؛ فمن أهدى جريًا على العادة لا تعظيمًا لم يكفر عندهم، لكنه يُمنع ويُخشى عليه.
+3. **تنبيهات المصادر غير المفهرسة نصيًا في النسخة المحلية:**
+   - كتاب *فتاوى مصطفى الزرقا* و*في فقه الأقليات المسلمة* للقرضاوي و*المعيار المعرب* للونشريسي لم تتوفر طبعاتها المفردة بنص كامل في فهرس الشاملة المنزّل؛ فوُثّقت نصوصها الحرفية عبر كتب الجامع الناقلة لها بأرقام الصفحات الدقيقة مع الإشارة الواضحة إلى الواسطة الناقلة.
+   - *فتاوى عطية صقر (ت 1427هـ)* و*فتاوى رشيد رضا (ت 1354هـ)* و*فتاوى دار الإفتاء المصرية القديمة* لم ترد لها نصوص صريحة في فهرس الشاملة والجامع المنزّلين تحت ألفاظ تهنئة الأعياد، فأُثبت هذا القصور الفهرسي أمانةً دون تلفيق أو رجوع إلى البحث الشبكي.
+</div>
+  </section>
+</main>
+
+<script src="data-1.js"></script>
+<script src="data-2.js"></script>
+<script src="data-3.js"></script>
+<script src="data-4.js"></script>
+<script src="data-5.js"></script>
+<script>
+const DATA = [...DATA_1, ...DATA_2, ...DATA_3, ...DATA_4, ...DATA_5];
+let activeRulingGroup = '';
+
+function init() {
+  const centuries = [...new Set(DATA.map(d => d.century))];
+  const cSel = document.getElementById('fCentury');
+  centuries.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    cSel.appendChild(opt);
+  });
+  const allow = DATA.filter(d => d.ruling_group === 'جواز وتفصيل وروايات مخالفة').length;
+  const forbid = DATA.filter(d => d.ruling_group === 'تحريم ومنع').length;
+  const kufr = DATA.filter(d => d.ruling_group === 'تكفير بالتعظيم وتحريم').length;
+  const hanbali = DATA.filter(d => d.madhab === 'حنبلي').length;
+  const hanafi = DATA.filter(d => d.madhab === 'حنفي').length;
+  const maliki = DATA.filter(d => d.madhab === 'مالكي').length;
+  const shafii = DATA.filter(d => d.madhab === 'شافعي').length;
+
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${DATA.length}</div><div class="stat-lbl">إجمالي النصوص الموثّقة</div></div>
+    <div class="stat-card"><div class="stat-num">${allow}</div><div class="stat-lbl">جواز / تفصيل / روايات</div></div>
+    <div class="stat-card"><div class="stat-num">${forbid}</div><div class="stat-lbl">تحريم ومنع</div></div>
+    <div class="stat-card"><div class="stat-num">${kufr}</div><div class="stat-lbl">تكفير بالتعظيم</div></div>
+    <div class="stat-card"><div class="stat-num">${hanafi} / ${maliki} / ${shafii} / ${hanbali}</div><div class="stat-lbl">حنفي / مالكي / شافعي / حنبلي</div></div>
+  `;
+  render();
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('entriesSection').classList.toggle('hidden', tab !== 'entries');
+  document.getElementById('warningsSection').classList.toggle('hidden', tab !== 'warnings');
+}
+
+function setRulingGroup(rg, btn) {
+  activeRulingGroup = rg;
+  document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function resetFilters() {
+  ['q','fMadhab','fAqida','fTasawuf','fCentury','fRole'].forEach(id => document.getElementById(id).value = '');
+  activeRulingGroup = '';
+  document.querySelectorAll('.pill-btn').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+  render();
+}
+
+function copyCitation(id) {
+  const e = DATA.find(x => x.id === id);
+  if (!e) return;
+  const txt = `${e.scholar} (ت ${e.death_display}) — ${e.book} (${e.vol_page}): «${e.quote_verbatim}» [${e.source_ref}]`;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById('cp-' + id);
+    if (btn) { btn.textContent = 'نُسخ التوثيق ✓'; setTimeout(() => btn.textContent = 'نسخ الشاهد والتوثيق', 1800); }
+  });
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function rulingBadgeClass(rg) {
+  if (rg === 'جواز وتفصيل وروايات مخالفة') return 'ruling-allow';
+  if (rg === 'تكفير بالتعظيم وتحريم') return 'ruling-kufr';
+  if (rg === 'كراهة') return 'ruling-makruh';
+  return 'ruling-forbid';
+}
+
+function render() {
+  const q = document.getElementById('q').value.trim();
+  const m = document.getElementById('fMadhab').value;
+  const a = document.getElementById('fAqida').value;
+  const t = document.getElementById('fTasawuf').value;
+  const c = document.getElementById('fCentury').value;
+  const r = document.getElementById('fRole').value;
+
+  const filtered = DATA.filter(e => {
+    if (activeRulingGroup && e.ruling_group !== activeRulingGroup) return false;
+    if (m && e.madhab !== m) return false;
+    if (a && !e.aqida.includes(a)) return false;
+    if (t && !e.tasawuf.includes(t)) return false;
+    if (c && e.century !== c) return false;
+    if (r === 'أصل' && !(e.origin_or_transmitter.includes('أصل') || e.origin_or_transmitter.includes('مجتهد'))) return false;
+    if (r === 'ناقل' && (e.origin_or_transmitter.includes('أصل') || e.origin_or_transmitter.includes('مجتهد'))) return false;
+    if (q) {
+      const hay = [e.scholar, e.book, e.quote_verbatim, e.context_note, e.issue_type, e.ruling, e.aqida, e.tasawuf].join(' ');
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('countInfo').textContent = `عرض ${filtered.length} من أصل ${DATA.length} نصًا موثّقًا (مرتبة زمنيًا من الأقدم إلى الأحدث)`;
+  const container = document.getElementById('cardsContainer');
+  if (!filtered.length) {
+    container.innerHTML = '<div class="card"><p>لا توجد نتائج مطابقة لشروط التصفية الحالية.</p></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map((e, i) => `
+    <article class="card" data-madhab="${esc(e.madhab)}">
+      <div class="card-head">
+        <h2 class="scholar-name">${i+1}. ${esc(e.scholar)}</h2>
+        <span class="death-year">ت ${esc(e.death_display)} · ${esc(e.century)}</span>
+      </div>
+      <div class="badges">
+        <span class="badge madhab-${esc(e.madhab)}">${esc(e.madhab)}</span>
+        <span class="badge ${rulingBadgeClass(e.ruling_group)}">${esc(e.ruling_group)}</span>
+        <span class="badge">${esc(e.aqida)}</span>
+        <span class="badge">${esc(e.tasawuf)}</span>
+        <span class="badge">${esc(e.domain)}</span>
+      </div>
+      <div class="quote-box">«${esc(e.quote_verbatim)}»</div>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>نوع المسألة:</strong> ${esc(e.issue_type)}</div>
+        <div class="meta-item"><strong>الحكم:</strong> ${esc(e.ruling)}</div>
+        <div class="meta-item"><strong>المصدر:</strong> ${esc(e.book)} (${esc(e.vol_page)})</div>
+        <div class="meta-item"><strong>المرجع الرقمي:</strong> ${esc(e.source_ref)}</div>
+        <div class="meta-item"><strong>شجرة الإسناد:</strong> ${esc(e.origin_ref)}</div>
+        <div class="meta-item"><strong>السياق والفائدة:</strong> ${esc(e.context_note)}</div>
+      </div>
+      <div class="card-actions">
+        <button class="copy-btn" id="cp-${esc(e.id)}" onclick="copyCitation('${esc(e.id)}')">نسخ الشاهد والتوثيق</button>
+      </div>
+    </article>
+  `).join('');
+}
+
+init();
+</script>
+</body>
+</html>
