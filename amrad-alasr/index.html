@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أمراض العصر · درس تفاعلي شامل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F5F6F3; --side:#FBFBFA; --card:#FFFFFF; --soft:#F1F2EF; --ink:#1D2320; --muted:#5E6862; --line:#DFE3DD; --line2:#EEF0EC;
+  --accent:#1E6B62; --accent-ink:#FFFFFF; --accent-soft:#E3EFEC; --accent-line:#9FC3BC; --ar-bg:#F7FBFA;
+  --amber:#A8661B; --amber-dot:#D9A35B; --amber-soft:#FBF4EA; --amber-line:#EBD6B8; --amber-ink:#8A5414;
+  --good:#2F7A4B; --good-soft:#E4F2E9; --good-line:#BFDCC9; --bad:#B0432F; --bad-soft:#F8E4DF; --bad-line:#EBC7BC; --track:#E6EAE4;
+  --f-head:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-body:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121614; --side:#161B19; --card:#1B211F; --soft:#222927; --ink:#E6ECE9; --muted:#9BA7A1; --line:#2E3733; --line2:#262E2B;
+  --accent:#6CC3B6; --accent-ink:#0E1513; --accent-soft:#1E3632; --accent-line:#2F5D56; --ar-bg:#18282A;
+  --amber:#E0A458; --amber-dot:#C78B3E; --amber-soft:#2C2418; --amber-line:#4A3A22; --amber-ink:#E8B676;
+  --good:#6CCB92; --good-soft:#1A3326; --good-line:#2E5A41; --bad:#EE8C78; --bad-soft:#3A221D; --bad-line:#5E342B; --track:#2A322F; color-scheme:dark }}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body)}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0} ul,ol{margin:0;padding-right:22px} li+li{margin-top:6px} b{font-weight:700}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}
+pre.code{margin:0;font:14px/1.6 var(--f-mono);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left}
+pre.code .hl{display:block;background:var(--accent-soft);margin:0 -14px;padding:0 14px;box-shadow:inset 3px 0 var(--accent)}
+.mono{font-family:var(--f-mono)} .muted{color:var(--muted)}
+.lbl{font:600 12px/1.4 var(--f-body);color:var(--muted)}
+.eyebrow{font:600 12px/1.4 var(--f-body);color:var(--accent)}
+.eyebrow.amber{color:var(--amber)}
+
+.top{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.top .title{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.top .title .crumb{font:500 12px var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .title .name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:10px}
+.prog .bar{width:150px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog .n{font:500 13px var(--f-mono);color:var(--muted);white-space:nowrap}
+.pill{height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.only-phone{display:none}
+@media (max-width:899px){
+  .top{flex-wrap:wrap;gap:10px}
+  .prog{order:5;width:100%} .prog .bar{flex:1;width:auto}
+  .only-phone{display:inline-flex} .pill .wide{display:none}
+}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 66px)}
+@media (max-width:899px){.layout{grid-template-columns:1fr}}
+.side{padding:18px 14px 110px;display:flex;flex-direction:column;gap:12px}
+.side-wrap{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;background:var(--side);border-left:1px solid var(--line)}
+@media (max-width:899px){.side-wrap{display:none}}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.search input{border:0;outline:none;background:transparent;width:100%;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.sec{border-radius:10px}
+.sec.cur{background:var(--card);border:1px solid var(--line)}
+.sec-h{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:14px;font-weight:600}
+.sec-h .c{margin-right:auto;font:500 12px var(--f-mono);color:var(--muted)}
+.item{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 38px 4px 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:13px;color:var(--muted);border-radius:6px}
+.item:hover{color:var(--ink)}
+.item[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.item .t{margin-right:auto;font-size:11px;color:var(--amber);white-space:nowrap}
+.item .seen{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;margin-right:-14px;margin-left:8px}
+.marked{border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-line);padding:12px;display:flex;flex-direction:column;gap:4px}
+.marked .lbl{color:var(--amber-ink)}
+.marked button{border:0;background:none;text-align:right;padding:6px 0;cursor:pointer;color:var(--ink);font-size:13px}
+.empty{font-size:13px;color:var(--muted);padding:6px 10px}
+
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between}
+.sheet-h h2{font:700 22px var(--f-head)}
+
+.main{padding:32px clamp(16px,4vw,52px) 120px;display:flex;justify-content:center;min-width:0}
+.slide{width:100%;max-width:820px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.slide.anim{animation:in .25s ease-out} @keyframes in{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slide h1{font:700 clamp(26px,4vw,38px)/1.25 var(--f-head)}
+.slide h1.hero{font-size:clamp(30px,5vw,44px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .body{font-size:17px;line-height:1.75}
+.ex-card .lbl{color:var(--amber)}
+.grid2,.grid3{display:grid;gap:12px} .grid2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.box.hi{background:var(--accent-soft)} .box .k{font-weight:700} .box.hi .k{color:var(--accent)}
+.def{background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.steps{display:grid;gap:10px;counter-reset:s}.steps>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps>div::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:700 13px var(--f-body)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px} th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font:600 12px var(--f-body);color:var(--muted);background:var(--soft)} tr:last-child td{border-bottom:0}
+.dg{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.dg svg{display:block;width:100%;height:auto;min-width:300px;max-width:680px;margin-inline:auto}
+svg text{font-family:var(--f-body);fill:var(--ink);font-size:14px}
+svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.3} svg .ln{stroke:var(--ink);stroke-width:1.3;fill:none}
+svg .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2} svg .lb{fill:var(--accent);font-size:13px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.ctl button:disabled{opacity:.4;cursor:default}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;min-height:46px;font-size:15px}
+
+.qwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:899px){.qwrap{grid-template-columns:1fr}}
+.qwrap h1{font-size:clamp(22px,3.2vw,28px);line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:right;cursor:pointer;font-size:16px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .let{width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;font:700 14px var(--f-body);background:var(--soft)}
+.opt .tg{margin-right:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.opt.right{border:2px solid var(--good);background:var(--good-soft)} .opt.right .let{background:var(--good);color:var(--card)} .opt.right .tg{color:var(--good)}
+.opt.wrong{border:2px solid var(--bad);background:var(--bad-soft)} .opt.wrong .let{background:var(--bad);color:var(--card)} .opt.wrong .tg{color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.hint{border:1px dashed var(--line);background:var(--side);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.fb{border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.fb.ok{background:var(--good-soft);border:1px solid var(--good-line)} .fb.no{background:var(--bad-soft);border:1px solid var(--bad-line)}
+.fb .h{font-size:18px;font-weight:700} .fb.ok .h{color:var(--good)} .fb.no .h{color:var(--bad)}
+.fb .others{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:899px){.fin{grid-template-columns:1fr}}
+.score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.score svg text{font:700 26px var(--f-body);fill:var(--ink)}
+.mast{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px 14px;align-items:center;font-size:14px}
+.mast .b{height:8px;border-radius:4px;background:var(--track);overflow:hidden} .mast .b i{display:block;height:100%;background:var(--accent)} .mast .b i.mid{background:var(--amber-dot)}
+.rev{background:var(--amber-soft);border:1px solid var(--amber-line)} .rev .lbl{color:var(--amber-ink)}
+.rev button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:right;border:0;border-radius:10px;background:var(--card);padding:12px 14px;cursor:pointer}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+@media (min-width:900px){.nav{right:300px}}
+.btn{height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav .mid{flex:1;text-align:center;font-size:13px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){.nav .btn{flex:1}.nav .btn.primary{flex:1.6}.nav .mid{display:none}}
+@media (prefers-reduced-motion:reduce){.slide.anim{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="pill only-phone" id="openContents" aria-label="الفهرس"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5h12M3 9h12M3 13.5h8"/></svg></button>
+  <div class="title"><span class="crumb" id="crumb"></span><span class="name" id="lname"></span></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="n" id="pnum"></span></div>
+</header>
+<div class="layout">
+  <div class="side-wrap"><nav class="side" id="side" aria-label="فهرس الدرس"></nav></div>
+  <main class="main"><article class="slide" id="slide" aria-live="polite"></article></main>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="محتويات الدرس">
+  <div class="sheet-h"><h2>محتويات الدرس</h2><button class="pill" id="closeContents">إغلاق</button></div>
+  <div id="sheetBody" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+<div class="nav"><div class="in">
+  <button class="btn" id="prev">السابق ←</button><span class="mid" id="nextName"></span><button class="btn primary" id="next">→ التالي</button>
+</div></div>
+
+<template id="dg-bp">
+  <div class="dg" aria-label="مخطط التصنيف الحديث لضغط الدم">
+    <svg viewBox="0 0 640 130" role="img">
+      <rect x="20" y="34" width="185" height="44" rx="8" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.6"/>
+      <text x="112" y="54" text-anchor="middle" style="font-weight:700;fill:var(--good)">مثالي</text>
+      <text x="112" y="71" text-anchor="middle" style="font-size:12px">أقل من 120 / 80</text>
+
+      <rect x="225" y="34" width="190" height="44" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.6"/>
+      <text x="320" y="54" text-anchor="middle" style="font-weight:700;fill:var(--amber)">المرحلة الأولى</text>
+      <text x="320" y="71" text-anchor="middle" style="font-size:12px">130–139 أو 80–89</text>
+
+      <rect x="435" y="34" width="185" height="44" rx="8" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.6"/>
+      <text x="527" y="54" text-anchor="middle" style="font-weight:700;fill:var(--bad)">المرحلة الثانية</text>
+      <text x="527" y="71" text-anchor="middle" style="font-size:12px">140 / 90 فأكثر</text>
+
+      <line x1="20" y1="104" x2="620" y2="104" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="112" cy="104" r="5" fill="var(--good)"/>
+      <circle cx="320" cy="104" r="5" fill="var(--amber)"/>
+      <circle cx="527" cy="104" r="5" fill="var(--bad)"/>
+      <text x="320" y="20" text-anchor="middle" class="lb">التدرج القياسي بوحدة ملم زئبق (mmHg)</text>
+    </svg>
+  </div>
+</template>
+
+<template id="dg-plaque">
+  <div class="dg" aria-label="مقارنة بين شريان سليم وشريان متضيق بلوحة دهنية">
+    <svg viewBox="0 0 640 165" role="img">
+      <text x="480" y="22" text-anchor="middle" style="font-weight:700;fill:var(--good)">شريان تاجي سليم</text>
+      <rect x="350" y="38" width="260" height="76" rx="38" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+      <rect x="366" y="52" width="228" height="48" rx="24" fill="var(--card)" stroke="var(--good)" stroke-width="1.2"/>
+      <path d="M560 76 H410 M424 67 L410 76 L424 85" stroke="var(--good)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="480" y="138" text-anchor="middle" style="font-size:13px">تدفق دم طبيعي غني بالأكسجين</text>
+
+      <text x="160" y="22" text-anchor="middle" style="font-weight:700;fill:var(--bad)">تصلب وتضيق الشريان</text>
+      <rect x="30" y="38" width="260" height="76" rx="38" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="2"/>
+      <rect x="46" y="52" width="228" height="48" rx="24" fill="var(--card)" stroke="var(--bad)" stroke-width="1.2"/>
+      <path d="M90 52 Q160 82 230 52 Z" fill="var(--amber-dot)" opacity="0.85"/>
+      <path d="M95 100 Q160 76 225 100 Z" fill="var(--amber-dot)" opacity="0.85"/>
+      <circle cx="160" cy="76" r="7" fill="var(--bad)"/>
+      <text x="160" y="138" text-anchor="middle" style="font-size:13px">لوائح دهنية (Plaques) + خثرة تسد المجرى</text>
+    </svg>
+  </div>
+</template>
+
+<template id="dg-chol">
+  <div class="dg" aria-label="مخطط النقل المعاكس للكوليسترول بين الكبد والأنسجة">
+    <svg viewBox="0 0 640 165" role="img">
+      <rect x="440" y="42" width="170" height="82" rx="12" class="hl"/>
+      <text x="525" y="76" text-anchor="middle" style="font-weight:700">الكبد</text>
+      <text x="525" y="98" text-anchor="middle" style="font-size:12px">يصنّع 70–80% داخليًا</text>
+
+      <rect x="30" y="42" width="170" height="82" rx="12" class="bx"/>
+      <text x="115" y="76" text-anchor="middle" style="font-weight:700">الأنسجة والشرايين</text>
+      <text x="115" y="98" text-anchor="middle" style="font-size:12px">والغذاء الحيواني 20–30%</text>
+
+      <path d="M432 62 H214 M228 54 L214 62 L228 70" stroke="var(--bad)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="323" y="50" text-anchor="middle" style="font-weight:700;fill:var(--bad);font-size:13px">LDL الضار (يرسب في الشرايين)</text>
+
+      <path d="M214 104 H432 M418 96 L432 104 L418 112" stroke="var(--good)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="323" y="128" text-anchor="middle" style="font-weight:700;fill:var(--good);font-size:13px">HDL النافع (النقل العكسي للتنظيف)</text>
+    </svg>
+  </div>
+</template>
+
+<template id="dg-smoke">
+  <div class="dg" aria-label="رسم بياني لمضاعفات خطر سرطان الرئة حسب نوع التبغ">
+    <svg viewBox="0 0 640 175" role="img">
+      <text x="320" y="20" text-anchor="middle" class="lb">أضعاف خطر سرطان الرئة مقارنة بغير المدخنين</text>
+
+      <text x="615" y="56" text-anchor="end" style="font-weight:600">مدخنو الغليون (3–5 مرات)</text>
+      <rect x="330" y="42" width="90" height="22" rx="6" fill="var(--amber-dot)"/>
+      <text x="320" y="58" text-anchor="end" style="font-weight:700">×5</text>
+
+      <text x="615" y="96" text-anchor="end" style="font-weight:600">مدخنو السجائر (8–9 مرات)</text>
+      <rect x="260" y="82" width="160" height="22" rx="6" fill="var(--amber)"/>
+      <text x="250" y="98" text-anchor="end" style="font-weight:700">×9</text>
+
+      <text x="615" y="136" text-anchor="end" style="font-weight:600">مدخنو السيجار (حتى 25 مرة)</text>
+      <rect x="70" y="122" width="350" height="22" rx="6" fill="var(--bad)"/>
+      <text x="60" y="138" text-anchor="end" style="font-weight:700;fill:var(--bad)">×25</text>
+
+      <line x1="420" y1="34" x2="420" y2="154" stroke="var(--line)" stroke-width="1.5"/>
+    </svg>
+  </div>
+</template>
+
+<script>
+(function(){
+'use strict';
+/* ==================== LESSON CONTENT: edit only this block ==================== */
+var LESSON={"key": "amrad-alasr-elite-v1", "crumb": "الثقافة الصحية · الأمراض المزمنة غير السارية", "name": "أمراض العصر: دراسة تفاعلية شاملة", "sections": ["البداية", "ارتفاع ضغط الدم", "مرض السكري", "أمراض القلب التاجية", "الدهون والكوليسترول", "التدخين وآثاره", "الإقلاع والنهاية"], "keyPoints": ["تقتل الأمراض المزمنة غير السارية قرابة 41 مليون إنسان كل سنة (74% من وفيات العالم)، ويقع 77% منها في البلدان المنخفضة والمتوسطة الدخل.", "ضغط الدم المثالي أقل من 120/80 ملم زئبق، والمرحلة الأولى 130–139 أو 80–89، والثانية 140/90 فأكثر؛ ولا يُشخَّص بقراءة واحدة.", "يُشخَّص السكري عند صائم ≥ 126 ملغ/دسيليتر، أو HbA1c ≥ 6.5%، أو عشوائي ≥ 200 مع أعراض؛ والنوع الأول نقص كلي للأنسولين والثاني مقاومة ونقص نسبي.", "تزول الذبحة الصدرية بالراحة أو النيتروجليسرين، أما احتشاء عضلة القلب فانسداد كامل ومفاجئ يُنخر النسيج العضلي؛ والضغط على الصدر بمعدل 100/دقيقة وبعمق 5 سم يضاعف النجاة 2–3 مرات.", "يصنّع الكبد 70–80% من الكوليسترول؛ LDL ضار يترسب في الشرايين، وHDL نافع ينظفها (وقايته ≥ 40 للرجال و≥ 50 للنساء ومثاليته > 60)، والدهون المتحولة أخطرها.", "يُدمن التبغ 85–90% من متعاطيه، والسجائر الخفيفة وهم يعمّق ترسب القطران، والتدخين يسرّع الخرف 5 مرات ويزيد تصلب الشرايين 200%، ولا ضرر في التوقف المفاجئ عنه."], "reading": "العرض الدراسي المرفق: أمراض العصر (65 شريحة)"};
+var S=[{"s": 0, "t": "مدخل الوحدة", "h": "أمراض العصر: التحدي الصحي الأكبر في القرن الحادي والعشرين", "hero": true, "idea": "<p>تتصدر <b>الأمراض المزمنة (غير السارية)</b> أسباب الوفاة في عالم اليوم، وليست أمراضًا معدية تنتقل بالعدوى، بل تنشأ عن تفاعل عوامل وراثية وبيئية وسلوكية. يغطي هذا الدرس التفاعلي محاور المادة الخمسة كاملة: <b>ارتفاع ضغط الدم</b>، و<b>السكري</b>، و<b>أمراض القلب التاجية</b>، و<b>الدهون في الدم</b>، و<b>التدخين</b> وسبل الإقلاع عنه.</p>", "b": "<div class=\"grid3\"><div class=\"box hi\"><span class=\"k\">41 مليون وفاة سنويًا</span><span class=\"muted\">تقديرات حديثة للأمراض المزمنة (لا 17 مليونًا كما في إحصاءات قديمة).</span></div><div class=\"box hi\"><span class=\"k\">74% من وفيات العالم</span><span class=\"muted\">نسبة ما تحصدُه الأمراض المزمنة من إجمالي الوفيات عالميًا.</span></div><div class=\"box\"><span class=\"k\">77% في الدول النامية</span><span class=\"muted\">تقع أغلب الوفيات في البلدان المنخفضة والمتوسطة الدخل.</span></div></div>"}, {"s": 1, "t": "ارتفاع ضغط الدم · المفهوم والقياس", "h": "ماهية ضغط الدم ومكوّنا قراءته", "idea": "<p><b>ضغط الدم (Blood Pressure)</b> هو القوة الناتجة عن ضخ الدم من القلب التي يؤثر بها الدم في جدران الشرايين أثناء دورانه إلى أعضاء الجسم، لضمان وصول الأكسجين والمواد الغذائية إلى الأنسجة وإزالة الفضلات الأيضية. ويُقاس بوحدة <b>ملم زئبق (mmHg)</b> برقمين:</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">1. الضغط الانقباضي (Systolic)</span><span>الرقم الأعلى؛ وهو الضغط الذي يمارسه الدم على جدران الشرايين أثناء <b>انقباض</b> عضلة القلب ودفع الدم.</span></div><div class=\"box\"><span class=\"k\">2. الضغط الانبساطي (Diastolic)</span><span>الرقم الأدنى؛ وهو الضغط الباقي داخل الشرايين أثناء <b>انبساط</b> عضلة القلب وراحتها بين ضربتين.</span></div></div>", "ex": "<p>في قراءة <b>120/80 ملم زئبق</b>: يكون الانقباضي <b>120</b> والانبساطي <b>80</b>. وعند بذل مجهود بدني يزداد ضخ القلب فيرتفع الضغط مؤقتًا لتلبية حاجة العضلات إلى الأكسجين.</p>"}, {"s": 1, "t": "ارتفاع ضغط الدم · التصنيف الحديث", "h": "التصنيف الحديث لضغط الدم (مقارنة بالقديم)", "idea": "<p>اعتمدت التحديثات الطبية الحديثة حدودًا أدنى من الحد القديم (<b>140/90</b> الذي ما زالت تذكره مراجع قديمة) لإدراك الحالة مبكرًا والوقاية من مضاعفاتها قبل تفاقمها.</p>", "dg": "bp", "b": "<div class=\"tbl\"><table><thead><tr><th>التصنيف</th><th>الانقباضي (mmHg)</th><th>الرابط</th><th>الانبساطي (mmHg)</th></tr></thead><tbody><tr><td><b>ضغط دم مثالي</b></td><td>أقل من 120</td><td>و</td><td>أقل من 80</td></tr><tr><td><b>المرحلة الأولى (Stage 1)</b></td><td>130 – 139</td><td>أو</td><td>80 – 89</td></tr><tr><td><b>المرحلة الثانية (Stage 2)</b></td><td>140 فأكثر</td><td>أو</td><td>90 فأكثر</td></tr></tbody></table></div>"}, {"s": 1, "t": "ارتفاع ضغط الدم · حسب المسبب", "h": "الضغط الأولي مقابل الضغط الثانوي", "idea": "<p>يُصنّف ارتفاع ضغط الدم طبيًا بحسب سببه الكامن إلى نوعين رئيسيين: <b>أولي (أساسي)</b> يمثل الغالبية العظمى ويتطور ببطء، و<b>ثانوي</b> ينشأ عن علة عضوية أو دوائية محددة قد يزول أو يتحسن بعلاجها.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>وجه المقارنة</th><th>الأولي (الأساسي)</th><th>الثانوي</th></tr></thead><tbody><tr><td><b>النسبة</b></td><td>90 – 95% من الحالات</td><td>5 – 10% من الحالات</td></tr><tr><td><b>السبب</b></td><td>لا سبب عضوي واحد محدد؛ تفاعل عوامل عبر سنوات</td><td>مرض أو اضطراب محدد في عضو أو جهاز أو دواء</td></tr><tr><td><b>أبرز العوامل / الأسباب</b></td><td>الوراثة، السمنة، الإكثار من الصوديوم (الملح)، الخمول البدني</td><td>تضيق الشريان الكلوي، متلازمة كوشينغ، الغدة الدرقية، المسكنات وحبوب منع الحمل</td></tr><tr><td><b>الصفة العلاجية</b></td><td>ضبط مستمر بتعديل العيش والدواء</td><td>يتحسن أو يعود قرب الطبيعي بعلاج السبب مبكرًا</td></tr></tbody></table></div>", "ex": "<p>مريض يبدأ دواءً جديدًا فترتفع قراءات ضغطه فجأة: هنا يراجع الطبيب الأدوية سببًا ثانويًا محتملًا. أما من ورث القابلية وأفرط في الملح وقعد عن الحركة فيتطور لديه ارتفاع أولي تدريجيًا.</p>"}, {"s": 1, "t": "ارتفاع ضغط الدم · عوامل الخطورة والتشخيص", "h": "عوامل الخطورة ومنهجية التشخيص (5 خطوات)", "idea": "<p>تزداد خطورة ارتفاع الضغط مع <b>العمر</b> (لانخفاض مرونة الشرايين وازدياد صلابتها)، وتختلف بين <b>الجنسين</b> (أعلى في الذكور في الأعمار الأصغر، ثم تتقارب وقد ترتفع في الإناث بعد سن اليأس لتغيرات هرمونية)، وترتفع بوجود <b>تاريخ عائلي</b> من الدرجة الأولى. ولا يُبنى التشخيص على قراءة واحدة، بل على خطوات خمس متتابعة:</p>", "b": "<div class=\"card\"><span class=\"lbl\">بروتوكول التشخيص التفاعلي — تنقّل بين الخطوات</span><div id=\"sp-bp-dx\"></div></div>", "after": "bpDx"}, {"s": 1, "t": "ارتفاع ضغط الدم · سؤال سريع", "q": "قِيس ضغط رجلٍ أول مرة بعد توتر شديد فبلغ 146/92 ملم زئبق. ما الإجراء الطبي الصحيح وفق منهجية التشخيص؟", "o": ["اعتماد التشخيص فورًا وبدء مدرات البول في الزيارة نفسها", "إعادة القياس في زيارة منفصلة أخرى على الأقل لاستبعاد الارتفاع المؤقت", "الاكتفاء بفحص سكر الدم دون إعادة قياس الضغط", "تجاهل القراءة لأن الحد الفاصل للارتفاع يبدأ من 160/100"], "a": 1, "why": "لا يُعتمد تشخيص ارتفاع ضغط الدم على قراءة واحدة؛ بل يُعاد القياس في زيارتين منفصلتين على الأقل لاستبعاد الارتفاع العارض بسبب التوتر أو المجهود.", "whyNot": {"0": "التسرع في التشخيص من قراءة واحدة بعد توتر شديد يوقع في خطأ تشخيصي.", "2": "فحص سكر الدم والدهون خطوة تكميلية للأمراض المصاحبة ولا تغني عن تأكيد قراءات الضغط.", "3": "في التصنيف الحديث تبدأ المرحلة الأولى من 130/80 والثانية من 140/90، لا 160/100."}, "hint": "راجع الخطوة الأولى في منهجية تشخيص ارتفاع ضغط الدم."}, {"s": 1, "t": "ارتفاع ضغط الدم · القاتل الصامت", "h": "المضاعفات الجهازية الأربعة لارتفاع ضغط الدم", "idea": "<p>يُلقّب ارتفاع ضغط الدم بـ<b>«القاتل الصامت»</b> لإحداثه أضرارًا تراكمية خطيرة في الأعضاء الحيوية دون أعراض مبكرة واضحة:</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">1. الجهاز القلبي الوعائي</span><span>تضخم البطين الأيسر ← <b>فشل قلبي</b>؛ قصور الشرايين التاجية (ذبحة أو احتشاء)؛ تسريع <b>تصلب الشرايين</b>.</span></div><div class=\"box\"><span class=\"k\">2. الجهاز العصبي المركزي</span><span><b>نزيف دماغي</b> (انفجار وعاء) أو <b>جلطة إقفارية</b> (انسداد بخثرة) ← شلل نصفي أو فقدان النطق والإدراك.</span></div><div class=\"box\"><span class=\"k\">3. الجهاز البولي (الكلى)</span><span>تلف الأوعية الدقيقة في الكلى ← تراجع تصفية السموم ← <b>فشل كلوي مزمن</b> قد يستلزم الغسيل الكلوي.</span></div><div class=\"box\"><span class=\"k\">4. الإبصار (الشبكية)</span><span>تلف الأوعية الدقيقة في شبكية العين ونزيف أو تلف العصب البصري ← تشوش الرؤية أو فقدان البصر جزئيًا أو دائمًا.</span></div></div>", "ex": "<p>قد يكتشف المريض اعتلال الشبكية أثناء فحص عين دوري مع أنه لم يشكُ قط من أعراض ضغط ظاهرة.</p>"}, {"s": 1, "t": "ارتفاع ضغط الدم · العلاج ونمط العيش", "h": "الاستراتيجية العلاجية والعناية الشخصية (نظام DASH)", "idea": "<p>بعد تحديد النمط (أولي أم ثانوي) وتقييم الأمراض المصاحبة (السكري والدهون)، تقوم الإدارة على ركنين متكاملين: <b>العلاج غير الدوائي</b> (خصوصًا في الارتفاع الخفيف) و<b>العلاج الدوائي</b> (في المتوسط والشديد أو عند عدم كفاية التعديل السلوكي).</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">تعديل السلوك والعناية الشخصية</span><ul><li><b>نظام DASH:</b> غني بالفواكه والخضروات والحبوب الكاملة مع تقليل الصوديوم.</li><li><b>النشاط البدني:</b> مشي سريع أو سباحة <b>30 دقيقة</b> كل يوم.</li><li><b>النوم والمنبهات:</b> النوم <b>7–8 ساعات</b>، تقليل الكافيين، إدارة الضغوط النفسية.</li><li><b>الوزن والتدخين:</b> خفض الوزن والإقلاع عن التدخين والتأقلم الإيجابي.</li></ul></div><div class=\"box\"><span class=\"k\">العلاج الدوائي</span><ul><li><b>مدرات البول</b> لخفض حجم السوائل والضغط.</li><li><b>حاصرات مستقبلات الأنجيوتنسين</b> لتوسيع الأوعية.</li><li>يختار الطبيب الدواء بحسب حالة كل مريض، ويبقى نمط العيش الصحي حجر الأساس حتى مع الدواء.</li></ul></div></div>"}, {"s": 1, "t": "ارتفاع ضغط الدم · سؤال تطبيقي", "q": "أي الحالات الآتية تُصنّف «ارتفاع ضغط دم ثانوي» يُرجى تحسّنه بعلاج سببه الأساسي؟", "o": ["ارتفاع تدريجي لدى رجل ستيني مصاب بالسمنة ووالداه مصابان بالضغط", "ارتفاع ضغط مصحوب بتضيق في الشريان الكلوي أو متلازمة كوشينغ", "ارتفاع طفيف ناتج عن الإكثار من الأطعمة المالحة وقلة المشي", "ارتفاع ضغط غير مرتبط بأي سبب عضوي واحد محدد"], "a": 1, "why": "تضيق الشريان الكلوي والاضطرابات الهرمونية (كمتلازمة كوشينغ والغدة الدرقية) أسباب عضوية محددة لارتفاع الضغط الثانوي (5–10%).", "whyNot": {"0": "العمر والسمنة والوراثة من عوامل ارتفاع الضغط الأولي الأساسي.", "2": "كثرة الصوديوم والخمول البدني من عوامل الضغط الأولي.", "3": "غياب سبب عضوي واحد محدد هو تعريف الضغط الأولي (90–95%)."}, "hint": "ميّز بين العوامل المتداخلة للضغط الأولي والأسباب العضوية المحددة للثانوي."}, {"s": 2, "t": "مرض السكري · الآلية الفسيولوجية", "h": "مفهوم السكري ودور هرمون الأنسولين", "idea": "<p><b>داء السكري</b> اضطراب وظيفي ناتج عن خلل في التمثيل الغذائي (Metabolism) للكربوهيدرات، يؤدي إلى ارتفاع مزمن للجلوكوز في الدم لنقص إفراز <b>الأنسولين</b> أو خلل في استجابة الخلايا له.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">الأنسولين: «المفتاح» الحيوي</span><span>هرمون تفرزه <b>خلايا بيتا</b> في البنكرياس. غيابه أو خلل مستقبلاته يراكم السكر في الدم فيظهر في البول.</span></div><div class=\"box\"><span class=\"k\">وظائف الأنسولين الثلاث</span><ul><li>تسهيل دخول الجلوكوز إلى الخلايا لإنتاج الطاقة.</li><li>تخزين الجلوكوز على هيئة <b>غلايكوجين</b> في الكبد والعضلات.</li><li>تثبيط تكسير الدهون والبروتينات.</li></ul></div></div>", "ex": "<p>الجلوكوز الناتج عن هضم النشويات هو الوقود الرئيس لأعضاء الجسم؛ وبلا «المفتاح» (الأنسولين) يبقى الوقود محبوسًا في مجرى الدم وتجوع الخلايا.</p>"}, {"s": 2, "t": "مرض السكري · القيم والمقاييس", "h": "القيم الطبيعية ومعايير التشخيص المخبرية", "idea": "<p>يعتمد تشخيص السكري على فحوص مخبرية دقيقة، أما <b>جهاز القياس المنزلي</b> فأداة مهمة للمتابعة اليومية ولا يُكتفى به للتشخيص الأولي.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>الفحص</th><th>القيمة الطبيعية</th><th>ما قبل السكري / التشخيص</th></tr></thead><tbody><tr><td><b>سكر الدم الصائم</b> (صيام 8 ساعات على الأقل)</td><td>70 – 99 ملغ/دسيليتر (أو 70–100)</td><td>ما قبل السكري: <b>100–125</b> · مصاب: <b>≥ 126</b> ملغ/دسيليتر</td></tr><tr><td><b>بعد الطعام بساعتين / تحمل الجلوكوز</b></td><td>أقل من 140 ملغ/دسيليتر</td><td>يُقاس بعد ساعتين من محلول سكري معيّن</td></tr><tr><td><b>الهيموغلوبين السكري (HbA1c)</b></td><td>يعكس متوسط آخر 2–3 أشهر</td><td>مصاب إذا بلغ <b>≥ 6.5%</b></td></tr><tr><td><b>الفحص العشوائي</b></td><td>—</td><td>مصاب إذا بلغ <b>≥ 200</b> ملغ/دسيليتر مع وجود أعراض</td></tr></tbody></table></div>"}, {"s": 2, "t": "مرض السكري · التصنيف", "h": "السكري من النوع الأول مقابل النوع الثاني", "idea": "<p>يفترق نوعا السكري في الآلية المناعية والهرمونية والفئة العمرية ومسار العلاج، وإن تقاطعا في ارتفاع الجلوكوز المزمن.</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>المعيار</th><th>النوع الأول</th><th>النوع الثاني</th></tr></thead><tbody><tr><td><b>الآلية</b></td><td>تدمير مناعي لخلايا بيتا ← <b>نقص كلي</b> في الأنسولين</td><td>نقص نسبي في الإفراز مع <b>مقاومة الأنسولين</b> في الخلايا</td></tr><tr><td><b>الفئة العمرية</b></td><td>غالبًا في سن مبكرة (الأطفال والمراهقون)</td><td>غالبًا في البالغين، وبدأ يظهر في الشباب بسبب السمنة</td></tr><tr><td><b>العلاج</b></td><td>اعتماد كلي على <b>حقن الأنسولين</b> الخارجي مدى الحياة</td><td>تعديل العيش (غذاء ورياضة) ← أقراص فموية ← قد يحتاج أنسولين متقدمًا</td></tr></tbody></table></div>", "ex": "<p>طفل يشكو عطشًا شديدًا وفقدان وزن سريعًا مع ارتفاع حاد في السكر: صورة نموذجية للسكري من النوع الأول.</p>"}, {"s": 2, "t": "مرض السكري · الخطورة والأعراض", "h": "عوامل خطورة النوع الثاني والأعراض السريرية", "idea": "<p>قد يمكث السكري صامتًا سنوات، ثم تظهر أعراضه الكلاسيكية عند ارتفاع السكر ارتفاعًا ملحوظًا.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">عوامل الخطورة (النوع الثاني)</span><ul><li><b>السمنة وزيادة محيط الخصر:</b> ترتبط بـ <b>85%</b> من الحالات لزيادتها مقاومة الأنسولين.</li><li><b>التاريخ العائلي (درجة أولى):</b> يرفع الخطر بنسبة كبيرة (<b>74–100%</b>).</li><li><b>الغذاء والنشاط والعمر:</b> الإفراط في الدهون والسكريات المكررة، وقلة الحركة، والتقدم في السن، وتفاوت طفيف في الجنس (زيادة لدى الإناث في مجتمعات قليلة النشاط).</li></ul></div><div class=\"box\"><span class=\"k\">الأعراض السريرية</span><ul><li><b>الأعراض الكلاسيكية الثلاث:</b> الظمأ المستمر، وكثرة التبول، وزيادة الشهية.</li><li><b>الضعف العام:</b> لعجز الخلايا عن حرق السكر للطاقة.</li><li><b>اضطراب الوزن:</b> فقدان غير مبرر (خاصة في الأول) أو زيادة بالسمنة.</li><li><b>أعراض شبيهة بالبرد:</b> قد تعبّر عن إعياء عام لاضطراب كيمياء الدم.</li></ul></div></div>"}, {"s": 2, "t": "مرض السكري · المضاعفات والرعاية", "h": "مضاعفات السكري وخطة الرعاية الشاملة", "idea": "<p>يؤذي ارتفاع السكر المزمن الأوعية الدموية الدقيقة والكبيرة معًا، وتقي منه خطة رعاية شاملة من أربعة أركان.</p>", "b": "<div class=\"grid2\"><div class=\"box\"><span class=\"k\">المضاعفات الحادة والمزمنة</span><ul><li><b>حادة:</b> غيبوبة السكر (من ارتفاع شديد أو انخفاض حاد).</li><li><b>الأوعية الدقيقة:</b> اعتلال الشبكية (قد يفضي إلى العمى)، الفشل الكلوي المزمن.</li><li><b>الأعصاب والأوعية الكبيرة:</b> <b>القدم السكرية</b> (اعتلال الأعصاب وضعف التروية)، وأمراض القلب والذبحة والسكتة الدماغية.</li></ul></div><div class=\"box hi\"><span class=\"k\">خطة الرعاية الشاملة</span><div class=\"steps\"><div><div><b>العلاج الغذائي:</b> تقليل السكريات البسيطة وزيادة الألياف (الخضروات).</div></div><div><div><b>النشاط البدني:</b> يرفع حساسية الخلايا للأنسولين طبيعيًا.</div></div><div><div><b>التدخل الدوائي:</b> الأقراص المنظمة للنوع الثاني أو الأنسولين للمعتمدين عليه.</div></div><div><div><b>الفحص الدوري:</b> للكشف المبكر ومنع تلف الأعضاء الحيوية.</div></div></div></div></div>"}, {"s": 2, "t": "مرض السكري · سؤال سريع", "q": "أجرى مريض فحص سكر الدم الصائم فكانت النتيجة 118 ملغ/دسيليتر، بينما أظهر فحص HbA1c لزميله نسبة 6.8%. كيف يُصنّف كل منهما؟", "o": ["الأول طبيعي والثاني في مرحلة ما قبل السكري", "الأول في مرحلة ما قبل السكري والثاني مصاب بالسكري", "كلاهما مصاب بالسكري من النوع الأول", "كلاهما في الحدود الطبيعية ولا حاجة لمتابعة"], "a": 1, "why": "القراءة الصائمة بين 100 و125 ملغ/دسيليتر تُصنّف «ما قبل السكري»، أما HbA1c البالغ 6.5% فأكثر فيُعد تشخيصًا للسكري.", "whyNot": {"0": "القيمة الطبيعية للصائم تنتهي عند 99 (أو 100)، و6.8% تجاوزت حد 6.5%.", "2": "لا يُشخَّص السكري بالصائم إلا عند 126 فأكثر، كما لا يحدد الفحص وحده نوع السكري.", "3": "كلا الرقمين خارج النطاق الطبيعي ويستلزم تقييمًا ومتابعة طبية."}, "hint": "قارن 118 بنطاق (100–125)، وقارن 6.8% بحد 6.5%."}, {"s": 3, "t": "أمراض القلب التاجية · المفهوم والتصلب", "h": "فيزيولوجيا القلب التاجي وتصلب الشرايين", "idea": "<p><b>أمراض القلب التاجية</b> اضطراب ديناميكي مزمن يصيب الشرايين المغذية لعضلة القلب (<b>Myocardium</b>)، وتنشأ أساسًا عن <b>تصلب الشرايين</b>: تراكم تدريجي للدهون والكوليسترول (اللوائح الدهنية) داخل جدار الشريان مما يضيّق تجويفه ويُفقده مرونته.</p>", "dg": "plaque", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">459,000+ وفاة سنويًا</span><span class=\"muted\">في الولايات المتحدة الأمريكية (المسبب الأول للوفيات).</span></div><div class=\"box\"><span class=\"k\">101,000 وفاة سنويًا</span><span class=\"muted\">تُعزى مباشرة لمرض القلب التاجي في المملكة المتحدة.</span></div></div>", "ex": "<p>القلب كـ«محرك» أو «مضخة مياه دائمة العمل»، والشرايين التاجية كـ«أنابيب الوقود»؛ فأي تراكم كلسي أو دهني داخلها يرهق المضخة حتى تتوقف تمامًا.</p>"}, {"s": 3, "t": "أمراض القلب التاجية · المظاهر السريرية", "h": "الذبحة الصدرية مقابل احتشاء عضلة القلب (الجلطة)", "idea": "<p>يتدرج القصور التاجي من نقص تروية مؤقت قابل للزوال (<b>الذبحة الصدرية</b>) إلى انسداد كامل يُميت النسيج العضلي (<b>الاحتشاء</b>).</p>", "b": "<div class=\"tbl\"><table><thead><tr><th>المعيار</th><th>الذبحة الصدرية</th><th>احتشاء عضلة القلب (الجلطة)</th></tr></thead><tbody><tr><td><b>الآلية</b></td><td>نقص تروية <b>مؤقت</b> عند الجهد لعدم كفاية الأكسجين</td><td><b>انسداد كامل ومفاجئ</b> (غالبًا بخثرة فوق لوحة متصلبة)</td></tr><tr><td><b>الأثر في العضلة</b></td><td>لا موت دائم للأنسجة عند تداركها</td><td><b>موت (نخر)</b> الأنسجة العضلية التي يغذيها الشريان</td></tr><tr><td><b>الميزة السريرية</b></td><td>ثقل خلف عظم القص يمتد للفك أو الذراع الأيسر؛ <b>تزول بالراحة أو النيتروجليسرين</b></td><td>لا تزول بالراحة؛ وقد تفضي إلى فشل قلبي حاد أو اضطراب نظم أو وفاة مفاجئة</td></tr></tbody></table></div>"}, {"s": 3, "t": "أمراض القلب التاجية · العلامات التحذيرية", "h": "توزّع آلام الصدر والعلامات الست للنوبة القلبية", "idea": "<p>يظهر ألم نقص التروية غالبًا <b>خلف الصدر</b> وينتقل إلى <b>الجهة الداخلية من الطرف العلوي الأيسر</b>، وقد يظهر في مواضع أقل شيوعًا كالجهة اليمنى أو الفك أو أعلى البطن أو الظهر. ومن العلامات التحذيرية الست للنوبة:</p>", "b": "<div class=\"grid3\"><div class=\"box hi\"><span class=\"k\">1. ألم في الصدر</span><span>ضغط أو ثقل خلف عظم القص.</span></div><div class=\"box\"><span class=\"k\">2. الذراع أو الكتف أو الظهر</span><span>ألم ممتد إلى الطرف العلوي أو الكتف.</span></div><div class=\"box\"><span class=\"k\">3. الفك أو الرقبة</span><span>ألم يرتفع نحو الفك السفلي أو العنق.</span></div><div class=\"box\"><span class=\"k\">4. ضيق التنفس</span><span>مع ألم الصدر أو من دونه.</span></div><div class=\"box\"><span class=\"k\">5. الدوار والتعرق والغثيان</span><span>إعياء مفاجئ وتعرق بارد.</span></div><div class=\"box\"><span class=\"k\">6. ضيق في المعدة</span><span>شعور بألم أو ثقل أعلى البطن.</span></div></div>"}, {"s": 3, "t": "أمراض القلب التاجية · عوامل الخطورة", "h": "العوامل غير القابلة للتعديل مقابل القابلة للتعديل", "idea": "<p>تُقسم عوامل خطورة القلب التاجي بحسب إمكان التدخل السريري والسلوكي إلى فئتين، مع أهمية تمييز نمط السمنة المركزية.</p>", "b": "<div class=\"grid2\"><div class=\"box\"><span class=\"k\">غير القابلة للتعديل</span><ul><li><b>العمر:</b> تزداد طرديًا لتراكم الدهون وفقدان مرونة الشرايين.</li><li><b>الجنس:</b> الرجال أبكر؛ وترتفع عند النساء بعد سن اليأس لانخفاض الإستروجين.</li><li><b>الوراثة:</b> إصابة الأب بنوبة قلبية قبل سن <b>55</b> تضع الابن في فئة عالية الخطورة.</li></ul></div><div class=\"box hi\"><span class=\"k\">القابلة للتعديل (محور الوقاية)</span><ul><li><b>التدخين:</b> الأخطر؛ يرفع الخطر <b>3 أضعاف</b> (دراسة <b>فرامنغهام</b>).</li><li><b>دهون الدم (LDL) وضغط الدم والسكري</b> (تسكّر البروتينات).</li><li><b>السمنة المركزية (نمط التفاحة):</b> دهون البطن حول الأحشاء (غالبة في الرجال) أخطر من <b>نمط الإجاص</b> (الوركين والفخذين في النساء) لإفرازها مواد التهابية ومقاومة الأنسولين.</li></ul></div></div>", "ex": "<p>المشي السريع <b>30 دقيقة</b> كل يوم يخفض مقاومة الأنسولين ويعين القلب على العمل بكفاءة أعلى وضغط أقل.</p>"}, {"s": 3, "t": "أمراض القلب التاجية · الإجهاد والأيض", "h": "الإجهاد النفسي والمتلازمة الأيضية", "idea": "<p>لا تقتصر مخاطر القلب على الدهون وحدها؛ بل يضاعفها الإجهاد النفسي المزمن وتلازم السكري مع اختلال الدهون.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">الإجهاد النفسي والحوادث القلبية</span><ul><li><b>العاصفة الهرمونية:</b> فرط إفراز الأدرينالين والكورتيزول يرفع النبض والضغط دائمًا ويبقي القلب في «تأهب قصوى».</li><li><b>التحفيز المباشر للجلطة:</b> الإجهاد الشديد قد يمزّق لوحة تصلب موجودة مسبقًا فيحدث انسدادًا فوريًا.</li></ul></div><div class=\"box\"><span class=\"k\">المتلازمة الأيضية (السكري والقلب)</span><ul><li><b>تصلب الأوعية السكري:</b> يغيّر الخصائص الكيميائية لجدران الأوعية فتزداد صلابة.</li><li><b>الاضطراب الدهني الملحق:</b> انخفاض الكوليسترول الحميد (<b>HDL</b>) مع ارتفاع <b>الدهون الثلاثية</b> يسرّع ترسب الدهون.</li></ul></div></div>"}, {"s": 3, "t": "أمراض القلب التاجية · الإسعاف الطارئ", "h": "الإنعاش بالضغط على الصدر عند السكتة القلبية", "idea": "<p>توصي <b>جمعية القلب الأمريكية</b> بالضغط المتكرر على الصدر فورًا خطوةً أولى لإنقاذ المنهار بسكتة قلبية إن لم يستفق ولم يتوفر جهاز صدمات خارجي آلي؛ فخلايا الدماغ تبدأ بالموت خلال دقائق ولا يمكن إعادتها إلى الحياة.</p>", "b": "<div class=\"card\"><span class=\"lbl\">خطوات الإنقاذ التفاعلية — اتبعها بالترتيب</span><div id=\"sp-cpr\"></div></div>", "after": "cprSteps"}, {"s": 3, "t": "أمراض القلب التاجية · سؤال سريع", "q": "ما الفارق الجوهري الذي يميّز «الذبحة الصدرية» عن «احتشاء عضلة القلب» وفق المادة؟", "o": ["الذبحة تسبب نخرًا دائمًا في العضلة، بينما الاحتشاء نقص تروية عابر", "الذبحة نقص تروية مؤقت يزول بالراحة أو النيتروجليسرين، أما الاحتشاء فانسداد كامل يسبب موت النسيج العضلي", "الذبحة تصيب النساء فقط، أما الاحتشاء فيصيب الرجال فقط", "الذبحة لا تسبب ألمًا خلف عظم القص، بينما الاحتشاء يسبب ذلك"], "a": 1, "why": "الذبحة الصدرية نقص تروية مؤقت عند الجهد وتزول بالراحة أو موسعات الأوعية (النيتروجليسرين)، أما الاحتشاء فانسداد كامل ومفاجئ يُحدث نخرًا في عضلة القلب.", "whyNot": {"0": "هذا عكس الصواب تمامًا؛ النخر الدائم يقع في الاحتشاء لا في الذبحة.", "2": "كلاهما يصيب الجنسين مع اختلاف العمر ومستوى الإستروجين.", "3": "الثقل خلف عظم القص الممتد للفك أو الذراع الأيسر من أعراض الذبحة الصدرية."}, "hint": "تذكّر أثر الراحة وموسعات الأوعية في كلتا الحالتين."}, {"s": 4, "t": "الدهون في الدم · الكيمياء والكوليسترول", "h": "خصائص الدهون ووظائف الكوليسترول ومصادره", "idea": "<p><b>الدهون</b> مركبات عضوية (كربون وهيدروجين وأكسجين) <b>كارهة للماء</b> لا تذوب في بلازما الدم، فتحتاج إلى ناقلات هي <b>البروتينات الدهنية</b>. وهي مخزن طاقة مضاعف (<b>9 سعرات/غرام</b>)، وتبني الغشاء الخلوي (<b>Phospholipid Bilayer</b>)، وتدخل في التنظيم الهرموني.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">أدوار الكوليسترول الأربعة (عائلة الستيرولات)</span><ul><li><b>الاستقرار الخلوي:</b> يمنح أغشية الخلايا الليونة والمتانة.</li><li><b>التخليق الهرموني:</b> مادة خام للكورتيزول والتستوستيرون والإستروجين.</li><li><b>الهضم:</b> تكوين <b>الأحماض الصفراوية</b> لهضم الدهون وامتصاصها.</li><li><b>فيتامين د:</b> اللبنة الأساسية لتصنيعه عند تعرض الجلد للشمس.</li></ul></div><div class=\"box\"><span class=\"k\">مصدران للكوليسترول في الجسم</span><ul><li><b>المصدر الداخلي (70–80%):</b> يصنّعه <b>الكبد</b> لتغطية أغلب حاجة الجسم.</li><li><b>المصدر الخارجي (20–30%):</b> من الأطعمة الحيوانية (اللحوم، البيض، الألبان).</li></ul></div></div>", "ex": "<p>إن كان الجلوكوز «السيولة النقدية» للاستهلاك السريع، فالدهون «الودائع طويلة الأمد» في البنك المركزي للطاقة.</p>"}, {"s": 4, "t": "الدهون في الدم · فيزيولوجيا النقل", "h": "الكوليسترول الضار (LDL) مقابل النافع (HDL)", "idea": "<p>يتحكم نوع البروتين الدهني الناقل في مصير الكوليسترول: إما ترسبًا يضيّق الشرايين (<b>LDL</b>) وإما تنظيفًا وعودة إلى الكبد (<b>HDL</b>).</p>", "dg": "chol", "b": "<div class=\"tbl\"><table><thead><tr><th>المعيار</th><th>LDL (الضار)</th><th>HDL (النافع)</th></tr></thead><tbody><tr><td><b>اتجاه النقل</b></td><td>من الكبد إلى الأنسجة والخلايا</td><td>نقل عكسي: من الأنسجة وجدران الشرايين إلى الكبد</td></tr><tr><td><b>الأثر على الشرايين</b></td><td>يترسب مكونًا اللوائح (Plaques) والتصلب؛ علاقته بأمراض القلب طردية</td><td>«مكنسة حيوية» تنظف الشرايين وتحميها من التصلب</td></tr><tr><td><b>الهدف العلاجي والمستويات</b></td><td><b>خفض مستواه</b> في الدم</td><td><b>رفع مستواه:</b> الرجال ≥ 40 · النساء ≥ 50 · الحماية المثالية <b>&gt; 60</b> ملغ/دسيليتر</td></tr></tbody></table></div>"}, {"s": 4, "t": "الدهون في الدم · الثلاثية والكشف المبكر", "h": "الدهون الثلاثية واكتشاف «القاتل الصامت»", "idea": "<p><b>الدهون الثلاثية</b> هي الشكل الكيميائي الرئيس لتخزين الدهون في الجسم والغذاء؛ ترتفع بعد الوجبات الغنية بالكربوهيدرات والدهون، ويرتبط ارتفاعها المزمن بـ<b>السمنة المركزية</b> و<b>السكري</b> و<b>متلازمة الأيض</b>.</p>", "b": "<div class=\"grid2\"><div class=\"box\"><span class=\"k\">لماذا يُسمى اضطراب الدهون «القاتل الصامت»؟</span><span>لا يُظهر أعراضًا جسدية مبكرة؛ فيُكتشف متأخرًا عند وقوع الذبحة الصدرية أو النوبة القلبية أو السكتة الدماغية.</span></div><div class=\"box hi\"><span class=\"k\">توصية الصحة العامة</span><span>إجراء فحص <b>ملف الدهون (Lipid Profile)</b> دوريًا للبالغين حتى بلا أعراض، مع تقييم الضغط والسكري والوزن.</span></div></div>", "ex": "<p>يشبه ارتفاع الكوليسترول تراكم الترسبات الكلسية في مواسير المياه: لا تلاحظ خللًا في التدفق مدة طويلة، ثم تتفاجأ بانسداد الماسورة أو انفجارها فجأة.</p>"}, {"s": 4, "t": "الدهون في الدم · المسببات والعلاج والإستروجين", "h": "مسببات ارتفاع الكوليسترول، العلاج، ودور الإستروجين", "idea": "<p>تتضافر العوامل الوراثية والغذائية والسلوكية في رفع الدهون، وتُدار بمنهجية متعددة المستويات، مع أثر وقائي بارز لهرمون الإستروجين لدى النساء قبل سن اليأس.</p>", "b": "<div class=\"grid2\"><div class=\"box\"><span class=\"k\">المسببات الثلاثة</span><ul><li><b>وراثية:</b> <b>فرط كوليسترول الدم العائلي</b> (خلل مستقبلات الكبد يرفع LDL منذ الولادة).</li><li><b>غذائية:</b> الدهون المشبعة ترفع LDL؛ و<b>الدهون المتحولة</b> (المهدرجة والمخبوزات الجاهزة) أخطرها لأنها ترفع LDL وتخفض HDL معًا؛ وفائض السعرات يرفع الثلاثية.</li><li><b>سلوكية:</b> الخمول يخفض HDL؛ السمنة تزيد الإنتاج؛ والتدخين <b>يؤكسد LDL</b> فيسهل ترسبه.</li></ul></div><div class=\"box hi\"><span class=\"k\">العلاج والوقاية + دور الإستروجين</span><ul><li><b>الغذاء والرياضة:</b> استبدال الدهون الضارة بغير المشبعة (<b>أوميغا 3</b>)، وزيادة الألياف الذائبة (الشوفان والبقوليات) لمنع الامتصاص، و<b>الرياضة الهوائية</b> (أفضل رافع طبيعي لـ HDL).</li><li><b>الستاتينات:</b> تثبط تصنيع الكوليسترول في الكبد وتزيد سحب LDL من الدم.</li><li><b>الإستروجين:</b> يحفز الكبد لرفع HDL وخفض LDL قبل سن اليأس؛ وبعد انقطاع الطمث ينخفض فتتساوى الخطورة أو تزيد عند النساء.</li></ul></div></div>"}, {"s": 4, "t": "الدهون في الدم · سؤال دقيق", "q": "ما نوع الدهون الغذائية الأخطر طبيًا التي ترفع الكوليسترول الضار (LDL) وتخفض الكوليسترول النافع (HDL) في آنٍ واحد؟", "o": ["الدهون غير المشبعة مثل أوميغا 3", "الدهون المتحولة في الزيوت المهدرجة والمخبوزات الجاهزة", "الألياف الغذائية الذائبة في الشوفان والبقوليات", "الدهون المشبعة وحدها دون أثر في خفض HDL"], "a": 1, "why": "الدهون المتحولة الموجودة في الزيوت المهدرجة والمخبوزات الجاهزة هي الأخطر طبيًا؛ لأنها ترفع LDL وتخفض HDL معًا.", "whyNot": {"0": "الدهون غير المشبعة (مثل أوميغا 3) بديل صحي يُوصى به بدل المشبعة والمتحولة.", "2": "الألياف الذائبة ترتبط بالكوليسترول في الأمعاء وتمنع امتصاصه.", "3": "الدهون المشبعة ترفع LDL، أما التأثير المزدوج الأخطر (رفع LDL وخفض HDL) فخاص بالدهون المتحولة."}, "hint": "ابحث عن الدهون التي تضر بكفتي الميزان معًا: ترفع الضار وتخفض النافع."}, {"s": 4, "t": "الدهون في الدم · سؤال تطبيقي", "q": "لماذا قد يُصاب مريض «فرط كوليسترول الدم العائلي» بأمراض القلب مبكرًا حتى مع التزامه بنظام غذائي صحي؟", "o": ["لأن الغذاء يمثل 95% من كوليسترول الجسم", "لوجود خلل وراثي في «مستقبلات الكوليسترول» في الكبد يعجزه عن إزالة LDL من الدم منذ الولادة", "لأن الكبد يتوقف تمامًا عن تصنيع الكوليسترول في هذا المرض", "لأن الألياف الذائبة تتحول في جسمه إلى دهون ثلاثية"], "a": 1, "why": "في فرط كوليسترول الدم العائلي تؤدي طفرة جينية إلى خلل في مستقبلات الكبد، فلا يزيل LDL من الدم، مع أن الكبد يصنّع 70–80% من الكوليسترول داخليًا؛ لذا تُستخدم الستاتينات.", "whyNot": {"0": "الغذاء لا يمثل إلا 20–30% فقط من كوليسترول الجسم، والباقي (70–80%) داخلي من الكبد.", "2": "العكس هو الصحيح؛ الكوليسترول الضار يرتفع ارتفاعًا حادًا ولا يتوقف تصنيعه.", "3": "الألياف الذائبة تمنع امتصاص الكوليسترول ولا تتحول إلى دهون ثلاثية."}, "hint": "تذكّر نسبة التصنيع الداخلي في الكبد وسبب الخلل الوراثي في المستقبلات."}, {"s": 5, "t": "التدخين · المكونات السامة", "h": "المكونات الرئيسة السامة في دخان التبغ", "idea": "<p>يحوي دخان التبغ آلاف المواد الكيميائية السامة والمسرطنة (كسيانيد الهيدروجين والزرنيخ والأسيتون والكادميوم وبولونيوم 210)، وأبرز أربعة مكونات مفصّلة في المادة:</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">1. القطران (TAR)</span><span>مسبب لسرطان الرئة والحلق والحبال الصوتية، يترسب في الشفاه والأسنان وتحت الأظافر، ويُضعف جهاز المناعة.</span></div><div class=\"box\"><span class=\"k\">2. أول أكسيد الكربون</span><span>غاز سام (ينبعث أيضًا من عوادم السيارات) يطرد الأكسجين ويحل محله في كريات الدم الحمراء.</span></div><div class=\"box\"><span class=\"k\">3. الأمونيا</span><span>تؤذي الجهاز العصبي المركزي والأعصاب الطرفية (قد تسبب شللًا)، وتضر الكلى وكريات الدم الحمراء (أنيميا)، وتؤثر في التطور الذهني للأطفال.</span></div><div class=\"box hi\"><span class=\"k\">4. النيكوتين</span><span>المادة الرئيسة للإدمان؛ تزيد تجمع الصفائح الدموية وتخثر الدم (تجلطات الساقين والقلب والمخ)، وتُضعف إفراز الإستروجين عند النساء.</span></div></div>"}, {"s": 5, "t": "التدخين · الإدمان والبدائل المضللة", "h": "إدمان النيكوتين، السيجارة الإلكترونية، ووهم السجائر الخفيفة", "idea": "<p>التدخين <b>إدمان شديد</b> لا مجرد عادة: فمن كل 100 متعاطٍ للتبغ يدمنه <b>85 إلى 90%</b>. وقد خلصت <b>الكلية الملكية للأطباء بلندن</b> إلى أن إدمان النيكوتين لا يقل شدة عن <b>الهيروين والكوكايين</b>، إذ يحفز إفراز <b>الدوبامين</b> فيعطي شعورًا زائفًا بالرضا والاسترخاء.</p>", "b": "<div class=\"grid2\"><div class=\"box\"><span class=\"k\">مكونات السيجارة الإلكترونية (4 أجزاء)</span><ol><li>بطارية قابلة للشحن.</li><li>خزان للمادة السائلة (خليط نيكوتين + <b>بروبيلين جلايكول</b>).</li><li>مشغّل دقيق لإنتاج بخار الماء.</li><li>مرشح الهواء.</li></ol></div><div class=\"box hi\"><span class=\"k\">حقيقة السجائر الخفيفة (لايت وسوبر لايت)</span><span><b>وهم قاتل</b> تروّج له الشركات؛ فالمدخن يستهلك عددًا أكبر ويستنشقها بعمق أكبر لرفع جرعة النيكوتين، فيترسب القطران في أعماق أبعد بالأوعية الرئوية وتتكوّن بؤر الأورام السرطانية بوضوح أكبر.</span></div></div>"}, {"s": 5, "t": "التدخين · المخ والقلب والشرايين", "h": "أضرار التدخين على المخ والقلب والأوعية الدموية", "idea": "<p>يُحدث التدخين المزمن تضيقًا وتصلبًا في شرايين الدماغ والقلب والأطراف، ويسرّع التدهور العقلي وأمراض الخرف والزهايمر.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">المخ والوظيفة الذهنية</span><ul><li>نقص الأكسجين وخلل خلايا الدماغ ← <b>جلطات وسكتات دماغية</b>.</li><li>ضعف التركيز والذاكرة والانتباه وكثرة النسيان.</li><li>التدهور العقلي و<b>الخرف أسرع 5 مرات</b> في مرحلة الكهولة لدى المدخنين مقارنة بغيرهم.</li></ul></div><div class=\"box\"><span class=\"k\">القلب والشرايين والدورة الدموية</span><ul><li>تسارع النبض ورفع ضغط الدم بمعدل <b>20–25%</b> وصعوبة ضبطه حتى بالدواء.</li><li>زيادة تصلب الشرايين بنحو <b>200%</b> (وتخف تدريجيًا بعد التوقف)، وزيادة التجلط التلقائي وضيق شرايين الساقين.</li><li><b>الصغار والشباب أشد تأثرًا</b> لأن شرايين قلوبهم أطرى فتتقلص بقوة أكبر.</li></ul></div></div>"}, {"s": 5, "t": "التدخين · السرطانات", "h": "التدخين والسرطان: وجهان لعملة واحدة", "idea": "<p>يأتي التدخين في <b>المرتبة الأولى</b> بين مسببات السرطان لدى الإنسان، وتثبت الأرقام ارتباطه المباشر بسرطان الرئة والحنجرة والثدي:</p>", "dg": "smoke", "b": "<div class=\"grid3\"><div class=\"box hi\"><span class=\"k\">سرطان الرئة</span><span>يقتل شخصًا كل <b>ربع ساعة</b> في العالم، ونادر بين غير المدخنين. يزيد خطرُه مقارنة بغير المدخنين بـ <b>3–5 مرات</b> (الغليون)، و<b>8–9 مرات</b> (السجائر)، و<b>25 مرة</b> (السيجار).</span></div><div class=\"box\"><span class=\"k\">سرطان الحنجرة</span><span>في دراسة شملت <b>68</b> مصابًا بسرطان الحنجرة، وُجد أن <b>65</b> منهم بسبب التدخين (و3 فقط لأسباب أخرى).</span></div><div class=\"box\"><span class=\"k\">سرطان الثدي</span><span>يزيد بين المدخنات بنحو <b>30%</b>؛ وتسبب مادة <b>النيتروزامين</b> طفرة جينية وتُخزن المسرطنات في أنسجة الثدي وسوائله، والمراهقات أشد عرضة لنمو الأنسجة.</span></div></div>"}, {"s": 5, "t": "التدخين · الوظيفة الجنسية والهرمونات", "h": "أثر التدخين في الوظيفة الجنسية وهرمون الأنوثة", "idea": "<p>تمتد سموم التبغ إلى القدرة الإنجابية والتوازن الهرموني لدى الرجال والنساء عبر إفساد الأوعية الدموية والهرمونات.</p>", "b": "<div class=\"grid2\"><div class=\"box\"><span class=\"k\">المشكلات الجنسية عند الرجال</span><span>بسبب تصلب الشرايين ونقص فعالية الهيموغلوبين ونقص الأكسجين وارتفاع الضغط وتلوث الدم ← يؤدي إلى <b>الضعف الجنسي</b> و<b>موت وقلة النطاف المنوية</b>.</span></div><div class=\"box hi\"><span class=\"k\">تعطيل هرمون الأنوثة (Anti-Estrogenic)</span><span>يُخلّق إستروجين غير فعال، ويزيد طرده من الجسم، ويزيد البروتين المرتبط به ← يفضي إلى <b>اضطرابات الدورة الشهرية</b>، و<b>سن اليأس المبكر</b>، و<b>هشاشة العظام</b>، و<b>أمراض القلب عند النساء</b>.</span></div></div>"}, {"s": 5, "t": "التدخين · القسري والنفسي والاجتماعي", "h": "التدخين القسري والآثار النفسية والاجتماعية", "idea": "<p>لا يقتصر أذى التبغ على المدخن وحده؛ بل يصيب من حوله بـ<b>التدخين القسري (السلبي / غير الإرادي)</b> ويخلّف تبعات نفسية واجتماعية عميقة.</p>", "b": "<div class=\"grid3\"><div class=\"box hi\"><span class=\"k\">التدخين القسري (السلبي)</span><ul><li>يسبب <b>الربو</b> وأمراض القلب.</li><li><b>يُضعف ذكاء الأطفال</b> ويزيد التهابات الأذن لديهم.</li><li>يضر زملاء العمل باستنشاق مواد سامة ومسرطنة.</li></ul></div><div class=\"box\"><span class=\"k\">الآثار النفسية</span><ul><li>التوتر والقلق والعصبية بين السيجارة والأخرى، وارتباط بالسلوك الاكتئابي.</li><li>الشعور بالذنب والخجل (لا سيما أمام الأطفال).</li><li>دراسة <b>جامعة ميتشيغان</b>: ارتباط الرغبة في الانتحار بالتدخين اليومي الحالي لا لدى من أقلعوا.</li></ul></div><div class=\"box\"><span class=\"k\">الآثار الاجتماعية</span><ul><li>نفور في التجمعات وبعض الوظائف، وفقدان أصدقاء، ورفض بعض الفتيات الارتباط بمدخن.</li><li>أكثر الطلاب هروبًا من المدارس، وزيادة حدة الفقر في الأسرة، وانتشار المقاهي والانحراف.</li></ul></div></div>"}, {"s": 5, "t": "التدخين · البيئة والحرائق", "h": "الكلفة البيئية لزراعة التبغ وحرائق التدخين", "idea": "<p>تستنزف زراعة التبغ ومعالجته الأراضي والغابات والتربة، وتُشعل أعقاب السجائر نسبًا عالية من الحرائق في المساكن والغابات.</p>", "b": "<div class=\"grid2\"><div class=\"box hi\"><span class=\"k\">استنزاف البيئة والغابات</span><ul><li>تشغل حقول التبغ <b>4.3 مليون هكتار</b> عالميًا، ويُزرع <b>69%</b> منها في البلدان النامية.</li><li>تحتاج معالجة <b>1 كجم</b> من أوراق التبغ إلى <b>100–130 كجم</b> من الخشب، أي حرق <b>50 شجرة</b> متوسط عمر الواحدة <b>15 سنة</b>.</li><li>تلوث المبيدات والأسمدة التربة.</li></ul></div><div class=\"box\"><span class=\"k\">التدخين والحرائق</span><ul><li><b>13%</b> من حرائق المساكن والمكاتب.</li><li><b>14.5%</b> من حرائق المرافق العامة والمسارح والمطاعم.</li><li><b>20%</b> من حرائق الغابات والأعشاب والحطب.</li></ul></div></div>"}, {"s": 5, "t": "التدخين · سؤال سريع", "q": "لماذا يُعد التحول إلى السجائر الخفيفة (لايت وسوبر لايت) «وهمًا قاتلًا» بحسب المادة؟", "o": ["لأنها تحتوي على بروبيلين جلايكول بدل النيكوتين", "لأن المدخن يستهلك منها كمية أكبر ويستنشقها بعمق أكبر فيترسب القطران أعمق في الأوعية الرئوية", "لأنها تسبب التهابات الأذن فقط دون سرطان الرئة", "لأنها تمنع امتصاص النيكوتين تمامًا فتسبب صداعًا مزمنًا"], "a": 1, "why": "يعوّض المدخن نقص النيكوتين في السجائر الخفيفة بزيادة العدد وعمق الاستنشاق، فيُمتص الدخان بلا عوائق ويترسب القطران في أعماق أبعد بالأوعية الرئوية وتتكوّن بؤر الأورام السرطانية.", "whyNot": {"0": "بروبيلين جلايكول من مكونات سائل السيجارة الإلكترونية لا السجائر الخفيفة.", "2": "التهابات الأذن من آثار التدخين القسري في الأطفال، أما الخفيفة فتزيد خطر أورام الرئة.", "3": "بل يجري امتصاص النيكوتين منها بدرجة أكبر ودون عوائق مقارنة بالثقيلة."}, "hint": "تذكّر كيف يتصرف المدخن حين تنخفض نسبة النيكوتين في السيجارة."}, {"s": 5, "t": "التدخين · سؤال دقيق", "q": "لماذا يكون الصغار والشباب أشد تأثرًا بأضرار التدخين على القلب والشرايين من الكبار؟", "o": ["لأن شرايين قلوبهم تكون أطرى فتتقلص بقوة أكبر", "لأن دمهم يخلو من الهيموغلوبين", "لأن النيكوتين لا يؤثر في شرايين كبار السن", "لأن ضغط الدم لديهم لا يرتفع بالتدخين"], "a": 0, "why": "نصّت المادة على أن الصغار والشباب أكثر تأثرًا بالتدخين من الكبار لأن شرايين قلوبهم تكون أطرى وتتقلص بقوة أكبر.", "whyNot": {"1": "الهيموغلوبين موجود في كريات الدم الحمراء في كل الأعمار.", "2": "النيكوتين يضر بشرايين الكبار والصغار، لكن شدة التقلص أعظم في الشرايين الأطرى.", "3": "التدخين يرفع ضغط الدم بمعدل 20–25% ويزيد تصلب الشرايين بنحو 200%."}, "hint": "تذكّر صفة شرايين القلب لدى الصغار والشباب."}, {"s": 6, "t": "الإقلاع عن التدخين · البرنامج العملي", "h": "طريق الإقلاع عن التدخين والنيكوتين التعويضي", "idea": "<p>رغم أن التدخين يُحدث <b>إدمانًا عضويًا وإدمانًا سيكولوجيًا</b> معًا، فإن التوقف عنه ممكن متى توافرت الرغبة الحقيقية والإرادة الكافية. والحقيقة العلمية أنه <b>لا يوجد أي ضرر من التوقف المفاجئ عن التدخين</b>؛ كما يُنصح باتباع البرنامج التدريجي ذي الخطوات الأربع:</p>", "b": "<div class=\"card\"><span class=\"lbl\">برنامج الإقلاع التفاعلي — خطوة بخطوة</span><div id=\"sp-quit\"></div></div>", "after": "quitSteps"}, {"s": 6, "t": "الإقلاع عن التدخين · سؤال ختامي", "q": "ما الغرض الأساسي من استخدام النيكوتين التعويضي (كاللصقات والعلكة والمستنشق) في اليوم المحدد للتوقف عن التدخين؟", "o": ["زيادة نسبة القطران تدريجيًا في الرئتين", "التقليل من أعراض التوتر والعصبية التي يمر بها المدخن عند التوقف", "إثبات أن التوقف المفاجئ يسبب ضررًا عضويًا خطيرًا", "السماح للمدخن بتدخين أكثر من عشر سجائر يوميًا بأمان"], "a": 1, "why": "يُؤخذ النيكوتين التعويضي في يوم التوقف النهائي لتخفيف أعراض الانسحاب كالتوتر والعصبية دون استنشاق سموم الاحتراق.", "whyNot": {"0": "النيكوتين التعويضي خالٍ من القطران وأول أكسيد الكربون.", "2": "المادة تؤكد أنه لا يوجد أي ضرر من التوقف فجأة عن التدخين.", "3": "حد العشر سجائر هو في مرحلة التمهيد (3–4 أسابيع) قبل يوم التوقف النهائي لا بعده."}, "hint": "راجع الخطوة الرابعة في برنامج التوقف عن التدخين."}, {"s": 6, "t": "النهاية", "finish": true}];
+
+var AFTER={
+  bpDx:function(){
+    stepPlayer(document.getElementById('sp-bp-dx'),[
+      {show:'<b>1. تكرار القياس:</b> قياس ضغط الدم في أكثر من زيارة منفصلة (مرتين على الأقل).',why:'يستبعد الارتفاع العارض الناتج عن التوتر النفسي أو المجهود البدني.'},
+      {show:'<b>2. تقصي الأسباب:</b> تقييم سريري وفحوص لتحديد هل الارتفاع أولي أم ثانوي.',why:'الارتفاع الشديد أو المفاجئ يدفع للبحث عن سبب ثانوي كاضطراب كلوي أو هرموني.'},
+      {show:'<b>3. البحث عن الأمراض المصاحبة:</b> قياس سكر الدم، والكوليسترول، والدهون الثلاثية.',why:'اجتماع الضغط مع السكري أو الدهون يضاعف عبء المخاطر القلبية.'},
+      {show:'<b>4. توعية المريض:</b> شرح طبيعة المرض الصامتة ومضاعفاته على القلب والكلى.',why:'غياب الأعراض يجعل كثيرًا من المرضى يتهاونون في الالتزام بالعلاج.'},
+      {show:'<b>5. بناء الخطة العلاجية:</b> تحديد المرحلة (1 أو 2) واختيار تعديل نمط العيش (DASH والرياضة) أو الدواء.',why:'قد تبدأ المرحلة الأولى بتعديل العيش وحده، بينما تتطلب الثانية غالبًا تقييمًا علاجيًا أشمل.'}
+    ]);
+  },
+  cprSteps:function(){
+    stepPlayer(document.getElementById('sp-cpr'),[
+      {show:'<b>1. طلب الإسعاف فورًا:</b> التحقق من استجابة المصاب والاتصال بالإسعاف دون تأخير.',why:'كل دقيقة تأخير تقلل فرص النجاة؛ لأن خلايا الدماغ تبدأ بالموت خلال دقائق.'},
+      {show:'<b>2. البدء بالضغط على الصدر فورًا:</b> وضع راحتي اليدين وسط الصدر والضغط المتكرر بقوة وسرعة.',why:'يحرّك الدم الغني بالأكسجين نحو الدماغ وعضلة القلب حتى وصول المساعدة.'},
+      {show:'<b>3. العمق والمعدل القياسيان:</b> الضغط بعمق نحو <b>5 سم</b> وبمعدل <b>100 مرة في الدقيقة</b>.',why:'يضمن هذا العمق وهذا الإيقاع تروية فعالة للأعضاء الحيوية.'},
+      {show:'<b>4. الاستمرار دون انقطاع:</b> التنفس من الفم إلى الفم (قبلة الحياة) غير حاسم؛ والضغط وحده يضاعف فرص النجاة مرتين أو ثلاثًا.',why:'استمرار الضغط المتواصل هو العامل الحاسم عند غياب جهاز الصدمات الخارجية الأوتوماتيكية.'}
+    ]);
+  },
+  quitSteps:function(){
+    stepPlayer(document.getElementById('sp-quit'),[
+      {show:'<b>1. تحديد موعد للتوقف النهائي:</b> اختيار يوم محدد خلال <b>3–4 أسابيع</b> من بدء التفكير في الإقلاع.',why:'يمنح النفس مهلة منظمة للتهيؤ الذهني والسلوكي دون تسويف مفتوح.'},
+      {show:'<b>2. إشراك الأهل والمقربين:</b> مصارحتهم بالرغبة في الإقلاع عن التدخين.',why:'يساعدهم ذلك على دعمك وتفهم تقلبات المزاج والظروف المصاحبة للتوقف.'},
+      {show:'<b>3. التدرج خلال فترة التمهيد:</b> الالتزام خلال الأسابيع الثلاثة أو الأربعة بألا يزيد الاستهلاك على <b>10 سجائر في اليوم</b>.',why:'يخفض الاعتماد اليومي على النيكوتين تمهيدًا ليوم القطع النهائي.'},
+      {show:'<b>4. يوم التوقف والنيكوتين التعويضي:</b> بدء النيكوتين التعويضي (لصقة، علكة، مستنشق/عبوة فموية) في اليوم المحدد.',why:'يقلل أعراض التوتر والعصبية والانسحاب، ويمهّد للتحرر الكامل من التبغ.'}
+    ]);
+  }
+};
+
+/* ============================================================================ */
+
+var LETTERS=['أ','ب','ج','د','هـ','و'];
+function stepPlayer(host,steps){
+  var k=0;host.innerHTML='<div class="box" data-body style="gap:10px"></div><p class="note" data-why style="margin-top:10px"></p><div class="ctl" style="margin-top:10px"><button data-a="back">الخطوة السابقة</button><button data-a="step">الخطوة التالية</button><button data-a="reset">إعادة</button><span class="muted" data-n></span></div>';
+  var body=host.querySelector('[data-body]'),why=host.querySelector('[data-why]'),n=host.querySelector('[data-n]');
+  function draw(){var h='';for(var j=0;j<=k;j++){var st=steps[j];h+='<div style="'+(j===k?'border-right:3px solid var(--accent);padding-right:10px':'opacity:.75')+'">'+(typeof st.show==='function'?st.show(j):st.show)+'</div>'}
+    body.innerHTML=h;why.innerHTML=steps[k].why||'';n.textContent='خطوة '+(k+1)+' من '+steps.length;
+    host.querySelector('[data-a=back]').disabled=k===0;host.querySelector('[data-a=step]').disabled=k===steps.length-1}
+  host.querySelector('[data-a=back]').onclick=function(){if(k>0){k--;draw()}};
+  host.querySelector('[data-a=step]').onclick=function(){if(k<steps.length-1){k++;draw()}};
+  host.querySelector('[data-a=reset]').onclick=function(){k=0;draw()};draw();
+}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plain(h){return String(h||'').replace(/<[^>]*>/g,' ')}
+var store={get:function(k,d){try{var v=localStorage.getItem(LESSON.key+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(LESSON.key+':'+k,JSON.stringify(v))}catch(e){}}};
+
+var $=function(id){return document.getElementById(id)};
+var slideEl=$('slide'),side=$('side'),sheet=$('sheet'),sheetBody=$('sheetBody');
+var answers=store.get('ans',{}),seen=store.get('seen',{}),marked=store.get('marked',{}),i=store.get('pos',0);
+if(!(i>=0&&i<S.length))i=0;
+var query='',filter='all';
+var checks=S.map(function(s,k){return s.q?k:-1}).filter(function(k){return k>=0});
+$('crumb').textContent=LESSON.crumb;$('lname').textContent=LESSON.name;
+function title(s){return s.q?(s.t||'سؤال'):s.finish?'النهاية':(s.h||s.t)}
+
+function outline(withChips){
+  var q=query.toLowerCase(),cur=S[i].s,h='';
+  h+='<label class="lbl" for="find'+(withChips?'2':'')+'">ابحث في المحتوى</label><div class="search"><input id="find'+(withChips?'2':'')+'" placeholder="ابحث عن مصطلح أو سؤال..." value="'+esc(query)+'"></div>';
+  if(withChips){var nUnseen=S.filter(function(s,k){return !seen[k]}).length,nM=Object.keys(marked).length;
+    h+='<div class="chips">'+[['all','الكل'],['unseen','غير مقروء · '+nUnseen],['checks','الأسئلة · '+checks.length],['marked','للمراجعة · '+nM]].map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(filter===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>'}
+  var any=false;
+  LESSON.sections.forEach(function(name,si){
+    var idx=S.map(function(s,k){return s.s===si?k:-1}).filter(function(k){return k>=0});
+    var vis=idx.filter(function(k){var s=S[k];
+      if(filter==='unseen'&&seen[k])return false;if(filter==='checks'&&!s.q)return false;if(filter==='marked'&&!marked[k])return false;
+      return !q||(title(s)+' '+plain(s.idea)+' '+plain(s.b)+' '+plain(s.ex)+' '+(s.q||'')+' '+(s.o||[]).join(' ')).toLowerCase().indexOf(q)>=0});
+    if(!vis.length)return;any=true;
+    var done=idx.filter(function(k){return seen[k]}).length,open=si===cur||q||filter!=='all';
+    h+='<div class="sec'+(si===cur?' cur':'')+'"><button class="sec-h" data-go="'+idx[0]+'"><span>'+esc(name)+'</span><span class="c">'+done+'/'+idx.length+'</span></button>';
+    if(open)vis.forEach(function(k){var s=S[k];h+='<button class="item" data-go="'+k+'" aria-current="'+(k===i)+'">'+(seen[k]&&k!==i?'<span class="seen" aria-hidden="true"></span>':'')+'<span>'+esc(plain(title(s)))+'</span>'+(s.q?'<span class="t">سؤال</span>':marked[k]?'<span class="t">مراجعة</span>':'')+'</button>'});
+    h+='</div>';
+  });
+  if(!any)h+='<p class="empty">لا توجد نتائج مطابقة.</p>';
+  var mk=Object.keys(marked).map(Number).sort(function(a,b){return a-b});
+  if(mk.length&&!withChips)h+='<div class="marked"><span class="lbl">مُعلَّم للمراجعة</span>'+mk.map(function(k){return '<button data-go="'+k+'">'+esc(plain(title(S[k])))+'</button>'}).join('')+'</div>';
+  return h;
+}
+function bindOutline(host,isSheet){
+  host.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(isSheet)closeSheet();go(+b.dataset.go)})});
+  host.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.f;drawSheet()})});
+  var inp=host.querySelector('input');inp.addEventListener('input',function(){query=inp.value;var pos=inp.selectionStart;isSheet?drawSheet():drawSide();var n=host.querySelector('input');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+}
+function drawSide(){side.innerHTML=outline(false);bindOutline(side,false)}
+function drawSheet(){sheetBody.innerHTML=outline(true);bindOutline(sheetBody,true)}
+function openSheet(){filter='all';drawSheet();sheet.hidden=false;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
+$('openContents').onclick=openSheet;$('closeContents').onclick=closeSheet;
+
+function markBtn(){return '<button class="pill" id="markBtn" aria-pressed="'+!!marked[i]+'">'+(marked[i]?'مُعلَّم للمراجعة':'علِّم للمراجعة')+'</button>'}
+function bindMark(){var m=$('markBtn');if(m)m.onclick=function(){if(marked[i])delete marked[i];else marked[i]=1;store.set('marked',marked);render()}}
+
+function renderCheck(s){
+  var n=checks.indexOf(i)+1,ans=i in answers?answers[i]:null;
+  var h='<div class="slide-top"><span class="eyebrow amber">سؤال '+n+' من '+checks.length+' · '+esc(LESSON.sections[s.s])+'</span></div><div class="qwrap"><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><h1>'+s.q+'</h1><div class="opts" role="group" aria-label="الخيارات">';
+  s.o.forEach(function(o,j){var cls=ans===null?'':j===s.a?' right':j===ans?' wrong':'';var tg=ans===null?'':j===s.a?'الإجابة الصحيحة':j===ans?'اختيارك':'';
+    h+='<button class="opt'+cls+'" data-j="'+j+'"'+(ans!==null?' disabled':'')+'><span class="let">'+(LETTERS[j]||j+1)+'</span><span>'+o+'</span><span class="tg">'+tg+'</span></button>'});
+  h+='</div>'+(ans===null?'<p class="muted" style="font-size:14px">اختر إجابة لعرض التعليل.</p>':'')+'</div><aside aria-live="polite" style="display:flex;flex-direction:column;gap:12px;min-width:0">';
+  if(ans===null)h+=s.hint?'<div class="hint"><span class="lbl">تلميح</span><p>'+s.hint+'</p></div>':'';
+  else{var ok=ans===s.a,wn=s.whyNot||{};
+    h+='<div class="fb '+(ok?'ok':'no')+'"><span class="h">'+(ok?'إجابة صحيحة.':'إجابة غير صحيحة. الصواب هو ('+(LETTERS[s.a]||s.a+1)+').')+'</span><p>'+s.why+'</p>';
+    var others=Object.keys(wn).filter(function(k){return +k!==s.a});
+    if(others.length)h+='<div class="others"><span class="lbl">لماذا بقية الخيارات خاطئة؟</span>'+others.map(function(k){return '<span style="font-size:14px"><b>'+(LETTERS[+k]||+k+1)+'</b>: '+wn[k]+'</span>'}).join('')+'</div>';
+    h+='</div><div class="ctl"><button id="retry">أعد المحاولة</button>'+markBtn()+'<button id="cont" style="margin-right:auto;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">التالي ←</button></div>'}
+  h+='</aside></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answers[i]=+b.dataset.j;store.set('ans',answers);render()}});
+  if($('retry'))$('retry').onclick=function(){delete answers[i];store.set('ans',answers);render()};
+  if($('cont'))$('cont').onclick=function(){go(i+1)};
+  bindMark();
+}
+function renderFinish(s){
+  var got=checks.filter(function(k){return answers[k]===S[k].a}).length,tot=checks.length,C=2*Math.PI*56;
+  var missed=checks.filter(function(k){return k in answers&&answers[k]!==S[k].a}),mk=Object.keys(marked).map(Number).filter(function(k){return missed.indexOf(k)<0}),items=missed.concat(mk).sort(function(a,b){return a-b});
+  var h='<div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">اكتمل العرض</span><h1 class="hero">'+(tot&&got===tot?'أحسنت! أجبت عن جميع الأسئلة بدقة.':'عمل ممتاز، إليك ملخص ما يحتاج إلى مراجعة.')+'</h1></div><div class="fin"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  h+='<div class="card score"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--track)" stroke-width="12"/><circle cx="66" cy="66" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="'+(got?'round':'butt')+'" stroke-dasharray="'+(tot?C*got/tot:0).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 66 66)"/><text x="66" y="75" text-anchor="middle">'+got+'/'+tot+'</text></svg><div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:200px"><span style="font-size:19px;font-weight:700">أجبت عن '+got+' من '+tot+' إجابة صحيحة</span><span class="muted">'+(items.length?'لديك '+items.length+' عنصر للمراجعة.':'لا يوجد ما يحتاج إلى مراجعة.')+'</span><div class="ctl">'+(items.length?'<button id="revAll" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">راجع ('+items.length+')</button>':'')+'<button id="restart">ابدأ من جديد</button></div></div></div>';
+  var rows='';LESSON.sections.forEach(function(name,si){var c=checks.filter(function(k){return S[k].s===si});if(!c.length)return;var g=c.filter(function(k){return answers[k]===S[k].a}).length;
+    rows+='<span>'+esc(name)+'</span><div class="b"><i class="'+(g<c.length?'mid':'')+'" style="width:'+(100*g/c.length)+'%"></i></div><span class="mono muted" style="font-size:13px">'+g+'/'+c.length+'</span>'});
+  if(rows)h+='<div class="card"><span class="lbl">الأداء حسب القسم</span><div class="mast">'+rows+'</div></div>';
+  h+='</div><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  if(items.length)h+='<div class="card rev"><span class="lbl">للمراجعة قبل الامتحان</span>'+items.map(function(k){var s=S[k];return '<button data-go="'+k+'"><span style="font-weight:600">'+(s.q||plain(title(s)))+'</span>'+(s.q&&k in answers&&answers[k]!==s.a?'<span class="muted" style="font-size:14px">اختيارك: '+s.o[answers[k]]+' | الصواب: <b style="color:var(--accent)">'+s.o[s.a]+'</b></span>':'<span style="font-size:13px;color:var(--amber-ink)">مُعلَّم للمراجعة</span>')+'</button>'}).join('')+'</div>';
+  h+='<div class="card"><span class="lbl">أبرز النقاط</span><ul>'+LESSON.keyPoints.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>'+(LESSON.reading?'<span class="muted" style="font-size:14px">المرجع: '+LESSON.reading+'</span>':'')+'</div></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+  if($('revAll'))$('revAll').onclick=function(){go(items[0])};
+  $('restart').onclick=function(){answers={};seen={};store.set('ans',{});store.set('seen',{});go(0)};
+}
+function renderSlide(s){
+  var dg='';if(s.dg){var t=document.getElementById('dg-'+s.dg);if(t)dg=t.innerHTML}
+  var h='<div class="slide-top"><span class="eyebrow">'+(s.t||'')+'</span>'+(s.hero?'':markBtn())+'</div><h1'+(s.hero?' class="hero"':'')+'>'+(s.h||'')+'</h1>';
+  if(s.idea)h+='<section class="card" aria-label="الفكرة">'+(s.hero?'':'<span class="lbl">الفكرة</span>')+'<div class="body">'+s.idea+'</div></section>';
+  if(s.b||dg)h+=(s.b||'')+dg;
+  if(s.ex)h+='<section class="card ex-card" aria-label="مثال"><span class="lbl">مثال</span><div class="body" style="font-size:16px">'+s.ex+'</div></section>';
+  slideEl.innerHTML=h;bindMark();
+  if(s.after&&AFTER[s.after])AFTER[s.after](s);
+}
+function render(){
+  var s=S[i];seen[i]=1;store.set('seen',seen);store.set('pos',i);
+  slideEl.className='slide anim';
+  if(s.q)renderCheck(s);else if(s.finish)renderFinish(s);else renderSlide(s);
+  $('pbar').style.width=(100*(i+1)/S.length)+'%';$('pnum').textContent=(i+1)+' / '+S.length;
+  $('prev').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=i===S.length-2?'النتيجة ←':'التالي ←';
+  $('nextName').textContent=i<S.length-1?'التالي: '+plain(title(S[i+1])):'';
+  drawSide();if(!sheet.hidden)drawSheet();
+  var cur=side.querySelector('[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest'});
+}
+function go(k){if(k<0||k>=S.length)return;i=k;render();window.scrollTo({top:0})}
+$('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='Escape'&&!sheet.hidden)closeSheet();if(e.key==='ArrowLeft')go(i+1);if(e.key==='ArrowRight')go(i-1)});
+render();
+})();
+</script>
+</body>
+</html>
