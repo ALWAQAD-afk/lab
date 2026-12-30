@@ -19,6 +19,7 @@ lab/
 ├── tahniat-ayad-encyclopedia/ ← الموسوعة الاستقصائية لأقوال علماء المذاهب الأربعة في تهنئة غير المسلمين بأعيادهم (87 نصًا)
 ├── graph-signal-dfs-bfs/ ← Graph Signal — مختبر DFS وBFS التفاعلي (5 مهمات)
 ├── amrad-alasr/        ← أمراض العصر — درس تفاعلي شامل في الثقافة الصحية
+├── linear-regression-lab/ ← مختبر الانحدار الخطي — Linear Regression Lab (4 مهمات)
 └── شروح الألفية/       ← شروح تفاعلية على ألفية ابن مالك
     ├── ibn-aqil-af-al-muqaraba/    ← شرح ابن عقيل · باب أفعال المقاربة
     └── ibn-aqil-inna-wa-akhawatuha/ ← شرح ابن عقيل · باب (إنّ) وأخواتها

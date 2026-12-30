@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مختبر الانحدار الخطي | Linear Regression Lab</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090e1a;
+      --bg-panel: #111827;
+      --bg-card: #182235;
+      --accent-amber: #f59e0b;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html[dir="rtl"] body { font-family: 'Cairo', system-ui, sans-serif; }
+    html[dir="ltr"] body { font-family: 'Inter', system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #172038 0%, #090e1a 55%);
+      color: #f1f5f9;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .term-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.05rem 0.42rem;
+      margin: 0 0.1rem;
+      border-radius: 0.375rem;
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px dashed rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      vertical-align: baseline;
+    }
+    .term-chip:hover, .term-chip:active {
+      background: rgba(56, 189, 248, 0.26);
+      transform: translateY(-1px);
+    }
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 52vh;
+      max-height: 540px;
+      background: #0b1120;
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      overflow: hidden;
+      touch-action: none;
+    }
+    @media (min-width: 1024px) {
+      .canvas-stage {
+        height: 500px;
+      }
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid #090e1a;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+    }
+    .btn-touch {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .pulse-ring {
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+    .shake-x {
+      animation: shakeX 0.36s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shakeX {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30">
+
+  <!-- Top Navigation & Control Bar (Mobile-first stacked) -->
+  <header class="w-full border-b border-slate-800/90 bg-slate-950/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex flex-col gap-3">
+      <!-- Row 1: Title + Utility Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 20h18M5 20V4" stroke-linecap="round"/>
+              <path d="M6 16L19 6" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="8" cy="14" r="1.5" fill="#f59e0b" stroke="none"/>
+              <circle cx="12" cy="12" r="1.5" fill="#f59e0b" stroke="none"/>
+              <circle cx="16" cy="8" r="1.5" fill="#f59e0b" stroke="none"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="app-title" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-50 leading-snug"></h1>
+            <p id="app-subtitle" class="text-xs text-slate-400 leading-tight"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Language Mode Toggle -->
+          <button id="btn-lang-toggle" class="btn-touch px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+            <span id="lang-badge-dot" class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <span id="lang-toggle-label"></span>
+          </button>
+          <!-- Hint Button -->
+          <button id="btn-hint" class="btn-touch px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-bold transition"></button>
+          <!-- Sound Mute Toggle -->
+          <button id="btn-sound" aria-label="Toggle Sound" class="btn-touch px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label" class="hidden sm:inline"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Mission Stepper Tabs -->
+      <nav id="mission-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="Missions"></nav>
+    </div>
+  </header>
+
+  <!-- Inline Tap-Glossary Popover Bar (Non-blocking, appears when tapping any English/Arabic term chip) -->
+  <div id="glossary-bar" class="hidden fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-md z-50 bg-slate-900/95 border border-sky-400/60 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div id="glossary-term-title" class="text-sm font-extrabold text-sky-300"></div>
+        <p id="glossary-term-desc" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed"></p>
+      </div>
+      <button id="btn-close-glossary" class="btn-touch w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm shrink-0">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 flex flex-col gap-4">
+
+    <!-- Mission Brief Card (Always full-width stacked on mobile) -->
+    <section class="w-full rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 sm:p-4 flex flex-col gap-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="mission-pill" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold"></span>
+          <h2 id="mission-title" class="text-base sm:text-lg font-extrabold text-white"></h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span id="stat-progress" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"></span>
+          <span id="stat-violations" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-rose-300"></span>
+        </div>
+      </div>
+      <p id="mission-goal" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+      <!-- Opt-in Hint Banner -->
+      <div id="hint-box" class="hidden rounded-xl bg-amber-500/10 border border-amber-400/40 px-3 py-2 text-xs sm:text-sm text-amber-200 leading-relaxed"></div>
+      <!-- Rule Violation / Feedback Banner -->
+      <div id="feedback-box" class="hidden rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold leading-relaxed transition"></div>
+    </section>
+
+    <!-- Interactive Board + Live State Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left/Top: Interactive Canvas + Controls -->
+      <div class="lg:col-span-8 flex flex-col gap-3">
+        <div id="canvas-wrapper" class="canvas-stage">
+          <canvas id="game-canvas" class="w-full h-full block"></canvas>
+
+          <!-- Overlay for Mission Victory -->
+          <div id="victory-overlay" class="hidden absolute inset-0 z-20 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-emerald-400/50 p-5 text-center shadow-2xl flex flex-col gap-3">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-2xl font-extrabold">✓</div>
+              <h3 id="victory-title" class="text-lg font-extrabold text-emerald-300"></h3>
+              <p id="victory-body" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+              <div class="flex flex-col sm:flex-row gap-2 mt-1">
+                <button id="btn-next-mission" class="btn-touch flex-1 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition"></button>
+                <button id="btn-replay-mission" class="btn-touch px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mission-Specific Tactile Controls -->
+        <div id="controls-panel" class="w-full rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5 sm:p-4 flex flex-col gap-3"></div>
+      </div>
+
+      <!-- Right/Bottom: Live Technical State Panel -->
+      <aside class="lg:col-span-4 rounded-2xl bg-slate-900/85 border border-slate-800 p-3.5 sm:p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h3 id="state-panel-title" class="text-sm font-extrabold text-sky-300"></h3>
+          <span id="state-badge" class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-slate-800 text-slate-300"></span>
+        </div>
+        <div id="live-state-body" class="flex flex-col gap-2.5 text-xs sm:text-sm"></div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. BILINGUAL DICTIONARY & TAP GLOSSARY (Arabic Comprehension / English Exam)
+       ========================================================================= */
+    const GLOSSARY = {
+      linear_regression: {
+        arTitle: 'الانحدار الخطي (Linear Regression)',
+        enTitle: 'Linear Regression',
+        arDesc: 'نموذج يلائم خطًا مستقيمًا للبيانات للتنبؤ بقيمة مستمرة (Continuous Target) اعتمادًا على مدخل واحد أو أكثر.',
+        enDesc: 'A model that fits a straight line (or hyperplane) to data to predict a continuous target variable.'
+      },
+      mse: {
+        arTitle: 'متوسط مربع الخطأ (MSE)',
+        enTitle: 'Mean Squared Error (MSE)',
+        arDesc: 'دالة التكلفة (Cost Function): متوسط مربعات الفروق بين القيم المتوقعة والحقيقية: (1/N) Σ (f(xᵢ) - yᵢ)².',
+        enDesc: 'The cost/objective function measuring average squared error: (1/N) Σ (f(xᵢ) - yᵢ)².'
+      },
+      slope_w: {
+        arTitle: 'الميل / الوزن (Slope w / b₁)',
+        enTitle: 'Slope / Weight (w or b₁)',
+        arDesc: 'مقدار تغير المخرج Y عند زيادة المدخل x بمقدار وحدة واحدة في المعادلة f(x) = wx + b.',
+        enDesc: 'The rate of change of predicted output Y per unit increase in input feature x.'
+      },
+      intercept_b: {
+        arTitle: 'المقطع الصادي (Intercept b / b₀)',
+        enTitle: 'Y-Intercept / Bias (b or b₀)',
+        arDesc: 'القيمة الثابتة التي يبدأ منها الخط المستقيم عند x = 0.',
+        enDesc: 'The constant value of the regression line when input feature x = 0.'
+      },
+      squared_loss: {
+        arTitle: 'خسارة الخطأ المربع (Squared Error Loss)',
+        enTitle: 'Squared Error Loss',
+        arDesc: 'عقوبة الخطأ لنقطة واحدة: (f(xᵢ) - yᵢ)²، وتمثّل هندسيًا مساحة المربع بين النقطة والخط.',
+        enDesc: 'Penalty for a single example i: (f(xᵢ) - yᵢ)², geometrically the square of the vertical residual.'
+      },
+      gradient_descent: {
+        arTitle: 'الانحدار التدريجي (Gradient Descent)',
+        enTitle: 'Gradient Descent',
+        arDesc: 'خوارزمية تحسين تكرارية تتحرك خطوة بخطوة نحو قاع دالة التكلفة باستخدام المشتقة (Derivative).',
+        enDesc: 'An iterative optimization algorithm that steps downward along the steepest descent to minimize cost.'
+      },
+      derivative: {
+        arTitle: 'المشتقة / الميل اللحظي (Derivative / Slope)',
+        enTitle: 'Derivative / Slope',
+        arDesc: 'ميل المماس عند النقطة الحالية؛ إن كان موجبًا نخفض المعامل θ، وإن كان سالبًا نزيده.',
+        enDesc: 'Slope of the tangent to the cost curve. Positive slope decreases θ; negative slope increases θ.'
+      },
+      learning_rate: {
+        arTitle: 'معدل التعلم (Learning Rate α)',
+        enTitle: 'Learning Rate (α)',
+        arDesc: 'معامل يحدد طول كل خطوة في الانحدار التدريجي؛ إن كَبُر جدًا تذبذب وتباعد، وإن صَغُر جدًا أبطأ الوصول.',
+        enDesc: 'Hyperparameter controlling step size. Too large causes overshooting/divergence; too small converges slowly.'
+      },
+      closed_form: {
+        arTitle: 'الحل التحليلي المغلق (Closed-Form Solution)',
+        enTitle: 'Closed-Form Solution',
+        arDesc: 'صيغة جبرية مباشرة تحسب القيم المثلى (w*, b*) فورًا دون تكرارات: w = Σ(x-x̄)(y-ȳ)/Σ(x-x̄)².',
+        enDesc: 'Direct algebraic formula computing exact optimal parameters (w*, b*) without iterative descent.'
+      },
+      linearity: {
+        arTitle: 'الخطية (Linearity)',
+        enTitle: 'Linearity Assumption',
+        arDesc: 'العلاقة بين المتغير المستقل والتابع علاقة خطية مستقيمة لا منحنية.',
+        enDesc: 'The true relationship between the independent and dependent variables is linear.'
+      },
+      independence: {
+        arTitle: 'الاستقلالية (Independence)',
+        enTitle: 'Independence Assumption',
+        arDesc: 'المشاهدات والأخطاء مستقلة عن بعضها ولا تعتمد قيمة على سابقتها.',
+        enDesc: 'Observations and their residual errors are independent of one another.'
+      },
+      homoscedasticity: {
+        arTitle: 'تجانس التباين (Homoscedasticity)',
+        enTitle: 'Homoscedasticity Assumption',
+        arDesc: 'ثبات تشتت الأخطاء (تباينها) على طول جميع قيم المتغير المستقل دون اتساع قمعي.',
+        enDesc: 'The variance of residual errors stays constant across all levels of the independent variable.'
+      },
+      normality: {
+        arTitle: 'التوزيع الطبيعي للأخطاء (Normality)',
+        enTitle: 'Normality Assumption',
+        arDesc: 'توزع الأخطاء (Residuals) وفق منحنى جرسي متماثل حول الصفر.',
+        enDesc: 'The residual errors follow a normal (bell-shaped) distribution centered near zero.'
+      }
+    };
+
+    function termHtml(key, lang) {
+      const item = GLOSSARY[key];
+      if (!item) return key;
+      const label = lang === 'ar' ? item.arTitle : item.enTitle;
+      return `<button type="button" class="term-chip" data-term="${key}">${label}</button>`;
+    }
+
+    /* =========================================================================
+       2. WEB AUDIO SYNTHESIZER (Zero external audio files)
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+      tone(freq, dur, type = 'sine', gainVal = 0.08, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      },
+      step() { this.tone(440, 0.08, 'triangle', 0.06); },
+      good() { this.tone(523.25, 0.09, 'sine', 0.07); this.tone(659.25, 0.12, 'sine', 0.07, 0.07); },
+      violation() { this.tone(185, 0.18, 'sawtooth', 0.07); this.tone(145, 0.22, 'sawtooth', 0.07, 0.1); },
+      win() {
+        this.tone(523.25, 0.12, 'triangle', 0.08, 0);
+        this.tone(659.25, 0.12, 'triangle', 0.08, 0.1);
+        this.tone(783.99, 0.18, 'triangle', 0.09, 0.2);
+        this.tone(1046.5, 0.28, 'sine', 0.09, 0.32);
+      }
+    };
+
+    /* =========================================================================
+       3. DETERMINISTIC RULE ENGINE (Separated from Rendering)
+       ========================================================================= */
+    const POTATO_DATA = [
+      { x: 1, y: 12.5 }, { x: 2, y: 13.4 }, { x: 3, y: 17.2 }, { x: 4, y: 17.5 },
+      { x: 5, y: 21.0 }, { x: 6, y: 21.3 }, { x: 8, y: 27.1 }, { x: 9, y: 27.8 }
+    ]; // True optimum approx w* = 2.0, b* = 10.0, optimal MSE ≈ 0.87
+
+    // Exact Slide 18 Salary Dataset (x = years experience, y = salary in $1000s)
+    const SALARY_DATA = [
+      { x: 3, y: 30 }, { x: 8, y: 57 }, { x: 9, y: 64 }, { x: 13, y: 72 }, { x: 3, y: 36 },
+      { x: 6, y: 43 }, { x: 11, y: 59 }, { x: 21, y: 90 }, { x: 1, y: 20 }, { x: 16, y: 83 }
+    ]; // x_bar = 9.1, y_bar = 55.4, slide rounded w = 3.5, b = 23.6, y(10) = 58.6 ($58,600)
+
+    const DIAGNOSTIC_CASES = [
+      {
+        id: 'curve',
+        violated: 'linearity',
+        points: [
+          { x: 1, y: 28 }, { x: 2, y: 17 }, { x: 3, y: 9 }, { x: 4, y: 5 }, { x: 5, y: 4 },
+          { x: 6, y: 6 }, { x: 7, y: 11 }, { x: 8, y: 19 }, { x: 9, y: 30 }
+        ],
+        hist: [2, 3, 2, 1, 1],
+        arHint: 'انظر إلى شكل النقاط: إنها ترسم قوسًا منحنيًا (U-shape) لا خطًا مستقيمًا.',
+        enHint: 'Look at the scatter plot: points form a clear curved U-shape rather than a straight line.'
+      },
+      {
+        id: 'funnel',
+        violated: 'homoscedasticity',
+        points: [
+          { x: 1, y: 6.2 }, { x: 1.5, y: 7.1 }, { x: 2.5, y: 8.5 }, { x: 3.5, y: 12.0 },
+          { x: 5, y: 11.2 }, { x: 5.5, y: 18.8 }, { x: 7, y: 13.0 }, { x: 7.5, y: 26.5 },
+          { x: 9, y: 14.5 }, { x: 9.2, y: 33.0 }
+        ],
+        hist: [1, 2, 4, 2, 1],
+        arHint: 'الأخطاء ضيقة جدًا عند القيم الصغيرة لـ x ثم تتسع كالقمع (Funnel) كلما كبرت x.',
+        enHint: 'Errors are tight at small x and fan out like a cone/funnel as x grows (non-constant variance).'
+      },
+      {
+        id: 'skew',
+        violated: 'normality',
+        points: [
+          { x: 1, y: 6.8 }, { x: 2, y: 8.7 }, { x: 3, y: 10.9 }, { x: 4, y: 12.8 },
+          { x: 5, y: 14.9 }, { x: 6, y: 16.7 }, { x: 7, y: 18.8 }, { x: 8, y: 20.9 },
+          { x: 4.5, y: 22.0 }, { x: 7.5, y: 28.5 }
+        ],
+        hist: [0, 1, 6, 1, 2], // Heavily right-skewed residual distribution
+        arHint: 'افحص عدسة توزيع الأخطاء (Error Histogram): التوزيع ملتوي بشدة ولا يشبه المنحنى الجرسي المتماثل.',
+        enHint: 'Inspect the Error Distribution lens: residuals are heavily skewed instead of a symmetric bell curve.'
+      }
+    ];
+
+    function computeMSE(data, w, b) {
+      let sum = 0;
+      for (const p of data) {
+        const err = (w * p.x + b) - p.y;
+        sum += err * err;
+      }
+      return sum / data.length;
+    }
+
+    function computeLinearGradients(data, w, b) {
+      // Exact Slide 16-17 formulas:
+      // dJ/dw = (2/N) * sum( -x_i * (y_i - (w*x_i + b)) )
+      // dJ/db = (2/N) * sum( -(y_i - (w*x_i + b)) )
+      let dw = 0, db = 0;
+      const N = data.length;
+      for (const p of data) {
+        const residual = p.y - (w * p.x + b);
+        dw += -p.x * residual;
+        db += -residual;
+      }
+      return { dw: (2 / N) * dw, db: (2 / N) * db };
+    }
+
+    function computeClosedForm(data) {
+      const N = data.length;
+      const xBar = data.reduce((s, p) => s + p.x, 0) / N;
+      const yBar = data.reduce((s, p) => s + p.y, 0) / N;
+      let num = 0, den = 0;
+      for (const p of data) {
+        num += (p.x - xBar) * (p.y - yBar);
+        den += (p.x - xBar) * (p.x - xBar);
+      }
+      const w = num / den;
+      const b = yBar - w * xBar;
+      return { xBar, yBar, num, den, w, b };
+    }
+
+    /* =========================================================================
+       4. APPLICATION STATE
+       ========================================================================= */
+    const State = {
+      lang: 'ar', // 'ar' = Arabic Comprehension Mode, 'en' = English Exam Mode
+      mission: 1, // 1..4
+      completed: { 1: false, 2: false, 3: false, 4: false },
+      violations: 0,
+      hintOpen: false,
+
+      // Mission 1: MSE Line Sculptor + Prediction Beacon (Slides 4, 7, 8)
+      m1: {
+        w: 0.4,
+        b: 22.0,
+        showSquares: true,
+        phase: 'fit', // 'fit' -> 'predict'
+        predX: 7,
+        predY: 16.0,
+        targetMSE: 3.5,
+        dragging: null // 'left' | 'right' | 'beacon' | null
+      },
+
+      // Mission 2: Gradient Sign Navigator (Slides 10-13)
+      // Cost function J(theta) = (theta - 4)^2 + 1
+      m2: {
+        theta: 7.2,
+        alpha: 0.28,
+        steps: 0,
+        maxSteps: 7,
+        history: [7.2],
+        startVariants: [7.2, 0.8],
+        round: 0 // 0 = positive slope start, 1 = negative slope start
+      },
+
+      // Mission 3: Learning Rate Tuner (Slides 14-17)
+      // Cost function J(theta) = (theta - 5)^2 + 2, start theta = 1.2
+      m3: {
+        alpha: 0.03,
+        maxIter: 12,
+        path: [1.2],
+        status: 'ready', // 'ready' | 'running' | 'diverged' | 'too_slow' | 'converged'
+        timer: null
+      },
+
+      // Mission 4: Salary Closed-Form (Slide 18) + 4 Assumptions Diagnostic (Slide 19)
+      m4: {
+        stage: 'salary', // 'salary' | 'assumptions'
+        w: 2.0,
+        b: 37.2,
+        predGuess: 50.0,
+        diagIndex: 0,
+        lens: 'scatter', // 'scatter' | 'residuals' | 'hist'
+        solvedCases: 0
+      }
+    };
+
+    /* =========================================================================
+       5. LOCALIZED COPY & MISSION METADATA
+       ========================================================================= */
+    const UI_TEXT = {
+      ar: {
+        appTitle: 'مختبر الانحدار الخطي',
+        appSubtitle: 'تطبيق تفاعلي لقواعد الانحدار الخطي والانحدار التدريجي',
+        langToggle: 'وضع الامتحان (English)',
+        hintBtn: 'تلميح',
+        soundOn: 'الصوت',
+        soundOff: 'صامت',
+        stateTitle: 'الحالة الرياضية الحية',
+        violationsLabel: 'أخطاء القاعدة',
+        completedLabel: 'مكتمل',
+        nextMission: 'المهمة التالية ←',
+        replayMission: 'إعادة اللعب',
+        finishAll: 'أتممت المختبر! إعادة من البداية',
+        tabs: [
+          '1. نحت الخط و MSE',
+          '2. بوصلة المشتقة',
+          '3. معدل التعلم α',
+          '4. الرواتب والافتراضات'
+        ]
+      },
+      en: {
+        appTitle: 'Linear Regression Lab',
+        appSubtitle: 'Playable Rules Engine for Linear Models & Gradient Descent',
+        langToggle: 'وضع الفهم (العربية)',
+        hintBtn: 'Hint',
+        soundOn: 'Audio',
+        soundOff: 'Muted',
+        stateTitle: 'Live Mathematical State',
+        violationsLabel: 'Rule Violations',
+        completedLabel: 'Done',
+        nextMission: 'Next Mission →',
+        replayMission: 'Replay',
+        finishAll: 'Lab Complete! Restart',
+        tabs: [
+          '1. MSE Line Fit',
+          '2. Gradient Sign',
+          '3. Learning Rate α',
+          '4. Salary & Rules'
+        ]
+      }
+    };
+
+    function getMissionMeta(m, lang) {
+      if (m === 1) {
+        return lang === 'ar' ? {
+          pill: 'المهمة 1 • الشرائح 4، 7، 8',
+          title: 'نحت خط الانحدار وتقليص متوسط مربع الخطأ',
+          goal: `اسحب نقطتي الخط الأزرق على الرسم (أو عدّل ${termHtml('slope_w','ar')} و ${termHtml('intercept_b','ar')}) لمثال البطاطا والسماد حتى يهبط ${termHtml('mse','ar')} دون 3.5، ثم ضع مؤشر التنبؤ على الخط عند x = 7.`,
+          hint: 'راقب مربعات الخطأ الحمراء: كلما صغرت مساحتها قلّ متوسط مربع الخطأ (MSE). القيمة المثلى قريبة من w ≈ 2.0 و b ≈ 10.0.',
+          winTitle: 'تمت ملاءمة النموذج والتنبؤ بدقة!',
+          winBody: 'قلّصتَ متوسط مربع الخطأ (MSE) واستخدمتَ الخط المستقيم للتنبؤ بالمخرج y_new لمدخل جديد لم يره النموذج.'
+        } : {
+          pill: 'Mission 1 • Slides 4, 7, 8',
+          title: 'MSE Line Sculptor & Prediction',
+          goal: `Drag the blue regression line handles (or tune ${termHtml('slope_w','en')} and ${termHtml('intercept_b','en')}) on the Potato-Fertilizer dataset until ${termHtml('mse','en')} drops below 3.5, then place the prediction beacon at x = 7.`,
+          hint: 'Watch the red squared-error boxes shrink as residuals decrease. Optimal parameters are near w ≈ 2.0 and b ≈ 10.0.',
+          winTitle: 'Line Fitted & Target Predicted!',
+          winBody: 'You minimized Mean Squared Error (MSE) and evaluated f(x_new) = w·x_new + b for an unseen input.'
+        };
+      }
+      if (m === 2) {
+        return lang === 'ar' ? {
+          pill: 'المهمة 2 • الشرائح 10–13',
+          title: 'بوصلة إشارة المشتقة في الانحدار التدريجي',
+          goal: `اقرأ ميل المماس الأحمر (${termHtml('derivative','ar')}) على منحنى التكلفة، ثم اختر اتجاه تحديث المعامل θ وفق قاعدة ${termHtml('gradient_descent','ar')} للوصول إلى القاع في جولتين (ميل موجب ثم ميل سالب).`,
+          hint: 'القاعدة الذهبية: θ = θ - α·(الميل). إذا كان الميل موجبًا (+ve) فإن θ ينقص (يتجه يسارًا)، وإذا كان سالبًا (-ve) فإن θ يزداد (يتجه يمينًا).',
+          winTitle: 'أتقنتَ اتجاه الانحدار التدريجي!',
+          winBody: 'طبّقتَ قاعدة طرح المشتقة بنجاح في حالتَي الميل الموجب والسالب حتى بلغتَ القيمة الصغرى.'
+        } : {
+          pill: 'Mission 2 • Slides 10–13',
+          title: 'Gradient Sign Navigator',
+          goal: `Read the red tangent ${termHtml('derivative','en')} on the cost bowl and choose the legal ${termHtml('gradient_descent','en')} update direction to reach the minimum across both positive-slope and negative-slope starts.`,
+          hint: 'Golden rule: θ = θ - α·(slope). Positive slope (+ve) decreases θ (move left); negative slope (-ve) increases θ (move right).',
+          winTitle: 'Gradient Descent Direction Mastered!',
+          winBody: 'You applied θ ← θ - α·(slope) accurately from both sides of the cost valley to reach the minimum.'
+        };
+      }
+      if (m === 3) {
+        return lang === 'ar' ? {
+          pill: 'المهمة 3 • الشرائح 14–17',
+          title: 'ضبط معدل التعلم α ومنع التباعد',
+          goal: `اضبط ${termHtml('learning_rate','ar')} ثم أطلق خوارزمية ${termHtml('gradient_descent','ar')} لتصل إلى قاع دالة التكلفة خلال 12 خطوة دون تذبذب متباعد (Overshoot) أو بطء شديد.`,
+          hint: 'إذا كان α > 1.0 فستقفز النقطة متباعدة عن القاع، وإذا كان أصغر من 0.08 فلن تكفي 12 خطوة. جرّب قيمة متوازنة بين 0.20 و 0.65.',
+          winTitle: 'تقارب مثالي بمعدل تعلم متوازن!',
+          winBody: 'أثبتَّ أن اختيار معدل التعلم α يوازن بين سرعة الوصول والاستقرار دون تباعد.'
+        } : {
+          pill: 'Mission 3 • Slides 14–17',
+          title: 'Learning Rate α Tuner',
+          goal: `Tune ${termHtml('learning_rate','en')} and run ${termHtml('gradient_descent','en')} to converge into the cost minimum within 12 iterations without overshooting/diverging or stalling too slowly.`,
+          hint: 'If α > 1.0 the updates overshoot and diverge; if α < 0.08 it runs out of the 12-step budget. Try a balanced α between 0.20 and 0.65.',
+          winTitle: 'Clean Convergence Achieved!',
+          winBody: 'Your chosen learning rate α converged rapidly to the minimum without overshooting.'
+        };
+      }
+      return lang === 'ar' ? {
+        pill: 'المهمة 4 • الشرائح 6، 18، 19',
+        title: 'مثال الرواتب بالحل التحليلي وفحص الافتراضات الأربعة',
+        goal: `أولًا: استعمل ${termHtml('closed_form','ar')} على بيانات الرواتب العشر لتعيين (w*, b*) والتنبؤ براتب 10 سنوات خبرة. ثانيًا: افحص 3 مجموعات بيانات وحدد الافتراض المخالف من افتراضات الانحدار الأربعة.`,
+        hint: State.m4.stage === 'salary'
+          ? 'احسب w = 1269.6 / 358.9 ≈ 3.5، ثم b = 55.4 - 3.5 × 9.1 = 23.6، وعند x = 10 يكون الراتب 23.6 + 35 = 58.6 ألف دولار.'
+          : DIAGNOSTIC_CASES[State.m4.diagIndex].arHint,
+        winTitle: 'أكملتَ مختبر الانحدار الخطي بنجاح!',
+        winBody: 'جمعتَ بين الحل التحليلي المغلق لبيانات الرواتب وتشخيص افتراضات الانحدار الأربعة بصريًا.'
+      } : {
+        pill: 'Mission 4 • Slides 6, 18, 19',
+        title: 'Salary Closed-Form & 4 Assumptions Lab',
+        goal: `Stage A: Apply the ${termHtml('closed_form','en')} formula to the 10-point Salary dataset to lock (w*, b*) and predict 10 years experience. Stage B: Inspect 3 plots and diagnose the violated linear regression assumption.`,
+        hint: State.m4.stage === 'salary'
+          ? 'Compute w = 1269.6 / 358.9 ≈ 3.5, then b = 55.4 - 3.5(9.1) = 23.6, predicting y(10) = 58.6 ($58,600).'
+          : DIAGNOSTIC_CASES[State.m4.diagIndex].enHint,
+        winTitle: 'Linear Regression Lab Complete!',
+        winBody: 'You solved the closed-form Salary model and diagnosed all visual assumption violations.'
+      };
+    }
+
+    /* =========================================================================
+       6. FEEDBACK, VIOLATIONS & GLOSSARY POPOVER
+       ========================================================================= */
+    function showFeedback(type, htmlMsg) {
+      const box = document.getElementById('feedback-box');
+      box.classList.remove('hidden', 'bg-rose-500/15', 'border-rose-400/50', 'text-rose-200',
+        'bg-emerald-500/15', 'border-emerald-400/50', 'text-emerald-200',
+        'bg-sky-500/15', 'border-sky-400/50', 'text-sky-200', 'border', 'shake-x');
+      box.classList.add('border');
+      if (type === 'error') {
+        box.classList.add('bg-rose-500/15', 'border-rose-400/50', 'text-rose-200', 'shake-x');
+      } else if (type === 'success') {
+        box.classList.add('bg-emerald-500/15', 'border-emerald-400/50', 'text-emerald-200');
+      } else {
+        box.classList.add('bg-sky-500/15', 'border-sky-400/50', 'text-sky-200');
+      }
+      box.innerHTML = htmlMsg;
+    }
+
+    function clearFeedback() {
+      const box = document.getElementById('feedback-box');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+    }
+
+    function recordViolation(msgAr, msgEn) {
+      State.violations++;
+      SoundFX.violation();
+      showFeedback('error', State.lang === 'ar' ? `⚠ مخالفة قاعدة: ${msgAr}` : `⚠ Rule Violation: ${msgEn}`);
+      renderStats();
+    }
+
+    function triggerVictory() {
+      State.completed[State.mission] = true;
+      SoundFX.win();
+      const meta = getMissionMeta(State.mission, State.lang);
+      const t = UI_TEXT[State.lang];
+      document.getElementById('victory-title').textContent = meta.winTitle;
+      document.getElementById('victory-body').textContent = meta.winBody;
+      document.getElementById('btn-next-mission').textContent = State.mission < 4 ? t.nextMission : t.finishAll;
+      document.getElementById('btn-replay-mission').textContent = t.replayMission;
+      document.getElementById('victory-overlay').classList.remove('hidden');
+      renderTabs();
+      renderStats();
+    }
+
+    function openGlossary(termKey) {
+      const item = GLOSSARY[termKey];
+      if (!item) return;
+      SoundFX.step();
+      const bar = document.getElementById('glossary-bar');
+      document.getElementById('glossary-term-title').textContent = State.lang === 'ar' ? item.arTitle : item.enTitle;
+      document.getElementById('glossary-term-desc').textContent = State.lang === 'ar' ? item.arDesc : item.enDesc;
+      bar.classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       7. CANVAS ENGINE (devicePixelRatio-aware)
+       ========================================================================= */
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    let CW = 600, CH = 420;
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvas-wrapper');
+      const rect = wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      CW = Math.max(280, Math.floor(rect.width));
+      CH = Math.max(320, Math.floor(rect.height));
+      canvas.width = Math.floor(CW * dpr);
+      canvas.height = Math.floor(CH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCanvas();
+    }
+
+    function mapRange(val, inMin, inMax, outMin, outMax) {
+      return outMin + ((val - inMin) / (inMax - inMin)) * (outMax - outMin);
+    }
+
+    function getPlotBounds() {
+      return { left: 54, right: CW - 24, top: 28, bottom: CH - 44 };
+    }
+
+    function drawGrid(bounds, xMin, xMax, yMin, yMax, xStep, yStep, xLabel, yLabel) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#94a3b8';
+
+      for (let x = xMin; x <= xMax + 1e-6; x += xStep) {
+        const px = mapRange(x, xMin, xMax, bounds.left, bounds.right);
+        ctx.beginPath();
+        ctx.moveTo(px, bounds.top);
+        ctx.lineTo(px, bounds.bottom);
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(Number(x.toFixed(1)), px, bounds.bottom + 16);
+      }
+
+      for (let y = yMin; y <= yMax + 1e-6; y += yStep) {
+        const py = mapRange(y, yMin, yMax, bounds.bottom, bounds.top);
+        ctx.beginPath();
+        ctx.moveTo(bounds.left, py);
+        ctx.lineTo(bounds.right, py);
+        ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.fillText(Number(y.toFixed(1)), bounds.left - 8, py + 4);
+      }
+
+      // Axes
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(bounds.left, bounds.top);
+      ctx.lineTo(bounds.left, bounds.bottom);
+      ctx.lineTo(bounds.right, bounds.bottom);
+      ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '700 12px "Inter", "Cairo", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(xLabel, (bounds.left + bounds.right) / 2, CH - 8);
+
+      ctx.save();
+      ctx.translate(15, (bounds.top + bounds.bottom) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(yLabel, 0, 0);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawCanvas() {
+      ctx.clearRect(0, 0, CW, CH);
+      if (State.mission === 1) drawMission1();
+      else if (State.mission === 2) drawMission2();
+      else if (State.mission === 3) drawMission3();
+      else if (State.mission === 4) drawMission4();
+    }
+
+    /* --- MISSION 1 RENDER --- */
+    function drawMission1() {
+      const b = getPlotBounds();
+      const xMin = 0, xMax = 10, yMin = 0, yMax = 35;
+      const xLbl = State.lang === 'ar' ? 'السماد (Fertilizer x)' : 'Fertilizer (x₁)';
+      const yLbl = State.lang === 'ar' ? 'البطاطا (Potatoes Y)' : 'Potatoes (Y)';
+      drawGrid(b, xMin, xMax, yMin, yMax, 2, 5, xLbl, yLbl);
+
+      const toX = x => mapRange(x, xMin, xMax, b.left, b.right);
+      const toY = y => mapRange(y, yMin, yMax, b.bottom, b.top);
+      const { w, b: intercept, showSquares, phase, predX, predY } = State.m1;
+
+      // Squared error boxes + residual lines
+      for (const p of POTATO_DATA) {
+        const px = toX(p.x);
+        const py = toY(p.y);
+        const yHat = w * p.x + intercept;
+        const pyHat = toY(yHat);
+        const dyPx = Math.abs(py - pyHat);
+
+        if (showSquares) {
+          ctx.fillStyle = 'rgba(244, 63, 94, 0.14)';
+          ctx.strokeStyle = 'rgba(244, 63, 94, 0.45)';
+          ctx.lineWidth = 1;
+          const topY = Math.min(py, pyHat);
+          ctx.fillRect(px, topY, dyPx, dyPx);
+          ctx.strokeRect(px, topY, dyPx, dyPx);
+        }
+
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, pyHat);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Regression Line
+      const lx1 = 0.5, lx2 = 9.5;
+      const ly1 = w * lx1 + intercept;
+      const ly2 = w * lx2 + intercept;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(toX(lx1), toY(ly1));
+      ctx.lineTo(toX(lx2), toY(ly2));
+      ctx.stroke();
+
+      // Data points
+      for (const p of POTATO_DATA) {
+        ctx.beginPath();
+        ctx.arc(toX(p.x), toY(p.y), 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+        ctx.strokeStyle = '#090e1a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // Draggable handles in Fit phase
+      if (phase === 'fit') {
+        const handles = [
+          { x: toX(lx1), y: toY(ly1), lbl: 'A' },
+          { x: toX(lx2), y: toY(ly2), lbl: 'B' }
+        ];
+        for (const h of handles) {
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 11, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+
+      // Prediction Phase Beacon (Slide 7)
+      if (phase === 'predict') {
+        const bx = toX(predX);
+        const by = toY(predY);
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(bx, b.bottom);
+        ctx.lineTo(bx, by);
+        ctx.lineTo(b.left, by);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(bx, by, 12, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(bx, by, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`x_new=7, y=${predY.toFixed(1)}`, bx + 12, by - 10);
+      }
+
+      // Top-right HUD Pill inside canvas
+      const mse = computeMSE(POTATO_DATA, w, intercept);
+      const mseOk = mse <= State.m1.targetMSE;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      ctx.strokeStyle = mseOk ? '#10b981' : '#f59e0b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(CW - 165, 10, 152, 46, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = mseOk ? '#34d399' : '#fbbf24';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`MSE = ${mse.toFixed(2)}`, CW - 153, 29);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.fillText(`Target <= ${State.m1.targetMSE.toFixed(1)}`, CW - 153, 46);
+    }
+
+    /* --- MISSION 2 RENDER (Slides 12-13) --- */
+    function costM2(th) { return (th - 4) * (th - 4) + 1; }
+    function slopeM2(th) { return 2 * (th - 4); }
+
+    function drawMission2() {
+      const b = getPlotBounds();
+      const xMin = 0, xMax = 8, yMin = 0, yMax = 18;
+      drawGrid(b, xMin, xMax, yMin, yMax, 1, 3, 'Parameter θ', 'Cost J(θ)');
+
+      const toX = x => mapRange(x, xMin, xMax, b.left, b.right);
+      const toY = y => mapRange(y, yMin, yMax, b.bottom, b.top);
+
+      // Green Cost Parabola (mirroring Slides 12-13)
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = 0.2; x <= 7.8; x += 0.08) {
+        const px = toX(x), py = toY(costM2(x));
+        if (x === 0.2) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Minimum Pit marker
+      ctx.beginPath();
+      ctx.arc(toX(4), toY(1), 6, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.fill();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // History trail
+      const hist = State.m2.history;
+      for (let i = 0; i < hist.length - 1; i++) {
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(toX(hist[i]), toY(costM2(hist[i])));
+        ctx.lineTo(toX(hist[i + 1]), toY(costM2(hist[i + 1])));
+        ctx.stroke();
+      }
+
+      // Current Point & Red Dashed Tangent Line (exact Slide 12-13 visual!)
+      const th = State.m2.theta;
+      const j = costM2(th);
+      const s = slopeM2(th);
+      const dx = 0.9;
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(toX(th - dx), toY(j - s * dx));
+      ctx.lineTo(toX(th + dx), toY(j + s * dx));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Glowing dot
+      ctx.beginPath();
+      ctx.arc(toX(th), toY(j), 11, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.28)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(toX(th), toY(j), 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#f43f5e';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Slope HUD
+      const signTxt = Math.abs(s) < 0.35 ? '≈ 0 (MIN)' : (s > 0 ? '+ve (Positive)' : '-ve (Negative)');
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = Math.abs(s) < 0.35 ? '#10b981' : '#f43f5e';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(CW - 186, 10, 174, 48, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`slope = ${s >= 0 ? '+' : ''}${s.toFixed(2)}`, CW - 174, 30);
+      ctx.fillStyle = Math.abs(s) < 0.35 ? '#34d399' : '#fda4af';
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.fillText(signTxt, CW - 174, 48);
+    }
+
+    /* --- MISSION 3 RENDER (Slides 14-15) --- */
+    function costM3(th) { return (th - 5) * (th - 5) + 2; }
+    function slopeM3(th) { return 2 * (th - 5); }
+
+    function drawMission3() {
+      const b = getPlotBounds();
+      const xMin = -1, xMax = 11, yMin = 0, yMax = 36;
+      drawGrid(b, xMin, xMax, yMin, yMax, 2, 6, 'Parameter θ', 'Cost J(θ)');
+
+      const toX = x => mapRange(x, xMin, xMax, b.left, b.right);
+      const toY = y => mapRange(y, yMin, yMax, b.bottom, b.top);
+
+      // Parabola
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let x = -0.6; x <= 10.6; x += 0.1) {
+        const y = costM3(x);
+        if (y > 35.5) continue;
+        const px = toX(x), py = toY(y);
+        if (ctx.currentPathStarted) ctx.lineTo(px, py);
+        else { ctx.moveTo(px, py); ctx.currentPathStarted = true; }
+      }
+      ctx.currentPathStarted = false;
+      ctx.stroke();
+
+      // Target zone at pit (5, 2)
+      ctx.beginPath();
+      ctx.arc(toX(5), toY(2), 10, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Draw Trajectory Arrows (exact Slide 14-15 red arrows!)
+      const path = State.m3.path;
+      for (let i = 0; i < path.length - 1; i++) {
+        const x1 = Math.max(xMin, Math.min(xMax, path[i]));
+        const y1 = Math.min(yMax, costM3(x1));
+        const x2 = Math.max(xMin, Math.min(xMax, path[i + 1]));
+        const y2 = Math.min(yMax, costM3(x2));
+        const p1x = toX(x1), p1y = toY(y1), p2x = toX(x2), p2y = toY(y2);
+
+        const color = State.m3.status === 'diverged' ? '#f43f5e'
+          : (State.m3.status === 'converged' ? '#10b981' : '#f59e0b');
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(p1x, p1y);
+        ctx.lineTo(p2x, p2y);
+        ctx.stroke();
+
+        // Arrowhead
+        const ang = Math.atan2(p2y - p1y, p2x - p1x);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(p2x, p2y);
+        ctx.lineTo(p2x - 8 * Math.cos(ang - 0.4), p2y - 8 * Math.sin(ang - 0.4));
+        ctx.lineTo(p2x - 8 * Math.cos(ang + 0.4), p2y - 8 * Math.sin(ang + 0.4));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Points on path
+      for (let i = 0; i < path.length; i++) {
+        const cx = Math.max(xMin, Math.min(xMax, path[i]));
+        const cy = Math.min(yMax, costM3(cx));
+        ctx.beginPath();
+        ctx.arc(toX(cx), toY(cy), i === path.length - 1 ? 6.5 : 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = i === path.length - 1 ? '#38bdf8' : '#f43f5e';
+        ctx.fill();
+      }
+
+      // HUD
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(CW - 170, 10, 158, 48, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`α = ${State.m3.alpha.toFixed(2)}`, CW - 158, 30);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText(`Iter: ${path.length - 1} / ${State.m3.maxIter}`, CW - 158, 48);
+    }
+
+    /* --- MISSION 4 RENDER (Slides 18 & 19) --- */
+    function drawMission4() {
+      const b = getPlotBounds();
+      if (State.m4.stage === 'salary') {
+        const xMin = 0, xMax = 25, yMin = 0, yMax = 105;
+        const xLbl = State.lang === 'ar' ? 'سنوات الخبرة (Years Experience)' : 'Years Experience (x)';
+        const yLbl = State.lang === 'ar' ? 'الراتب ($1,000s)' : 'Salary ($1,000s)';
+        drawGrid(b, xMin, xMax, yMin, yMax, 5, 20, xLbl, yLbl);
+
+        const toX = x => mapRange(x, xMin, xMax, b.left, b.right);
+        const toY = y => mapRange(y, yMin, yMax, b.bottom, b.top);
+
+        // Centroid crosshairs (9.1, 55.4)
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.32)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(toX(9.1), b.top);
+        ctx.lineTo(toX(9.1), b.bottom);
+        ctx.moveTo(b.left, toY(55.4));
+        ctx.lineTo(b.right, toY(55.4));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // User's Regression Line
+        const { w, b: intercept } = State.m4;
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(toX(0), toY(intercept));
+        ctx.lineTo(toX(23), toY(w * 23 + intercept));
+        ctx.stroke();
+
+        // Exact 10 Salary Points (Diamonds like Slide 18)
+        for (const p of SALARY_DATA) {
+          const px = toX(p.x), py = toY(p.y);
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(-4.5, -4.5, 9, 9);
+          ctx.strokeStyle = '#090e1a';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-4.5, -4.5, 9, 9);
+          ctx.restore();
+        }
+
+        // Centroid star dot
+        ctx.beginPath();
+        ctx.arc(toX(9.1), toY(55.4), 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+
+        // Prediction vertical cue at x=10
+        const y10 = w * 10 + intercept;
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(toX(10), b.bottom);
+        ctx.lineTo(toX(10), toY(y10));
+        ctx.lineTo(b.left, toY(y10));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`x=10 → $${y10.toFixed(1)}k`, toX(10) + 8, toY(y10) - 8);
+      } else {
+        // Stage B: 4-Assumptions Diagnostic Console (Slide 19)
+        const dCase = DIAGNOSTIC_CASES[State.m4.diagIndex];
+        const lens = State.m4.lens;
+        const cf = computeClosedForm(dCase.points);
+
+        if (lens === 'scatter') {
+          drawGrid(b, 0, 10, 0, 36, 2, 6, 'Feature x', 'Target y');
+          const toX = x => mapRange(x, 0, 10, b.left, b.right);
+          const toY = y => mapRange(y, 0, 36, b.bottom, b.top);
+
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(toX(0.5), toY(cf.w * 0.5 + cf.b));
+          ctx.lineTo(toX(9.5), toY(cf.w * 9.5 + cf.b));
+          ctx.stroke();
+
+          for (const p of dCase.points) {
+            ctx.beginPath();
+            ctx.arc(toX(p.x), toY(p.y), 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#f59e0b';
+            ctx.fill();
+          }
+        } else if (lens === 'residuals') {
+          drawGrid(b, 0, 10, -14, 14, 2, 7, 'Feature x', 'Residual (y - ŷ)');
+          const toX = x => mapRange(x, 0, 10, b.left, b.right);
+          const toY = y => mapRange(y, -14, 14, b.bottom, b.top);
+
+          // Zero error baseline
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(b.left, toY(0));
+          ctx.lineTo(b.right, toY(0));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          for (const p of dCase.points) {
+            const res = p.y - (cf.w * p.x + cf.b);
+            const px = toX(p.x), py = toY(Math.max(-13, Math.min(13, res)));
+            ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+            ctx.beginPath();
+            ctx.moveTo(px, toY(0));
+            ctx.lineTo(px, py);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#f43f5e';
+            ctx.fill();
+          }
+        } else {
+          // Error Histogram lens
+          drawGrid(b, 0, 5, 0, 7, 1, 1, 'Error Bins (- to +)', 'Count');
+          const bins = dCase.hist;
+          const barW = (b.right - b.left) / bins.length - 14;
+          for (let i = 0; i < bins.length; i++) {
+            const bx = b.left + i * ((b.right - b.left) / bins.length) + 7;
+            const bh = mapRange(bins[i], 0, 7, 0, b.bottom - b.top);
+            ctx.fillStyle = 'rgba(168, 85, 247, 0.72)';
+            ctx.strokeStyle = '#c084fc';
+            ctx.lineWidth = 1.6;
+            ctx.fillRect(bx, b.bottom - bh, barW, bh);
+            ctx.strokeRect(bx, b.bottom - bh, barW, bh);
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       8. CANVAS POINTER INTERACTION (Mission 1 Direct Manipulation)
+       ========================================================================= */
+    function getPointerPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      SoundFX.init();
+      if (State.mission !== 1) return;
+      const pos = getPointerPos(e);
+      const b = getPlotBounds();
+      const toX = x => mapRange(x, 0, 10, b.left, b.right);
+      const toY = y => mapRange(y, 0, 35, b.bottom, b.top);
+
+      if (State.m1.phase === 'fit') {
+        const h1 = { x: toX(0.5), y: toY(State.m1.w * 0.5 + State.m1.b) };
+        const h2 = { x: toX(9.5), y: toY(State.m1.w * 9.5 + State.m1.b) };
+        if (Math.hypot(pos.x - h1.x, pos.y - h1.y) < 32) State.m1.dragging = 'left';
+        else if (Math.hypot(pos.x - h2.x, pos.y - h2.y) < 32) State.m1.dragging = 'right';
+      } else if (State.m1.phase === 'predict') {
+        const bx = toX(State.m1.predX);
+        const by = toY(State.m1.predY);
+        if (Math.hypot(pos.x - bx, pos.y - by) < 36 || Math.abs(pos.x - bx) < 30) {
+          State.m1.dragging = 'beacon';
+        }
+      }
+      if (State.m1.dragging) canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (State.mission !== 1 || !State.m1.dragging) return;
+      const pos = getPointerPos(e);
+      const b = getPlotBounds();
+      const dataY = Math.max(0, Math.min(35, mapRange(pos.y, b.bottom, b.top, 0, 35)));
+
+      if (State.m1.dragging === 'left') {
+        const yRight = State.m1.w * 9.5 + State.m1.b;
+        const newW = (yRight - dataY) / 9.0;
+        const newB = dataY - newW * 0.5;
+        State.m1.w = Math.max(-2, Math.min(5, Number(newW.toFixed(2))));
+        State.m1.b = Math.max(0, Math.min(30, Number(newB.toFixed(2))));
+      } else if (State.m1.dragging === 'right') {
+        const yLeft = State.m1.w * 0.5 + State.m1.b;
+        const newW = (dataY - yLeft) / 9.0;
+        const newB = yLeft - newW * 0.5;
+        State.m1.w = Math.max(-2, Math.min(5, Number(newW.toFixed(2))));
+        State.m1.b = Math.max(0, Math.min(30, Number(newB.toFixed(2))));
+      } else if (State.m1.dragging === 'beacon') {
+        State.m1.predY = Number(dataY.toFixed(1));
+      }
+      drawCanvas();
+      renderLiveState();
+      syncM1Sliders();
+    });
+
+    canvas.addEventListener('pointerup', () => { State.m1.dragging = null; });
+    canvas.addEventListener('pointercancel', () => { State.m1.dragging = null; });
+
+    function syncM1Sliders() {
+      const sw = document.getElementById('m1-slider-w');
+      const sb = document.getElementById('m1-slider-b');
+      const sp = document.getElementById('m1-slider-pred');
+      if (sw) sw.value = State.m1.w;
+      if (sb) sb.value = State.m1.b;
+      if (sp) sp.value = State.m1.predY;
+    }
+
+    /* =========================================================================
+       9. MISSION CONTROLS & RULE ACTIONS
+       ========================================================================= */
+    function renderControls() {
+      const el = document.getElementById('controls-panel');
+      const ar = State.lang === 'ar';
+
+      if (State.mission === 1) {
+        if (State.m1.phase === 'fit') {
+          el.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-slate-300">${ar ? 'الميل (w / b₁)' : 'Slope (w / b₁)'}</span>
+                  <span id="m1-val-w" class="font-mono-num text-amber-300">${State.m1.w.toFixed(2)}</span>
+                </div>
+                <input id="m1-slider-w" type="range" min="-1" max="4" step="0.05" value="${State.m1.w}" />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-slate-300">${ar ? 'المقطع الصادي (b / b₀)' : 'Intercept (b / b₀)'}</span>
+                  <span id="m1-val-b" class="font-mono-num text-sky-300">${State.m1.b.toFixed(2)}</span>
+                </div>
+                <input id="m1-slider-b" type="range" min="0" max="28" step="0.2" value="${State.m1.b}" />
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button id="m1-toggle-sq" class="btn-touch px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-200 transition">
+                ${State.m1.showSquares ? (ar ? 'إخفاء مربعات الخطأ' : 'Hide Error Squares') : (ar ? 'إظهار مربعات الخطأ' : 'Show Error Squares')}
+              </button>
+              <button id="m1-lock-btn" class="btn-touch flex-1 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">
+                ${ar ? 'تثبيت الخط والانتقال للتنبؤ (Lock Fit)' : 'Lock Best-Fit Line & Predict'}
+              </button>
+            </div>
+          `;
+          document.getElementById('m1-slider-w').addEventListener('input', (e) => {
+            State.m1.w = parseFloat(e.target.value);
+            document.getElementById('m1-val-w').textContent = State.m1.w.toFixed(2);
+            drawCanvas(); renderLiveState();
+          });
+          document.getElementById('m1-slider-b').addEventListener('input', (e) => {
+            State.m1.b = parseFloat(e.target.value);
+            document.getElementById('m1-val-b').textContent = State.m1.b.toFixed(2);
+            drawCanvas(); renderLiveState();
+          });
+          document.getElementById('m1-toggle-sq').addEventListener('click', () => {
+            SoundFX.step();
+            State.m1.showSquares = !State.m1.showSquares;
+            drawCanvas(); renderControls();
+          });
+          document.getElementById('m1-lock-btn').addEventListener('click', () => {
+            const mse = computeMSE(POTATO_DATA, State.m1.w, State.m1.b);
+            if (mse > State.m1.targetMSE) {
+              recordViolation(
+                `متوسط مربع الخطأ ما زال مرتفعًا (${mse.toFixed(2)} > ${State.m1.targetMSE}). قرّب الخط من النقاط البرتقالية لتصغير المربعات الحمراء.`,
+                `MSE is still too high (${mse.toFixed(2)} > ${State.m1.targetMSE}). Move the line closer to the orange data points to shrink squared errors.`
+              );
+              return;
+            }
+            SoundFX.good();
+            State.m1.phase = 'predict';
+            State.m1.predY = 12.0;
+            showFeedback('success', ar
+              ? 'ممتاز! ثبتَّ الخط بنجاح. الآن اسحب النقطة الخضراء (أو المنزلق) لتحديد التنبؤ y_new على الخط عند x_new = 7.'
+              : 'Great fit locked! Now drag the green beacon (or slider) to predict y_new on the line at x_new = 7.');
+            drawCanvas(); renderControls(); renderLiveState();
+          });
+        } else {
+          el.innerHTML = `
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-emerald-300">${ar ? 'التنبؤ y_new عند x_new = 7' : 'Predicted y_new at x_new = 7'}</span>
+                <span id="m1-val-pred" class="font-mono-num text-emerald-300">${State.m1.predY.toFixed(1)}</span>
+              </div>
+              <input id="m1-slider-pred" type="range" min="0" max="35" step="0.1" value="${State.m1.predY}" />
+              <button id="m1-verify-pred" class="btn-touch w-full px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
+                ${ar ? 'تأكيد قيمة التنبؤ y_new' : 'Confirm Prediction y_new'}
+              </button>
+            </div>
+          `;
+          document.getElementById('m1-slider-pred').addEventListener('input', (e) => {
+            State.m1.predY = parseFloat(e.target.value);
+            document.getElementById('m1-val-pred').textContent = State.m1.predY.toFixed(1);
+            drawCanvas(); renderLiveState();
+          });
+          document.getElementById('m1-verify-pred').addEventListener('click', () => {
+            const expected = State.m1.w * State.m1.predX + State.m1.b;
+            if (Math.abs(State.m1.predY - expected) > 1.0) {
+              recordViolation(
+                `النقطة بعيدة عن خط الانحدار! يجب أن تقع y_new على الخط: w×7 + b = ${expected.toFixed(1)}.`,
+                `Beacon is off the regression line! y_new must lie on w·7 + b = ${expected.toFixed(1)}.`
+              );
+              return;
+            }
+            triggerVictory();
+          });
+        }
+      } else if (State.mission === 2) {
+        const roundLbl = ar
+          ? `الجولة ${State.m2.round + 1} من 2`
+          : `Round ${State.m2.round + 1} of 2`;
+        el.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+            <span>${ar ? 'اختر قرار التحديث التالي بناءً على إشارة الميل:' : 'Choose the next update step based on tangent slope:'}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300">${roundLbl}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button id="m2-dec" class="btn-touch px-3 py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-sky-200 font-extrabold text-xs sm:text-sm transition">
+              ${ar ? '← خفّض θ (طرح موجب)' : '← Decrease θ (θ - (+ve))'}
+            </button>
+            <button id="m2-stop" class="btn-touch px-3 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-extrabold text-xs sm:text-sm transition">
+              ${ar ? '✓ وصلت للقاع (Slope ≈ 0)' : '✓ At Minimum (Slope ≈ 0)'}
+            </button>
+            <button id="m2-inc" class="btn-touch px-3 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 font-extrabold text-xs sm:text-sm transition">
+              ${ar ? 'زِد θ (طرح سالب) →' : 'Increase θ (θ - (-ve)) →'}
+            </button>
+          </div>
+        `;
+        document.getElementById('m2-dec').addEventListener('click', () => handleM2Move('dec'));
+        document.getElementById('m2-inc').addEventListener('click', () => handleM2Move('inc'));
+        document.getElementById('m2-stop').addEventListener('click', () => handleM2Move('stop'));
+      } else if (State.mission === 3) {
+        el.innerHTML = `
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-300">${ar ? 'معدل التعلم (Learning Rate α)' : 'Learning Rate (α)'}</span>
+              <span id="m3-val-alpha" class="font-mono-num text-amber-300">${State.m3.alpha.toFixed(2)}</span>
+            </div>
+            <input id="m3-slider-alpha" type="range" min="0.01" max="1.15" step="0.01" value="${State.m3.alpha}" />
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <button data-preset="0.02" class="m3-preset btn-touch rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold">α = 0.02</button>
+              <button data-preset="0.35" class="m3-preset btn-touch rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold">α = 0.35</button>
+              <button data-preset="1.08" class="m3-preset btn-touch rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold">α = 1.08</button>
+            </div>
+            <div class="flex gap-2 mt-1">
+              <button id="m3-run" class="btn-touch flex-1 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">
+                ${ar ? 'تشغيل الانحدار التدريجي (12 خطوة)' : 'Run Gradient Descent (12 Steps)'}
+              </button>
+              <button id="m3-reset" class="btn-touch px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm transition">
+                ${ar ? 'تصفير' : 'Reset'}
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('m3-slider-alpha').addEventListener('input', (e) => {
+          State.m3.alpha = parseFloat(e.target.value);
+          document.getElementById('m3-val-alpha').textContent = State.m3.alpha.toFixed(2);
+          resetM3Path();
+        });
+        document.querySelectorAll('.m3-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SoundFX.step();
+            State.m3.alpha = parseFloat(btn.dataset.preset);
+            document.getElementById('m3-slider-alpha').value = State.m3.alpha;
+            document.getElementById('m3-val-alpha').textContent = State.m3.alpha.toFixed(2);
+            resetM3Path();
+          });
+        });
+        document.getElementById('m3-run').addEventListener('click', runM3Simulation);
+        document.getElementById('m3-reset').addEventListener('click', () => { SoundFX.step(); resetM3Path(); clearFeedback(); });
+      } else if (State.mission === 4) {
+        if (State.m4.stage === 'salary') {
+          el.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-slate-300">w = ΣΔxΔy / ΣΔx²</span>
+                  <span id="m4-val-w" class="font-mono-num text-amber-300">${State.m4.w.toFixed(1)}</span>
+                </div>
+                <input id="m4-slider-w" type="range" min="1.0" max="5.5" step="0.1" value="${State.m4.w}" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-slate-300">b = ȳ - w·x̄</span>
+                  <span id="m4-val-b" class="font-mono-num text-sky-300">${State.m4.b.toFixed(1)}</span>
+                </div>
+                <input id="m4-slider-b" type="range" min="10.0" max="45.0" step="0.1" value="${State.m4.b}" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-emerald-300">${ar ? 'توقع x=10 ($k)' : 'Predict x=10 ($k)'}</span>
+                  <span id="m4-val-p" class="font-mono-num text-emerald-300">${State.m4.predGuess.toFixed(1)}</span>
+                </div>
+                <input id="m4-slider-p" type="range" min="35.0" max="75.0" step="0.2" value="${State.m4.predGuess}" />
+              </div>
+            </div>
+            <button id="m4-check-salary" class="btn-touch w-full px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">
+              ${ar ? 'التحقق من الحل التحليلي والانتقال لفحص الافتراضات' : 'Verify Closed-Form & Open Assumptions Console'}
+            </button>
+          `;
+          document.getElementById('m4-slider-w').addEventListener('input', (e) => {
+            State.m4.w = parseFloat(e.target.value);
+            document.getElementById('m4-val-w').textContent = State.m4.w.toFixed(1);
+            drawCanvas(); renderLiveState();
+          });
+          document.getElementById('m4-slider-b').addEventListener('input', (e) => {
+            State.m4.b = parseFloat(e.target.value);
+            document.getElementById('m4-val-b').textContent = State.m4.b.toFixed(1);
+            drawCanvas(); renderLiveState();
+          });
+          document.getElementById('m4-slider-p').addEventListener('input', (e) => {
+            State.m4.predGuess = parseFloat(e.target.value);
+            document.getElementById('m4-val-p').textContent = State.m4.predGuess.toFixed(1);
+            renderLiveState();
+          });
+          document.getElementById('m4-check-salary').addEventListener('click', () => {
+            if (Math.abs(State.m4.w - 3.5) > 0.15) {
+              recordViolation(
+                `قيمة الميل w غير مطابقة للحل التحليلي! اقسم 1269.6 ÷ 358.9 لتجد w ≈ 3.5.`,
+                `Slope w does not match closed-form! Divide 1269.6 / 358.9 to get w ≈ 3.5.`
+              );
+              return;
+            }
+            if (Math.abs(State.m4.b - 23.6) > 0.6) {
+              recordViolation(
+                `المقطع b غير دقيق! طبّق b = 55.4 - (3.5 × 9.1) ≈ 23.6.`,
+                `Intercept b is off! Compute b = 55.4 - (3.5 × 9.1) ≈ 23.6.`
+              );
+              return;
+            }
+            if (Math.abs(State.m4.predGuess - 58.6) > 0.8) {
+              recordViolation(
+                `التنبؤ عند 10 سنوات خبرة غير صحيح! احسب 23.6 + 3.5(10) = 58.6 ($58,600).`,
+                `Prediction for 10 years experience is off! Compute 23.6 + 3.5(10) = 58.6 ($58,600).`
+              );
+              return;
+            }
+            SoundFX.good();
+            State.m4.stage = 'assumptions';
+            State.m4.diagIndex = 0;
+            State.m4.lens = 'scatter';
+            showFeedback('success', ar
+              ? 'حل تحليلي دقيق ($58,600)! الآن بدّل عدسات الفحص وحدد الافتراض المخالف في كل حالة (3 حالات).'
+              : 'Exact closed-form match ($58,600)! Now switch diagnostic lenses and tag the violated assumption in each case (3 cases).');
+            drawCanvas(); renderControls(); renderLiveState();
+          });
+        } else {
+          const lenses = [
+            { id: 'scatter', ar: 'عدسة الانتشار (Scatter)', en: 'Scatter Lens' },
+            { id: 'residuals', ar: 'عدسة الأخطاء (Residuals)', en: 'Residuals Lens' },
+            { id: 'hist', ar: 'عدسة التوزيع (Error Hist)', en: 'Error Hist Lens' }
+          ];
+          const choices = [
+            { id: 'linearity', ar: '1. الخطية (Linearity)', en: '1. Linearity' },
+            { id: 'independence', ar: '2. الاستقلالية (Independence)', en: '2. Independence' },
+            { id: 'homoscedasticity', ar: '3. تجانس التباين (Homoscedasticity)', en: '3. Homoscedasticity' },
+            { id: 'normality', ar: '4. التوزيع الطبيعي (Normality)', en: '4. Normality' }
+          ];
+          el.innerHTML = `
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-sky-300">${ar ? 'بدّل العدسة لفحص البيانات:' : 'Switch Diagnostic Lens:'}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300">${ar ? `الحالة ${State.m4.diagIndex + 1} من 3` : `Case ${State.m4.diagIndex + 1} of 3`}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                ${lenses.map(l => `
+                  <button data-lens="${l.id}" class="m4-lens btn-touch px-2 py-2 rounded-xl text-xs font-bold border transition ${State.m4.lens === l.id ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-slate-800 border-slate-700 text-slate-300'}">
+                    ${ar ? l.ar : l.en}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="text-xs font-bold text-slate-300 mt-1">${ar ? 'أي افتراض من افتراضات الانحدار الأربعة مخالف هنا؟' : 'Which of the 4 linear regression assumptions is violated?'}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${choices.map(c => `
+                  <button data-choice="${c.id}" class="m4-choice btn-touch px-3 py-2.5 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400/50 text-slate-100 font-bold text-xs sm:text-sm transition">
+                    ${ar ? c.ar : c.en}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          document.querySelectorAll('.m4-lens').forEach(btn => {
+            btn.addEventListener('click', () => {
+              SoundFX.step();
+              State.m4.lens = btn.dataset.lens;
+              drawCanvas(); renderControls(); renderLiveState();
+            });
+          });
+          document.querySelectorAll('.m4-choice').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const expected = DIAGNOSTIC_CASES[State.m4.diagIndex].violated;
+              if (btn.dataset.choice !== expected) {
+                recordViolation(
+                  DIAGNOSTIC_CASES[State.m4.diagIndex].arHint,
+                  DIAGNOSTIC_CASES[State.m4.diagIndex].enHint
+                );
+                return;
+              }
+              SoundFX.good();
+              if (State.m4.diagIndex < DIAGNOSTIC_CASES.length - 1) {
+                State.m4.diagIndex++;
+                State.m4.lens = 'scatter';
+                showFeedback('success', ar
+                  ? `تشخيص سليم! انتقلنا إلى الحالة ${State.m4.diagIndex + 1} من 3.`
+                  : `Correct diagnosis! Advancing to Case ${State.m4.diagIndex + 1} of 3.`);
+                drawCanvas(); renderControls(); renderLiveState();
+              } else {
+                triggerVictory();
+              }
+            });
+          });
+        }
+      }
+    }
+
+    function handleM2Move(action) {
+      const th = State.m2.theta;
+      const s = slopeM2(th);
+      const nearMin = Math.abs(s) < 0.35;
+
+      if (action === 'stop') {
+        if (!nearMin) {
+          recordViolation(
+            `لم تصل إلى القاع بعد! الميل الحالي ${s.toFixed(2)} ليس قريبًا من الصفر.`,
+            `Not at the minimum yet! Current slope ${s.toFixed(2)} is still far from zero.`
+          );
+          return;
+        }
+        SoundFX.good();
+        if (State.m2.round === 0) {
+          State.m2.round = 1;
+          State.m2.theta = 0.8; // Negative slope side (Slide 13)
+          State.m2.steps = 0;
+          State.m2.history = [0.8];
+          showFeedback('success', State.lang === 'ar'
+            ? 'أحسنت في الجولة 1 (ميل موجب)! الآن الجولة 2 تبدأ من الجهة اليسرى حيث الميل سالب (-ve).'
+            : 'Round 1 cleared (+ve slope)! Round 2 starts on the left side with a negative (-ve) slope.');
+          drawCanvas(); renderControls(); renderLiveState();
+        } else {
+          triggerVictory();
+        }
+        return;
+      }
+
+      if (nearMin) {
+        recordViolation(
+          'أنت بالفعل عند القاع (الميل ≈ 0)! اضغط زر «وصلت للقاع» لإنهاء الجولة.',
+          'You are already at the minimum (slope ≈ 0)! Tap "At Minimum" to finish the round.'
+        );
+        return;
+      }
+
+      // Check rule: positive slope MUST decrease theta; negative slope MUST increase theta
+      if (s > 0 && action === 'inc') {
+        recordViolation(
+          `الميل موجب (+${s.toFixed(2)}). تطبيق θ = θ - (+ve) يُنقص θ يسارًا لا يزيده! الزيادة تصعد بك لأعلى المنحنى.`,
+          `Slope is +ve (+${s.toFixed(2)}). Applying θ = θ - (+ve) decreases θ left! Increasing θ climbs UP the cost curve.`
+        );
+        return;
+      }
+      if (s < 0 && action === 'dec') {
+        recordViolation(
+          `الميل سالب (${s.toFixed(2)}). تطبيق θ = θ - (-ve) يزيد θ يمينًا لا ينقصه! الخفض يصعد بك لأعلى المنحنى.`,
+          `Slope is -ve (${s.toFixed(2)}). Applying θ = θ - (-ve) increases θ right! Decreasing θ climbs UP the cost curve.`
+        );
+        return;
+      }
+
+      // Legal gradient step
+      SoundFX.good();
+      const nextTheta = Number((th - State.m2.alpha * s).toFixed(3));
+      State.m2.theta = nextTheta;
+      State.m2.steps++;
+      State.m2.history.push(nextTheta);
+      clearFeedback();
+      drawCanvas();
+      renderLiveState();
+    }
+
+    function resetM3Path() {
+      if (State.m3.timer) { clearInterval(State.m3.timer); State.m3.timer = null; }
+      State.m3.path = [1.2];
+      State.m3.status = 'ready';
+      drawCanvas();
+      renderLiveState();
+    }
+
+    function runM3Simulation() {
+      resetM3Path();
+      clearFeedback();
+      State.m3.status = 'running';
+      let iter = 0;
+
+      State.m3.timer = setInterval(() => {
+        iter++;
+        const curr = State.m3.path[State.m3.path.length - 1];
+        const grad = slopeM3(curr);
+        const next = curr - State.m3.alpha * grad;
+        State.m3.path.push(next);
+        SoundFX.step();
+
+        const nextCost = costM3(next);
+        if (Math.abs(next - 5) > 6.2 || nextCost > 40) {
+          clearInterval(State.m3.timer); State.m3.timer = null;
+          State.m3.status = 'diverged';
+          drawCanvas(); renderLiveState();
+          recordViolation(
+            `معدل التعلم α = ${State.m3.alpha.toFixed(2)} كبير جدًا! قفزت النقطة متجاوزة القاع وتباعدت (Divergence).`,
+            `Learning rate α = ${State.m3.alpha.toFixed(2)} is too large! Gradient Descent overshot and diverged.`
+          );
+          return;
+        }
+
+        if (nextCost <= 2.05) {
+          clearInterval(State.m3.timer); State.m3.timer = null;
+          State.m3.status = 'converged';
+          drawCanvas(); renderLiveState();
+          triggerVictory();
+          return;
+        }
+
+        if (iter >= State.m3.maxIter) {
+          clearInterval(State.m3.timer); State.m3.timer = null;
+          State.m3.status = 'too_slow';
+          drawCanvas(); renderLiveState();
+          recordViolation(
+            `نفدت الخطوات الـ 12 ولم تصل للقاع (التكلفة ${nextCost.toFixed(2)}). معدل التعلم α = ${State.m3.alpha.toFixed(2)} صغير جدًا وبطيء.`,
+            `Ran out of 12 iterations (Cost ${nextCost.toFixed(2)}). Learning rate α = ${State.m3.alpha.toFixed(2)} is too small and slow.`
+          );
+          return;
+        }
+
+        drawCanvas();
+        renderLiveState();
+      }, 220);
+    }
+
+    /* =========================================================================
+       10. LIVE TECHNICAL STATE PANEL
+       ========================================================================= */
+    function renderLiveState() {
+      const body = document.getElementById('live-state-body');
+      const badge = document.getElementById('state-badge');
+      const ar = State.lang === 'ar';
+
+      if (State.mission === 1) {
+        const mse = computeMSE(POTATO_DATA, State.m1.w, State.m1.b);
+        const grads = computeLinearGradients(POTATO_DATA, State.m1.w, State.m1.b);
+        badge.textContent = State.m1.phase === 'fit' ? 'FIT' : 'PREDICT';
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 font-mono-num text-xs text-sky-300">
+            f(x) = ${State.m1.w.toFixed(2)}·x + ${State.m1.b.toFixed(2)}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+              <div class="text-[11px] text-slate-400">MSE</div>
+              <div class="font-mono-num text-base font-extrabold ${mse <= State.m1.targetMSE ? 'text-emerald-400' : 'text-amber-400'}">${mse.toFixed(2)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+              <div class="text-[11px] text-slate-400">${ar ? 'الهدف المطلوب' : 'Target MSE'}</div>
+              <div class="font-mono-num text-base font-extrabold text-slate-200">&le; ${State.m1.targetMSE.toFixed(1)}</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col gap-1">
+            <div class="text-[11px] font-bold text-slate-400">${ar ? 'المشتقات الجزئية الحية (الشريحة 16):' : 'Live Partial Derivatives (Slide 16):'}</div>
+            <div class="font-mono-num text-xs text-slate-200">∂J/∂w = ${grads.dw.toFixed(2)}</div>
+            <div class="font-mono-num text-xs text-slate-200">∂J/∂b = ${grads.db.toFixed(2)}</div>
+          </div>
+          <div class="text-xs text-slate-400 leading-relaxed">
+            ${ar ? `المعادلة تطابق مثال البطاطا في الشريحة 4: ${termHtml('squared_loss','ar')}` : `Matches Slide 4 Potato model with ${termHtml('squared_loss','en')}.`}
+          </div>
+        `;
+      } else if (State.mission === 2) {
+        const th = State.m2.theta;
+        const j = costM2(th);
+        const s = slopeM2(th);
+        badge.textContent = `STEP ${State.m2.steps}`;
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 font-mono-num text-xs text-emerald-300">
+            θ_new = θ - α · (dJ/dθ)
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+              <div class="text-[11px] text-slate-400">θ</div>
+              <div class="font-mono-num text-base font-extrabold text-sky-300">${th.toFixed(2)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+              <div class="text-[11px] text-slate-400">J(θ)</div>
+              <div class="font-mono-num text-base font-extrabold text-amber-300">${j.toFixed(2)}</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col gap-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">${ar ? 'إشارة الميل:' : 'Slope Sign:'}</span>
+              <span class="font-mono-num font-bold ${s >= 0 ? 'text-rose-300' : 'text-amber-300'}">${s >= 0 ? '+ve' : '-ve'} (${s.toFixed(2)})</span>
+            </div>
+            <div class="text-slate-300 leading-relaxed">
+              ${s > 0.35
+                ? (ar ? 'الميل موجب ← اطرح قيمة موجبة لتنقص θ.' : 'Slope is +ve → subtract (+ve) so θ decreases.')
+                : (s < -0.35
+                  ? (ar ? 'الميل سالب ← اطرح قيمة سالبة لتزيد θ.' : 'Slope is -ve → subtract (-ve) so θ increases.')
+                  : (ar ? 'الميل قريب من الصفر ← بلغتَ القاع!' : 'Slope ≈ 0 → Minimum reached!'))}
+            </div>
+          </div>
+        `;
+      } else if (State.mission === 3) {
+        const curr = State.m3.path[State.m3.path.length - 1];
+        const j = costM3(curr);
+        badge.textContent = State.m3.status.toUpperCase();
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 font-mono-num text-xs text-amber-300">
+            θ_{t+1} = θ_t - ${State.m3.alpha.toFixed(2)} · 2(θ_t - 5)
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+              <div class="text-[11px] text-slate-400">${ar ? 'القيمة الحالية θ' : 'Current θ'}</div>
+              <div class="font-mono-num text-base font-extrabold text-sky-300">${curr.toFixed(2)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+              <div class="text-[11px] text-slate-400">${ar ? 'التكلفة J(θ)' : 'Cost J(θ)'}</div>
+              <div class="font-mono-num text-base font-extrabold ${j <= 2.05 ? 'text-emerald-400' : 'text-rose-300'}">${j.toFixed(2)}</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+            ${ar
+              ? 'الهدف: الوصول إلى J(θ) ≤ 2.05 خلال 12 خطوة. لاحظ أن α > 1.0 يسبب تباعدًا (الشريحة 14)، و α صغير جدًا يبطئ التقارب (الشريحة 15).'
+              : 'Target: J(θ) ≤ 2.05 within 12 steps. Notice α > 1.0 diverges (Slide 14) while tiny α stalls (Slide 15).'}
+          </div>
+        `;
+      } else {
+        if (State.m4.stage === 'salary') {
+          badge.textContent = 'SLIDE 18';
+          body.innerHTML = `
+            <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 font-mono-num text-xs text-sky-300 flex flex-col gap-1">
+              <div>x̄ = 9.1 , ȳ = 55.4</div>
+              <div>Σ(xᵢ-x̄)(yᵢ-ȳ) = 1269.6</div>
+              <div>Σ(xᵢ-x̄)² = 358.9</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70 flex flex-col gap-1 font-mono-num text-xs">
+              <div class="text-amber-300">w = ${State.m4.w.toFixed(1)}</div>
+              <div class="text-sky-300">b = ${State.m4.b.toFixed(1)}</div>
+              <div class="text-emerald-300">ŷ(10) = ${(State.m4.b + State.m4.w * 10).toFixed(1)}k</div>
+            </div>
+            <div class="text-xs text-slate-400 leading-relaxed">
+              ${ar ? 'بيانات الشريحة 18 الفعلية (10 موظفين): اضبط w و b وفق الحل التحليلي ثم أدخل توقع 10 سنوات خبرة.' : 'Exact Slide 18 dataset (10 employees): set w and b via closed-form, then confirm the 10-year prediction.'}
+            </div>
+          `;
+        } else {
+          badge.textContent = `SLIDE 19`;
+          body.innerHTML = `
+            <div class="flex flex-col gap-2 text-xs text-slate-300">
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">${termHtml('linearity', State.lang)}</div>
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">${termHtml('independence', State.lang)}</div>
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">${termHtml('homoscedasticity', State.lang)}</div>
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">${termHtml('normality', State.lang)}</div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    /* =========================================================================
+       11. SHELL RENDERING & NAVIGATION
+       ========================================================================= */
+    function renderTabs() {
+      const nav = document.getElementById('mission-tabs');
+      const t = UI_TEXT[State.lang];
+      nav.innerHTML = t.tabs.map((label, idx) => {
+        const num = idx + 1;
+        const active = State.mission === num;
+        const done = State.completed[num];
+        return `
+          <button data-m="${num}" class="mission-tab btn-touch px-2.5 py-2 rounded-xl text-xs font-extrabold border text-start flex items-center justify-between gap-1.5 transition ${
+            active
+              ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+              : 'bg-slate-900/90 border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+          }">
+            <span class="truncate">${label}</span>
+            ${done ? '<span class="text-emerald-400 shrink-0">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.mission-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.step();
+          loadMission(parseInt(btn.dataset.m, 10));
+        });
+      });
+    }
+
+    function renderStats() {
+      const t = UI_TEXT[State.lang];
+      const doneCount = Object.values(State.completed).filter(Boolean).length;
+      document.getElementById('stat-progress').textContent = `${t.completedLabel}: ${doneCount}/4`;
+      document.getElementById('stat-violations').textContent = `${t.violationsLabel}: ${State.violations}`;
+    }
+
+    function renderShell() {
+      const htmlEl = document.documentElement;
+      htmlEl.lang = State.lang;
+      htmlEl.dir = State.lang === 'ar' ? 'rtl' : 'ltr';
+
+      const t = UI_TEXT[State.lang];
+      document.getElementById('app-title').textContent = t.appTitle;
+      document.getElementById('app-subtitle').textContent = t.appSubtitle;
+      document.getElementById('lang-toggle-label').textContent = t.langToggle;
+      document.getElementById('btn-hint').textContent = t.hintBtn;
+      document.getElementById('sound-label').textContent = SoundFX.muted ? t.soundOff : t.soundOn;
+      document.getElementById('sound-icon').textContent = SoundFX.muted ? '🔇' : '🔊';
+      document.getElementById('state-panel-title').textContent = t.stateTitle;
+
+      const meta = getMissionMeta(State.mission, State.lang);
+      document.getElementById('mission-pill').textContent = meta.pill;
+      document.getElementById('mission-title').textContent = meta.title;
+      document.getElementById('mission-goal').innerHTML = meta.goal;
+
+      const hintBox = document.getElementById('hint-box');
+      hintBox.textContent = meta.hint;
+      hintBox.classList.toggle('hidden', !State.hintOpen);
+
+      renderTabs();
+      renderStats();
+      renderControls();
+      renderLiveState();
+      drawCanvas();
+    }
+
+    function resetMissionState(m) {
+      if (m === 1) {
+        State.m1 = { w: 0.4, b: 22.0, showSquares: true, phase: 'fit', predX: 7, predY: 16.0, targetMSE: 3.5, dragging: null };
+      } else if (m === 2) {
+        State.m2 = { theta: 7.2, alpha: 0.28, steps: 0, maxSteps: 7, history: [7.2], startVariants: [7.2, 0.8], round: 0 };
+      } else if (m === 3) {
+        if (State.m3.timer) { clearInterval(State.m3.timer); State.m3.timer = null; }
+        State.m3 = { alpha: 0.03, maxIter: 12, path: [1.2], status: 'ready', timer: null };
+      } else if (m === 4) {
+        State.m4 = { stage: 'salary', w: 2.0, b: 37.2, predGuess: 50.0, diagIndex: 0, lens: 'scatter', solvedCases: 0 };
+      }
+    }
+
+    function loadMission(m, reset = false) {
+      if (State.m3.timer) { clearInterval(State.m3.timer); State.m3.timer = null; }
+      State.mission = m;
+      State.hintOpen = false;
+      if (reset) resetMissionState(m);
+      clearFeedback();
+      document.getElementById('victory-overlay').classList.add('hidden');
+      renderShell();
+    }
+
+    /* =========================================================================
+       12. GLOBAL EVENT LISTENERS
+       ========================================================================= */
+    document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+      SoundFX.step();
+      State.lang = State.lang === 'ar' ? 'en' : 'ar';
+      document.getElementById('glossary-bar').classList.add('hidden');
+      renderShell();
+    });
+
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      SoundFX.step();
+      State.hintOpen = !State.hintOpen;
+      const meta = getMissionMeta(State.mission, State.lang);
+      const hintBox = document.getElementById('hint-box');
+      hintBox.textContent = meta.hint;
+      hintBox.classList.toggle('hidden', !State.hintOpen);
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      SoundFX.muted = !SoundFX.muted;
+      if (!SoundFX.muted) SoundFX.step();
+      renderShell();
+    });
+
+    document.getElementById('btn-close-glossary').addEventListener('click', () => {
+      document.getElementById('glossary-bar').classList.add('hidden');
+    });
+
+    document.getElementById('btn-next-mission').addEventListener('click', () => {
+      SoundFX.step();
+      if (State.mission < 4) loadMission(State.mission + 1, true);
+      else loadMission(1, true);
+    });
+
+    document.getElementById('btn-replay-mission').addEventListener('click', () => {
+      SoundFX.step();
+      loadMission(State.mission, true);
+    });
+
+    // Delegate tap-glossary chips anywhere on page
+    document.body.addEventListener('click', (e) => {
+      const chip = e.target.closest('.term-chip');
+      if (chip && chip.dataset.term) {
+        openGlossary(chip.dataset.term);
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      renderShell();
+      resizeCanvas();
+    });
+  </script>
+</body>
+</html>
