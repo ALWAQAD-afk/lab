@@ -20,6 +20,7 @@ lab/
 ├── graph-signal-dfs-bfs/ ← Graph Signal — مختبر DFS وBFS التفاعلي (5 مهمات)
 ├── amrad-alasr/        ← أمراض العصر — درس تفاعلي شامل في الثقافة الصحية
 ├── linear-regression-lab/ ← مختبر الانحدار الخطي — Linear Regression Lab (4 مهمات)
+├── hrm-ch11-lab/       ← مختبر إدارة الموارد البشرية — HRM Ch.11 Lab (4 مهمات)
 └── شروح الألفية/       ← شروح تفاعلية على ألفية ابن مالك
     ├── ibn-aqil-af-al-muqaraba/    ← شرح ابن عقيل · باب أفعال المقاربة
     └── ibn-aqil-inna-wa-akhawatuha/ ← شرح ابن عقيل · باب (إنّ) وأخواتها

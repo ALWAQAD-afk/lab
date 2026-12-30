@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مختبر إدارة الموارد البشرية | HRM Ch.11 Game Lab</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0b1120;
+      --bg-panel: #111c33;
+      --bg-elevated: #182744;
+      --border-subtle: rgba(148, 163, 184, 0.22);
+      --accent-cyan: #22d3ee;
+      --accent-teal: #14b8a6;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(20, 184, 166, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 90%, rgba(34, 211, 238, 0.09), transparent 40%);
+      color: var(--text-main);
+      font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .touch-btn {
+      min-height: 44px;
+      min-width: 44px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .touch-btn:active {
+      transform: scale(0.97);
+    }
+
+    .term-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px dashed rgba(34, 211, 238, 0.5);
+      color: #67e8f9;
+      font-weight: 600;
+      font-size: 0.92em;
+      cursor: pointer;
+      vertical-align: baseline;
+      line-height: 1.5;
+    }
+
+    .term-chip:hover,
+    .term-chip:focus-visible {
+      background: rgba(34, 211, 238, 0.24);
+      border-style: solid;
+      outline: none;
+    }
+
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 52vh, 470px);
+      background: #080d1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(2, 6, 23, 0.8);
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+    }
+
+    .panel-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+    }
+
+    .mission-tab {
+      min-height: 44px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(24, 39, 68, 0.55);
+      color: var(--text-muted);
+    }
+
+    .mission-tab.active {
+      background: rgba(20, 184, 166, 0.18);
+      border-color: var(--accent-teal);
+      color: #f8fafc;
+      box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.35);
+    }
+
+    .mission-tab.done {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { border-color: rgba(245, 158, 11, 0.45); }
+      50% { border-color: rgba(245, 158, 11, 0.95); }
+    }
+
+    .hint-pulse {
+      animation: pulseBorder 1.4s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500/30">
+  <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 sm:py-5 flex flex-col gap-3">
+
+    <!-- Top Header: Mobile-first stacked layout -->
+    <header class="panel-card p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="mono text-xs font-bold px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-400/30">CH 11 · HRM LAB</span>
+            <span id="courseBadge" class="text-xs text-slate-400">Robbins &amp; Coulter (16e)</span>
+          </div>
+          <h1 id="appTitle" class="text-lg sm:text-xl font-bold tracking-tight text-slate-50">
+            مختبر إدارة الموارد البشرية التفاعلي
+          </h1>
+        </div>
+
+        <!-- Mode Toggle, Audio & Reset -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="langToggleBtn" type="button" class="touch-btn flex-1 sm:flex-none px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+            <span id="langToggleLabel">وضع الامتحان (English)</span>
+          </button>
+          <button id="muteBtn" type="button" aria-label="Toggle Sound" class="touch-btn px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600/50 text-slate-200 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+            <svg id="soundOnIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            <svg id="soundOffIcon" class="w-4 h-4 hidden text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+            <span id="muteLabel">الصوت</span>
+          </button>
+          <button id="resetMissionBtn" type="button" class="touch-btn px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600/50 text-slate-200 text-xs sm:text-sm font-semibold">
+            <span id="resetLabel">إعادة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mission Selector Bar -->
+      <nav id="missionTabs" class="grid grid-cols-2 lg:grid-cols-4 gap-2" aria-label="Missions"></nav>
+
+      <!-- Mission Brief + Counters (Stacked vertically on mobile) -->
+      <div class="flex flex-col gap-2 pt-2 border-t border-slate-700/60">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="missionTag" class="mono text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">M1</span>
+            <h2 id="missionTitle" class="text-base sm:text-lg font-bold text-white"></h2>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/70 text-xs flex items-center gap-1.5">
+              <span id="scoreTitle" class="text-slate-400">الدقة</span>
+              <span id="scoreVal" class="mono font-bold text-emerald-400">100%</span>
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/70 text-xs flex items-center gap-1.5">
+              <span id="progressTitle" class="text-slate-400">التقدم</span>
+              <span id="progressVal" class="mono font-bold text-cyan-300">0/8</span>
+            </div>
+            <button id="hintBtn" type="button" class="touch-btn px-3 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold">
+              <span id="hintLabel">تلميح</span>
+            </button>
+          </div>
+        </div>
+        <p id="missionGoal" class="text-sm text-slate-300 leading-relaxed"></p>
+      </div>
+    </header>
+
+    <!-- Tap-to-Inspect Glossary Bar (Hidden until a paired term is tapped) -->
+    <div id="glossaryBar" class="hidden panel-card px-3.5 py-2.5 border-cyan-400/50 bg-cyan-950/40 flex items-start justify-between gap-3">
+      <div class="text-xs sm:text-sm leading-relaxed">
+        <span id="glossaryTermTitle" class="font-bold text-cyan-300"></span>
+        <span class="text-slate-400 mx-1.5">—</span>
+        <span id="glossaryTermDef" class="text-slate-100"></span>
+      </div>
+      <button id="closeGlossaryBtn" type="button" class="touch-btn px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs font-bold shrink-0">✕</button>
+    </div>
+
+    <!-- Rule Feedback / Violation Banner -->
+    <div id="feedbackBanner" class="hidden rounded-xl px-3.5 py-2.5 border text-xs sm:text-sm font-medium leading-relaxed"></div>
+
+    <!-- Main Workspace: Canvas + Controls + Live State -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+      <!-- Left/Top: Interactive Canvas + Action Console -->
+      <section class="lg:col-span-8 flex flex-col gap-3">
+        <div class="canvas-shell">
+          <canvas id="gameCanvas"></canvas>
+
+          <!-- Overlay for Mission Victory / Next Mission -->
+          <div id="missionOverlay" class="hidden absolute inset-0 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-4 z-20">
+            <div class="panel-card max-w-md w-full p-5 flex flex-col gap-3 border-emerald-400/50 text-center">
+              <div class="mx-auto w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 mono font-bold text-xl">✓</div>
+              <h3 id="overlayTitle" class="text-lg font-bold text-white"></h3>
+              <p id="overlayBody" class="text-sm text-slate-300 leading-relaxed"></p>
+              <div id="overlayStats" class="grid grid-cols-2 gap-2 text-xs"></div>
+              <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                <button id="overlayNextBtn" type="button" class="touch-btn flex-1 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm"></button>
+                <button id="overlayReplayBtn" type="button" class="touch-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 font-semibold text-sm"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Deck (1-tap controls synced with Canvas) -->
+        <div class="panel-card p-3 sm:p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 id="controlsHeading" class="text-xs sm:text-sm font-bold uppercase tracking-wide text-cyan-300"></h3>
+            <span id="cueBadge" class="text-xs text-slate-400"></span>
+          </div>
+          <div id="actionDeck" class="flex flex-col gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- Right/Bottom: Live Technical State Panel -->
+      <aside class="lg:col-span-4 panel-card p-3 sm:p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
+          <h3 id="statePanelTitle" class="text-xs sm:text-sm font-bold text-teal-300"></h3>
+          <span id="stateBadge" class="mono text-xs px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700">LIVE</span>
+        </div>
+        <div id="liveStateBody" class="flex flex-col gap-2.5 text-xs sm:text-sm"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. GLOSSARY & BILINGUAL CONTENT (Grounded strictly in Ch.11 Slides 1–25)
+      // =========================================================================
+      const GLOSSARY = {
+        hrm: {
+          ar: 'إدارة الموارد البشرية (HRM)',
+          en: 'Human Resource Management (HRM)',
+          def_ar: 'مصدر مهم للميزة التنافسية وجزء أساسي من استراتيجيات المنظمة؛ وتؤثر معاملة الموظفين مباشرة في الأداء.',
+          def_en: 'A significant source of competitive advantage and an important part of organizational strategies; how people are treated directly impacts performance.'
+        },
+        hrp: {
+          ar: 'تخطيط الموارد البشرية (HR Planning)',
+          en: 'Human Resource Planning',
+          def_ar: 'ضمان امتلاك المنظمة للعدد والنوع المناسبين من الأشخاص الأكفاء في الأماكن والأوقات المناسبة (تقييم حالي + تلبية الاحتياجات المستقبلية).',
+          def_en: 'Ensuring the organization has the right number and kinds of capable people in the right places and at the right times.'
+        },
+        recruitment: {
+          ar: 'الاستقطاب (Recruitment)',
+          en: 'Recruitment',
+          def_ar: 'تحديد مواقع المتقدمين الأكفاء والتعرف إليهم وجذبهم للتقدم للوظائف.',
+          def_en: 'Locating, identifying, and attracting capable applicants.'
+        },
+        decruitment: {
+          ar: 'تقليص القوى العاملة (Decruitment)',
+          en: 'Decruitment',
+          def_ar: 'تقليص حجم القوى العاملة في المنظمة عند وجود فائض؛ ويتفرع مباشرة من تخطيط الموارد البشرية.',
+          def_en: "Reducing an organization's workforce; branches directly from Human Resource Planning."
+        },
+        selection: {
+          ar: 'الاختيار (Selection)',
+          en: 'Selection',
+          def_ar: 'فرز المتقدمين للوظائف لضمان توظيف المرشحين الأنسب والتنبؤ بمن سينجح منهم.',
+          def_en: 'Screening job applicants to ensure the most appropriate candidates are hired and predicting who will succeed.'
+        },
+        job_analysis: {
+          ar: 'تحليل الوظائف (Job Analysis)',
+          en: 'Job Analysis',
+          def_ar: 'تقييم يحدد الوظائف والسلوكيات اللازمة لأدائها.',
+          def_en: 'An assessment that defines jobs and the behaviors necessary to perform them.'
+        },
+        job_desc: {
+          ar: 'الوصف الوظيفي (Job Description)',
+          en: 'Job Description (Position Description)',
+          def_ar: 'بيان مكتوب يصف الوظيفة ومهامها ومسؤولياتها.',
+          def_en: 'A written statement that describes a job.'
+        },
+        job_spec: {
+          ar: 'المواصفات الوظيفية (Job Specifications)',
+          en: 'Job Specifications',
+          def_ar: 'بيان مكتوب للحد الأدنى من المؤهلات التي يجب أن يمتلكها الشخص لأداء الوظيفة بنجاح.',
+          def_en: 'A written statement of the minimum qualifications a person must possess to perform a given job successfully.'
+        },
+        labor_union: {
+          ar: 'النقابة العمالية (Labor Union)',
+          en: 'Labor Union',
+          def_ar: 'منظمة تمثل العمال وتسعى لحماية مصالحهم عبر المفاوضة الجماعية (بلغت ذروتها ~35% في منتصف الخمسينيات، وحالياً ~11% مع ارتفاع طلبات الانتخاب بنسبة 53% عام 2022).',
+          def_en: 'An organization that represents workers and seeks to protect their interests through collective bargaining (peaked ~35% mid-1950s, currently ~11%, +53% NLRB election petitions in 2022).'
+        },
+        work_sample: {
+          ar: 'اختبار عينة العمل (Work Sample Test)',
+          en: 'Work Sample Test',
+          def_ar: 'محاكاة عملية لجزء من العمل الروتيني للوظيفة أو كله؛ وهو من أكثر الأدوات موثوقية وصدقاً للتنبؤ بالأداء المستقبلي.',
+          def_en: 'Hands-on simulations of part or all of the routine work; one of the most reliable and valid tools for predicting future performance.'
+        },
+        assessment_center: {
+          ar: 'مركز التقييم (Assessment Center)',
+          en: 'Assessment Center',
+          def_ar: 'محاكاة أكثر تفصيلاً تُصمم وتُدار لتحديد الإمكانات الإدارية للمرشحين.',
+          def_en: 'More elaborate simulations designed and administered to determine managerial potential.'
+        },
+        rjp: {
+          ar: 'المعاينة الواقعية للوظيفة (RJP)',
+          en: 'Realistic Job Preview (RJP)',
+          def_ar: 'عرض متوازن يقدم معلومات إيجابية وسلبية عن الوظيفة والشركة، مما يرفع الرضا الوظيفي ويخفض معدل الدوران.',
+          def_en: 'A preview providing both positive and negative information about the job and company, increasing job satisfaction and reducing turnover.'
+        },
+        accept_error: {
+          ar: 'خطأ القبول (Accept Error)',
+          en: 'Accept Error',
+          def_ar: 'قبول متقدم وتوظيفه ثم يثبت لاحقاً أنه غير ناجح في الأداء، مما يرفع المخاطر والمسؤولية ويخفض الأداء.',
+          def_en: 'Accepting an applicant who later performs unsuccessfully on the job.'
+        },
+        reject_error: {
+          ar: 'خطأ الرفض (Reject Error)',
+          en: 'Reject Error',
+          def_ar: 'رفض متقدم كان سيحقق أداءً ناجحاً لو جرى توظيفه.',
+          def_en: 'Rejecting an applicant who would have performed successfully on the job.'
+        },
+        orientation: {
+          ar: 'التوجيه (Orientation)',
+          en: 'Orientation',
+          def_ar: 'تعريف الموظف الجديد بوظيفته والمنظمة؛ وينقسم إلى توجيه وحدة العمل وتوجيه المنظمة.',
+          def_en: 'Introducing a new employee to his or her job and the organization (Work Unit vs. Organization Orientation).'
+        },
+        training_dev: {
+          ar: 'التدريب والتطوير (Training vs. Development)',
+          en: 'Training vs. Employee Development',
+          def_ar: 'التدريب يركز على مهارات الوظيفة الحالية، بينما يركز تطوير الموظفين على إعدادهم لأدوار مستقبلية داخل الشركة.',
+          def_en: 'Training develops skills for your current job; employee development prepares you for future roles within the company.'
+        },
+        epm: {
+          ar: 'المراقبة الإلكترونية للأداء (EPM)',
+          en: 'Electronic Performance Monitoring',
+          def_ar: 'استخدام أدوات إلكترونية لجمع وتخزين وتحليل وتقارير الأداء الفردي أو الجماعي لحظياً (مثل متوسط مدة المكالمة وعدد المكالمات ووقت الاستراحات في مراكز الاتصال).',
+          def_en: 'Using electronic instruments to collect, store, analyze, and report individual or group performance (e.g., avg handling time, calls handled, break time in call centers).'
+        },
+        skill_pay: {
+          ar: 'الأجر المبني على المهارة (Skill-Based Pay)',
+          en: 'Skill-Based Pay',
+          def_ar: 'نظام أجور يكافئ الموظفين على المهارات الوظيفية التي يستطيعون إثباتها.',
+          def_en: 'A pay system that rewards employees for the job skills they can demonstrate.'
+        },
+        variable_pay: {
+          ar: 'الأجر المتغير (Variable Pay)',
+          en: 'Variable Pay',
+          def_ar: 'نظام أجور يرتبط فيه تعويض الفرد بمستوى أدائه الفعلي.',
+          def_en: "A pay system in which an individual's compensation is contingent on performance."
+        }
+      };
+
+      function termBtn(key) {
+        const g = GLOSSARY[key];
+        if (!g) return '';
+        const label = state.lang === 'ar' ? g.ar : g.en;
+        return `<button type="button" class="term-chip" data-term="${key}">${label}</button>`;
+      }
+
+      // =========================================================================
+      // 2. WEB AUDIO SYNTHESIZER (Zero external audio files)
+      // =========================================================================
+      const audio = {
+        ctx: null,
+        muted: false,
+        ensure() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          return this.ctx;
+        },
+        play(type) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          if (type === 'ok') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          } else if (type === 'err') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(135, now + 0.18);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.start(now);
+            osc.stop(now + 0.21);
+          } else if (type === 'step') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(540, now + 0.08);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else if (type === 'win') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = 'triangle';
+              o.connect(g);
+              g.connect(ctx.destination);
+              const t = now + i * 0.09;
+              o.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.1, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              o.start(t);
+              o.stop(t + 0.24);
+            });
+          }
+        }
+      };
+
+      // =========================================================================
+      // 3. DETERMINISTIC RULE ENGINES FOR 4 MISSIONS
+      // =========================================================================
+
+      // --- MISSION 1: Exhibit 11-1 HRM Process Pipeline + External Environment ---
+      const M1_SLOTS = [
+        { id: 'hrp', phase: 1, x: 0.16, y: 0.27, ar: 'تخطيط الموارد', en: 'HR Planning', full_ar: 'تخطيط الموارد البشرية (HR Planning)', full_en: 'Human Resource Planning' },
+        { id: 'rec', phase: 1, x: 0.44, y: 0.27, ar: 'الاستقطاب', en: 'Recruitment', full_ar: 'الاستقطاب (Recruitment)', full_en: 'Recruitment' },
+        { id: 'sel', phase: 1, x: 0.72, y: 0.27, ar: 'الاختيار', en: 'Selection', full_ar: 'الاختيار (Selection)', full_en: 'Selection' },
+        { id: 'dec', phase: 1, x: 0.30, y: 0.46, ar: 'التقليص', en: 'Decruitment', full_ar: 'تقليص القوى العاملة (Decruitment)', full_en: 'Decruitment' },
+        { id: 'ori', phase: 2, x: 0.24, y: 0.64, ar: 'التوجيه', en: 'Orientation', full_ar: 'التوجيه (Orientation)', full_en: 'Orientation' },
+        { id: 'trn', phase: 2, x: 0.56, y: 0.64, ar: 'التدريب', en: 'Training', full_ar: 'التدريب (Training)', full_en: 'Training' },
+        { id: 'pm',  phase: 3, x: 0.18, y: 0.83, ar: 'إدارة الأداء', en: 'Performance Mgmt', full_ar: 'إدارة الأداء (Performance Management)', full_en: 'Performance Management' },
+        { id: 'cb',  phase: 3, x: 0.47, y: 0.83, ar: 'التعويضات', en: 'Comp & Benefits', full_ar: 'التعويضات والمزايا (Compensation & Benefits)', full_en: 'Compensation & Benefits' },
+        { id: 'cd',  phase: 3, x: 0.76, y: 0.83, ar: 'المسار الوظيفي', en: 'Career Dev', full_ar: 'تطوير المسار (Career Development)', full_en: 'Career Development' }
+      ];
+
+      const M1_SHOCKS = [
+        {
+          id: 'economy',
+          prompt_ar: 'صدمة بيئية: سوق عمل شحيح بعد جائحة COVID-19 يصعّب جذب الأكفاء.',
+          prompt_en: 'External Shock: Tight labor market (post-COVID-19) makes hiring harder.',
+          correct: 'economy',
+          options: [
+            { id: 'economy', ar: 'تعديل الأجور والمزايا حسب الدورة الاقتصادية', en: 'Adjust wages & benefits to business cycle' },
+            { id: 'union', ar: 'بدء مفاوضة جماعية مع النقابة العمالية', en: 'Launch collective bargaining with labor union' },
+            { id: 'culture', ar: 'تجاهل السوق وتجميد المزايا', en: 'Ignore labor market & freeze benefits' }
+          ],
+          err_ar: 'مخالفة بيئية: في سوق العمل الشحيح (The Economy)، يجب على مختصي الموارد البشرية تعديل الأجور والمزايا وفق الدورة الاقتصادية.',
+          err_en: 'External Rule Violation: Under tight labor market conditions (Economy), HRM must adjust wages and benefits depending on the business cycle.'
+        },
+        {
+          id: 'culture',
+          prompt_ar: 'تحول اجتماعي: تصاعد تركيز المجتمع على رفاهية الموظفين (Well-being).',
+          prompt_en: 'Social Trend: Growing societal focus on employee well-being.',
+          correct: 'wellness',
+          options: [
+            { id: 'wellness', ar: 'إطلاق برامج العافية والرفاهية (Wellness Programs)', en: 'Launch employee Wellness Programs' },
+            { id: 'laws', ar: 'مخالفة قوانين العمل المحلية لتقليل الكلفة', en: 'Bypass country labor laws to cut costs' },
+            { id: 'dec', ar: 'تقليص القوى العاملة فوراً', en: 'Trigger immediate Decruitment' }
+          ],
+          err_ar: 'مخالفة اجتماعية: التوجه الثقافي نحو رفاهية الموظفين يدفعهم لطلب برامج العافية (Wellness Programs)، كما أن مخالفة القوانين مكلفة جداً.',
+          err_en: 'Social/Cultural Violation: The cultural trend toward employee well-being drives demand for wellness programs—and ignoring labor laws is costly.'
+        }
+      ];
+
+      // --- MISSION 2: HR Planning, Assessment & Hiring Tech Bus ---
+      const M2_PACKETS = [
+        {
+          id: 'p1',
+          text_ar: 'تقييم يحدد الوظائف والسلوكيات الضرورية لأدائها.',
+          text_en: 'An assessment that defines jobs and the behaviors necessary to perform them.',
+          target: 'job_analysis',
+          err_ar: 'هذا ليس وصفاً أو مواصفة بعد؛ بل هو الخطوة التأسيسية: تحليل الوظائف (Job Analysis) الذي يحدد الوظائف والسلوكيات المطلوبة.',
+          err_en: 'Rule Violation: Defining jobs and necessary behaviors is Job Analysis—the assessment performed before writing descriptions or specs.'
+        },
+        {
+          id: 'p2',
+          text_ar: 'بيان مكتوب يصف مهام الوظيفة ومسؤولياتها اليومية.',
+          text_en: 'A written statement that describes a job (Position Description).',
+          target: 'job_desc',
+          err_ar: 'انتبه للفرق: البيان الذي يصف الوظيفة نفسها هو الوصف الوظيفي (Job Description)، لا مؤهلات الشخص.',
+          err_en: 'Rule Violation: A written statement describing the job itself is a Job Description (Position Description), not Job Specifications.'
+        },
+        {
+          id: 'p3',
+          text_ar: 'بيان مكتوب يحدد الحد الأدنى من المؤهلات اللازمة لأداء الوظيفة بنجاح.',
+          text_en: 'Written statement of minimum qualifications a person must possess to perform a job successfully.',
+          target: 'job_spec',
+          err_ar: 'الحد الأدنى من مؤهلات الشخص يندرج تحت المواصفات الوظيفية (Job Specifications) وليس الوصف الوظيفي.',
+          err_en: 'Rule Violation: Minimum qualifications required of the person belong in Job Specifications, not Job Description.'
+        },
+        {
+          id: 'p4',
+          text_ar: 'لدى الشركة فائض 15 موظفاً بعد تحديث خطوط الإنتاج ويجب خفض العدد.',
+          text_en: 'The organization has a surplus of 15 staff and must reduce its workforce.',
+          target: 'decruitment',
+          err_ar: 'عند وجود فائض وتقليص للقوى العاملة نستخدم التقليص (Decruitment) لا الاستقطاب.',
+          err_en: 'Rule Violation: Reducing an organization’s workforce is Decruitment, not Recruitment.'
+        },
+        {
+          id: 'p5',
+          text_ar: 'وصلت 1,200 سيرة ذاتية ونحتاج فرزها بسرعة للبحث عن مهارات متخصصة دقيقة.',
+          text_en: '1,200 résumés arrived; we must screen high volume & search for a niche skill set.',
+          target: 'ai_tech',
+          err_ar: 'لفرز حجم ضخم من السير الذاتية والبحث عن مهارات متخصصة (Niche Skill Set) نستخدم الذكاء الاصطناعي (AI).',
+          err_en: 'Rule Violation: Screening a large volume of résumés or searching for a niche skill set is the primary role of Artificial Intelligence (AI) in hiring.'
+        },
+        {
+          id: 'p6',
+          text_ar: 'نريد جذب مرشحين جدد عبر حملات تسويق رقمي على المنصات المهنية والاجتماعية.',
+          text_en: 'Attract candidates by hiring digital marketing experts to recruit online.',
+          target: 'social_media',
+          err_ar: 'الاستعانة بخبراء التسويق الرقمي لجذب المرشحين يندرج تحت التوظيف عبر وسائل التواصل الاجتماعي (Social Media).',
+          err_en: 'Rule Violation: Using digital marketing experts to attract candidates is Social Media recruiting.'
+        }
+      ];
+
+      // --- MISSION 3: Exhibit 11-5 Selection Matrix + Work Sample + RJP ---
+      const M3_CANDIDATES = [
+        {
+          id: 'c1',
+          code: 'CAND-01',
+          role_ar: 'فني تشغيل خطوط دقيقة',
+          role_en: 'Precision Operations Technician',
+          isManagerial: false,
+          workSampleScore: 92,
+          resumeClaim: 88,
+          actualSuccess: true,
+          needTool: 'work_sample',
+          note_ar: 'أداء عملي متميز في مهام الوظيفة الروتينية.',
+          note_en: 'Strong hands-on execution of routine job tasks.'
+        },
+        {
+          id: 'c2',
+          code: 'CAND-02',
+          role_ar: 'مدير عمليات إقليمي',
+          role_en: 'Regional Operations Manager',
+          isManagerial: true,
+          workSampleScore: 86,
+          resumeClaim: 90,
+          actualSuccess: true,
+          needTool: 'assessment_center',
+          note_ar: 'منصب قيادي يتطلب اختبار الإمكانات الإدارية.',
+          note_en: 'Leadership role requiring evaluation of managerial potential.'
+        },
+        {
+          id: 'c3',
+          code: 'CAND-03',
+          role_ar: 'محلل بيانات مالية',
+          role_en: 'Financial Data Analyst',
+          isManagerial: false,
+          workSampleScore: 34,
+          resumeClaim: 95,
+          actualSuccess: false,
+          needTool: 'work_sample',
+          note_ar: 'السيرة الذاتية مبهرة لكن الفحص العملي كشف فجوة حادة وعدم مطابقة.',
+          note_en: 'Polished résumé, but hands-on simulation revealed critical skill gaps.'
+        },
+        {
+          id: 'c4',
+          code: 'CAND-04',
+          role_ar: 'مشرف جودة إداري',
+          role_en: 'Quality Management Supervisor',
+          isManagerial: true,
+          workSampleScore: 29,
+          resumeClaim: 82,
+          actualSuccess: false,
+          needTool: 'assessment_center',
+          note_ar: 'أخفق في محاكاة اتخاذ القرار الإداري؛ توظيفه سيرفع المخاطر وضعف الأداء.',
+          note_en: 'Failed managerial simulation; hiring poses liability & lower performance risks.'
+        }
+      ];
+
+      // --- MISSION 4: Orientation, Training vs Dev, Feedback/EPM & Pay ---
+      const M4_CASES = [
+        {
+          id: 'm4_1',
+          subsys: 'orientation',
+          text_ar: 'موظف جديد يحتاج معرفة تاريخ الشركة، فلسفتها، أهدافها، وقواعدها وإجراءاتها العامة.',
+          text_en: "New hire needs to learn the company's goals, history, philosophy, procedures, and rules.",
+          options: [
+            { id: 'org_ori', ar: 'توجيه المنظمة (Organization Orientation)', en: 'Organization Orientation' },
+            { id: 'unit_ori', ar: 'توجيه وحدة العمل (Work Unit Orientation)', en: 'Work Unit Orientation' }
+          ],
+          correct: 'org_ori',
+          err_ar: 'توجيه وحدة العمل يخص هدف الوحدة والوظيفة المحددة فقط؛ أما تاريخ الشركة وقواعدها وفلسفتها فمن اختصاص توجيه المنظمة (Organization Orientation).',
+          err_en: "Rule Violation: Company goals, history, philosophy, procedures, and rules belong to Organization Orientation (not Work Unit Orientation)."
+        },
+        {
+          id: 'm4_2',
+          subsys: 'orientation',
+          text_ar: 'موظف جديد يحتاج فهم هدف وحدته التشغيلية ومهام وظيفته المحددة.',
+          text_en: 'New employee needs to get familiarized with the goal of the work unit and their specific job.',
+          options: [
+            { id: 'org_ori', ar: 'توجيه المنظمة (Organization Orientation)', en: 'Organization Orientation' },
+            { id: 'unit_ori', ar: 'توجيه وحدة العمل (Work Unit Orientation)', en: 'Work Unit Orientation' }
+          ],
+          correct: 'unit_ori',
+          err_ar: 'التعريف بهدف وحدة العمل والوظيفة المحددة هو توجيه وحدة العمل (Work Unit Orientation).',
+          err_en: 'Rule Violation: Familiarizing employees with the work unit goal and specific job is Work Unit Orientation.'
+        },
+        {
+          id: 'm4_3',
+          subsys: 'growth',
+          text_ar: 'مهندس متميز نُعدّه ليتولى منصب مدير قسم مستقبلاً داخل الشركة.',
+          text_en: 'Preparing a high-potential engineer for future leadership roles within the company.',
+          options: [
+            { id: 'training', ar: 'التدريب (Training)', en: 'Employee Training' },
+            { id: 'development', ar: 'تطوير الموظفين (Employee Development)', en: 'Employee Development' }
+          ],
+          correct: 'development',
+          err_ar: 'التدريب يبني مهارات الوظيفة الحالية فقط؛ أما الإعداد لأدوار مستقبلية فهو تطوير الموظفين (Employee Development).',
+          err_en: 'Rule Violation: Training focuses on current job skills; preparing for future roles within the company is Employee Development.'
+        },
+        {
+          id: 'm4_4',
+          subsys: 'feedback',
+          text_ar: 'تراجع أداء فريق خدمة العملاء هذا الشهر؛ التقييم السنوي بعد 7 أشهر.',
+          text_en: 'Team performance dipped this month; the annual review is still 7 months away.',
+          options: [
+            { id: 'immediate', ar: 'تغذية راجعة فورية وخطوات تحسين صغيرة', en: 'Immediate feedback & smaller steps' },
+            { id: 'annual', ar: 'الانتظار حتى المراجعة السنوية (Annual Review)', en: 'Wait for the Annual Review' }
+          ],
+          correct: 'immediate',
+          err_ar: 'أثبتت الشركات أن المراجعة السنوية ليست في الوقت المناسب؛ التغذية الراجعة الفورية والخطوات الصغيرة تحقق تحسناً أسرع.',
+          err_en: 'Rule Violation: The annual review process is not timely enough; immediate feedback and smaller steps lead more quickly to better performance.'
+        },
+        {
+          id: 'm4_5',
+          subsys: 'pay',
+          text_ar: 'نريد نظام أجر يكافئ الموظفين بناءً على المهارات الوظيفية التي يثبتون إتقانها.',
+          text_en: 'Design a pay system that rewards employees for the job skills they can demonstrate.',
+          options: [
+            { id: 'skill_pay', ar: 'الأجر المبني على المهارة (Skill-Based Pay)', en: 'Skill-Based Pay' },
+            { id: 'var_pay', ar: 'الأجر المتغير (Variable Pay)', en: 'Variable Pay' }
+          ],
+          correct: 'skill_pay',
+          err_ar: 'مكافأة المهارات التي يثبتها الموظف هي الأجر المبني على المهارة (Skill-Based Pay)، بينما الأجر المتغير يرتبط بنتائج الأداء.',
+          err_en: 'Rule Violation: Rewarding demonstrated job skills is Skill-Based Pay; Variable Pay ties compensation to performance.'
+        },
+        {
+          id: 'm4_6',
+          subsys: 'pay',
+          text_ar: 'نريد ربط تعويض المندوب مباشرة بمستوى أدائه الفعلي المحقق.',
+          text_en: "Make an individual's compensation directly contingent on their performance.",
+          options: [
+            { id: 'skill_pay', ar: 'الأجر المبني على المهارة (Skill-Based Pay)', en: 'Skill-Based Pay' },
+            { id: 'var_pay', ar: 'الأجر المتغير (Variable Pay)', en: 'Variable Pay' }
+          ],
+          correct: 'var_pay',
+          err_ar: 'عندما يرتبط التعويض بمستوى الأداء نستخدم الأجر المتغير (Variable Pay).',
+          err_en: 'Rule Violation: Compensation contingent on performance is Variable Pay.'
+        }
+      ];
+
+      // =========================================================================
+      // 4. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        lang: 'ar',
+        missionIdx: 0,
+        completed: [false, false, false, false],
+        hintActive: false,
+        pulseTime: 0,
+        feedback: null, // { type: 'ok' | 'err' | 'info', html: '' }
+
+        // Mission 1 state
+        m1: {
+          placed: [], // array of slot ids placed in order
+          shockIdx: 0,
+          shocksDone: 0,
+          selectedBlock: null,
+          attempts: 0,
+          errors: 0
+        },
+        // Mission 2 state
+        m2: {
+          idx: 0,
+          routed: [],
+          attempts: 0,
+          errors: 0,
+          headcount: 100
+        },
+        // Mission 3 state
+        m3: {
+          idx: 0,
+          toolUsed: null, // 'work_sample' | 'assessment_center'
+          rjpMode: null,  // 'rjp' | 'inflated'
+          history: [],    // { code, decision, actual, outcome, rjpUsed }
+          turnover: 12,
+          attempts: 0,
+          errors: 0
+        },
+        // Mission 4 state
+        m4: {
+          idx: 0,
+          resolved: [],
+          retention: 62,
+          performance: 65,
+          epmCalls: 42,
+          epmAvgSec: 215,
+          epmBreakMin: 18,
+          attempts: 0,
+          errors: 0
+        }
+      };
+
+      const MISSIONS_META = [
+        {
+          id: 'M1',
+          tab_ar: '1. خط أنابيب HRM',
+          tab_en: '1. HRM Pipeline',
+          title_ar: 'بناء خط أنابيب الموارد البشرية (Exhibit 11-1)',
+          title_en: 'Build the HRM Process Pipeline (Exhibit 11-1)',
+          goal_ar: () => `اربط أنشطة ${termBtn('hrm')} الثمانية بالترتيب الصحيح عبر المراحل الثلاث (مع تفريع ${termBtn('decruitment')} من ${termBtn('hrp')})، ثم عالج صدمتَين من البيئة الخارجية.`,
+          goal_en: () => `Route all 8 ${termBtn('hrm')} activities in exact Exhibit 11-1 order (including branching ${termBtn('decruitment')} from ${termBtn('hrp')}), then stabilize 2 External Environment shocks.`
+        },
+        {
+          id: 'M2',
+          tab_ar: '2. التخطيط والاستقطاب',
+          tab_en: '2. Plan & Recruit',
+          title_ar: 'بوابة التخطيط وتقنيات التوظيف (Steps 1–2)',
+          title_en: 'HR Planning & Hiring Tech Router (Steps 1–2)',
+          goal_ar: () => `وجّه كل إشارة واردة إلى وحدتها الصحيحة: ${termBtn('job_analysis')}، ${termBtn('job_desc')}، ${termBtn('job_spec')}، ${termBtn('decruitment')}، أو تقنيات التوظيف (الذكاء الاصطناعي ووسائل التواصل).`,
+          goal_en: () => `Route each incoming HR signal to the exact terminal: ${termBtn('job_analysis')}, ${termBtn('job_desc')}, ${termBtn('job_spec')}, ${termBtn('decruitment')}, AI Screening, or Social Media.`
+        },
+        {
+          id: 'M3',
+          tab_ar: '3. مصفوفة الاختيار',
+          tab_en: '3. Selection Matrix',
+          title_ar: 'مصفوفة قرارات الاختيار والمعاينة الواقعية (Exhibit 11-5)',
+          title_en: 'Selection Decision Matrix & RJP Lab (Exhibit 11-5)',
+          goal_ar: () => `افحص كل مرشح بالأداة الأنسب (${termBtn('work_sample')} أو ${termBtn('assessment_center')})، واضبط ${termBtn('rjp')}، ثم قرر القبول أو الرفض لتفادي ${termBtn('accept_error')} و${termBtn('reject_error')}.`,
+          goal_en: () => `Screen each candidate with the right tool (${termBtn('work_sample')} or ${termBtn('assessment_center')}), set ${termBtn('rjp')}, and Accept or Reject to avoid ${termBtn('accept_error')} and ${termBtn('reject_error')}.`
+        },
+        {
+          id: 'M4',
+          tab_ar: '4. التطوير والاحتفاظ',
+          tab_en: '4. Develop & Retain',
+          title_ar: 'محرك التوجيه والتطوير والاحتفاظ (Steps 4–7)',
+          title_en: 'Orientation, Talent & Retention Engine (Steps 4–7)',
+          goal_ar: () => `اضبط مفاتيح ${termBtn('orientation')} و${termBtn('training_dev')} والتغذية الراجعة و${termBtn('epm')} وأنظمة الأجور (${termBtn('skill_pay')} مقابل ${termBtn('variable_pay')}) لرفع الأداء والاحتفاظ بالكفاءات.`,
+          goal_en: () => `Configure ${termBtn('orientation')}, ${termBtn('training_dev')}, Performance Feedback, ${termBtn('epm')}, and pay systems (${termBtn('skill_pay')} vs ${termBtn('variable_pay')}) to maximize retention.`
+        }
+      ];
+
+      // =========================================================================
+      // 5. DOM REFERENCES & HELPERS
+      // =========================================================================
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const els = {
+        appTitle: document.getElementById('appTitle'),
+        langToggleBtn: document.getElementById('langToggleBtn'),
+        langToggleLabel: document.getElementById('langToggleLabel'),
+        muteBtn: document.getElementById('muteBtn'),
+        muteLabel: document.getElementById('muteLabel'),
+        soundOnIcon: document.getElementById('soundOnIcon'),
+        soundOffIcon: document.getElementById('soundOffIcon'),
+        resetMissionBtn: document.getElementById('resetMissionBtn'),
+        resetLabel: document.getElementById('resetLabel'),
+        missionTabs: document.getElementById('missionTabs'),
+        missionTag: document.getElementById('missionTag'),
+        missionTitle: document.getElementById('missionTitle'),
+        missionGoal: document.getElementById('missionGoal'),
+        scoreTitle: document.getElementById('scoreTitle'),
+        scoreVal: document.getElementById('scoreVal'),
+        progressTitle: document.getElementById('progressTitle'),
+        progressVal: document.getElementById('progressVal'),
+        hintBtn: document.getElementById('hintBtn'),
+        hintLabel: document.getElementById('hintLabel'),
+        glossaryBar: document.getElementById('glossaryBar'),
+        glossaryTermTitle: document.getElementById('glossaryTermTitle'),
+        glossaryTermDef: document.getElementById('glossaryTermDef'),
+        closeGlossaryBtn: document.getElementById('closeGlossaryBtn'),
+        feedbackBanner: document.getElementById('feedbackBanner'),
+        controlsHeading: document.getElementById('controlsHeading'),
+        cueBadge: document.getElementById('cueBadge'),
+        actionDeck: document.getElementById('actionDeck'),
+        statePanelTitle: document.getElementById('statePanelTitle'),
+        liveStateBody: document.getElementById('liveStateBody'),
+        missionOverlay: document.getElementById('missionOverlay'),
+        overlayTitle: document.getElementById('overlayTitle'),
+        overlayBody: document.getElementById('overlayBody'),
+        overlayStats: document.getElementById('overlayStats'),
+        overlayNextBtn: document.getElementById('overlayNextBtn'),
+        overlayReplayBtn: document.getElementById('overlayReplayBtn')
+      };
+
+      function showFeedback(type, text) {
+        state.feedback = { type, text };
+        els.feedbackBanner.classList.remove('hidden', 'bg-emerald-950/60', 'border-emerald-400/50', 'text-emerald-200', 'bg-rose-950/60', 'border-rose-400/50', 'text-rose-200', 'bg-amber-950/60', 'border-amber-400/50', 'text-amber-200');
+        if (type === 'ok') {
+          els.feedbackBanner.classList.add('bg-emerald-950/60', 'border-emerald-400/50', 'text-emerald-200');
+        } else if (type === 'err') {
+          els.feedbackBanner.classList.add('bg-rose-950/60', 'border-rose-400/50', 'text-rose-200');
+        } else {
+          els.feedbackBanner.classList.add('bg-amber-950/60', 'border-amber-400/50', 'text-amber-200');
+        }
+        els.feedbackBanner.textContent = text;
+      }
+
+      function clearFeedback() {
+        state.feedback = null;
+        els.feedbackBanner.classList.add('hidden');
+      }
+
+      function openGlossary(key) {
+        const g = GLOSSARY[key];
+        if (!g) return;
+        audio.play('step');
+        els.glossaryTermTitle.textContent = state.lang === 'ar' ? g.ar : g.en;
+        els.glossaryTermDef.textContent = state.lang === 'ar' ? g.def_ar : g.def_en;
+        els.glossaryBar.classList.remove('hidden');
+      }
+
+      function calcAccuracy(attempts, errors) {
+        if (attempts === 0) return 100;
+        return Math.max(0, Math.round(((attempts - errors) / attempts) * 100));
+      }
+
+      function resetMission(idx) {
+        state.hintActive = false;
+        clearFeedback();
+        els.missionOverlay.classList.add('hidden');
+        if (idx === 0) {
+          state.m1 = { placed: [], shockIdx: 0, shocksDone: 0, selectedBlock: null, attempts: 0, errors: 0 };
+        } else if (idx === 1) {
+          state.m2 = { idx: 0, routed: [], attempts: 0, errors: 0, headcount: 100 };
+        } else if (idx === 2) {
+          state.m3 = { idx: 0, toolUsed: null, rjpMode: null, history: [], turnover: 12, attempts: 0, errors: 0 };
+        } else if (idx === 3) {
+          state.m4 = { idx: 0, resolved: [], retention: 62, performance: 65, epmCalls: 42, epmAvgSec: 215, epmBreakMin: 18, attempts: 0, errors: 0 };
+        }
+        renderAll();
+      }
+
+      function showWinOverlay(titleAr, titleEn, bodyAr, bodyEn, accuracy, metricLabelAr, metricLabelEn, metricVal) {
+        state.completed[state.missionIdx] = true;
+        audio.play('win');
+        const isAr = state.lang === 'ar';
+        els.overlayTitle.textContent = isAr ? titleAr : titleEn;
+        els.overlayBody.textContent = isAr ? bodyAr : bodyEn;
+        els.overlayStats.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/70">
+            <div class="text-slate-400">${isAr ? 'الدقة' : 'Accuracy'}</div>
+            <div class="mono text-base font-bold text-emerald-400">${accuracy}%</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/70">
+            <div class="text-slate-400">${isAr ? metricLabelAr : metricLabelEn}</div>
+            <div class="mono text-base font-bold text-cyan-300">${metricVal}</div>
+          </div>
+        `;
+        const hasNext = state.missionIdx < MISSIONS_META.length - 1;
+        els.overlayNextBtn.textContent = hasNext
+          ? (isAr ? 'المهمة التالية →' : 'Next Mission →')
+          : (isAr ? 'العودة للمهمة 1' : 'Back to Mission 1');
+        els.overlayReplayBtn.textContent = isAr ? 'إعادة اللعب' : 'Replay';
+        els.missionOverlay.classList.remove('hidden');
+        renderTabs();
+      }
+
+      // =========================================================================
+      // 6. MISSION LOGIC HANDLERS
+      // =========================================================================
+
+      // --- Mission 1: Strict Exhibit 11-1 dependency validator ---
+      function getM1NextExpectedSlot() {
+        const order = ['hrp', 'rec', 'dec', 'sel', 'ori', 'trn', 'pm', 'cb', 'cd'];
+        for (const id of order) {
+          if (!state.m1.placed.includes(id)) return id;
+        }
+        return null;
+      }
+
+      function handleM1Place(blockId) {
+        const m1 = state.m1;
+        if (m1.placed.length >= M1_SLOTS.length) return;
+        const expected = getM1NextExpectedSlot();
+        m1.attempts++;
+
+        // Allow Recruitment or Decruitment right after HR Planning
+        const hrpDone = m1.placed.includes('hrp');
+        const recDone = m1.placed.includes('rec');
+        const decDone = m1.placed.includes('dec');
+        let valid = false;
+
+        if (blockId === expected) {
+          valid = true;
+        } else if (hrpDone && !recDone && !decDone && (blockId === 'rec' || blockId === 'dec')) {
+          valid = true;
+        } else if (hrpDone && recDone && !decDone && blockId === 'sel') {
+          // Wait: let's require decruitment before orientation, or allow sel right after rec
+          valid = true;
+        } else if (hrpDone && !decDone && blockId === 'dec') {
+          valid = true;
+        }
+
+        if (valid && !m1.placed.includes(blockId)) {
+          m1.placed.push(blockId);
+          state.hintActive = false;
+          audio.play('ok');
+          const slot = M1_SLOTS.find(s => s.id === blockId);
+          showFeedback('ok', state.lang === 'ar'
+            ? `توصيل سليم: ${slot.full_ar} في موضعه الصحيح ضمن مخطط Exhibit 11-1.`
+            : `Valid routing: ${slot.full_en} locked into Exhibit 11-1.`);
+        } else {
+          m1.errors++;
+          audio.play('err');
+          const expSlot = M1_SLOTS.find(s => s.id === expected);
+          let reasonAr = `مخالفة تسلسل Exhibit 11-1: لا يمكن تفعيل هذه المرحلة الآن. المرحلة التالية المطلوبة هي ${expSlot.full_ar}.`;
+          let reasonEn = `Exhibit 11-1 Violation: Dependency unmet. Expected next stage is ${expSlot.full_en}.`;
+          if (!hrpDone) {
+            reasonAr = 'مخالفة تسلسل: يبدأ خط أنابيب الموارد البشرية دائماً بتخطيط الموارد البشرية (HR Planning) لتحديد الاحتياج أولاً.';
+            reasonEn = 'Sequence Violation: The HRM process always starts with Human Resource Planning before recruiting or downsizing.';
+          } else if (blockId === 'sel' && !recDone) {
+            reasonAr = 'مخالفة: لا يمكن تنفيذ الاختيار (Selection) قبل الاستقطاب (Recruitment) لجذب المتقدمين.';
+            reasonEn = 'Rule Violation: You cannot run Selection before Recruitment attracts capable applicants.';
+          } else if ((blockId === 'ori' || blockId === 'trn') && !m1.placed.includes('sel')) {
+            reasonAr = 'مخالفة: مرحلتا التوجيه والتدريب (المجموعة 2) تبدآن فقط بعد إتمام الاختيار في المجموعة 1.';
+            reasonEn = 'Rule Violation: Orientation and Training (Group 2) only begin after Selection completes Group 1.';
+          } else if ((blockId === 'pm' || blockId === 'cb' || blockId === 'cd') && !m1.placed.includes('trn')) {
+            reasonAr = 'مخالفة: أنشطة الاحتفاظ (المجموعة 3) تأتي بعد تزويد الموظفين بالمهارات عبر التوجيه والتدريب.';
+            reasonEn = 'Rule Violation: Retention stages (Group 3) follow Orientation and Training.';
+          }
+          showFeedback('err', state.lang === 'ar' ? reasonAr : reasonEn);
+        }
+        renderAll();
+      }
+
+      function handleM1Shock(optionId) {
+        const m1 = state.m1;
+        const shock = M1_SHOCKS[m1.shockIdx];
+        if (!shock) return;
+        m1.attempts++;
+        if (optionId === shock.correct) {
+          m1.shocksDone++;
+          m1.shockIdx++;
+          state.hintActive = false;
+          audio.play('ok');
+          showFeedback('ok', state.lang === 'ar'
+            ? 'استجابة صحيحة لعامل البيئة الخارجية! استقرت الحلقة المحيطة بالعملية.'
+            : 'External Environment stabilized! HRM policy aligned with external factor.');
+          if (m1.shocksDone >= M1_SHOCKS.length) {
+            const acc = calcAccuracy(m1.attempts, m1.errors);
+            showWinOverlay(
+              'اكتمل خط أنابيب Exhibit 11-1!',
+              'Exhibit 11-1 Pipeline Complete!',
+              'ربطتَ الأنشطة الثمانية عبر المجموعات الثلاث بدقة واستجبتَ لعوامل البيئة الخارجية.',
+              'You wired all 8 HRM activities across all 3 phases and stabilized the External Environment.',
+              acc,
+              'الأنشطة المكتملة',
+              'Stages Wired',
+              '9/9 + 2'
+            );
+          }
+        } else {
+          m1.errors++;
+          audio.play('err');
+          showFeedback('err', state.lang === 'ar' ? shock.err_ar : shock.err_en);
+        }
+        renderAll();
+      }
+
+      // --- Mission 2: HR Planning & Tech Router ---
+      function handleM2Route(targetId) {
+        const m2 = state.m2;
+        const pkt = M2_PACKETS[m2.idx];
+        if (!pkt) return;
+        m2.attempts++;
+        if (targetId === pkt.target) {
+          m2.routed.push(pkt.id);
+          if (targetId === 'decruitment') m2.headcount = 85;
+          m2.idx++;
+          state.hintActive = false;
+          audio.play('ok');
+          showFeedback('ok', state.lang === 'ar'
+            ? 'توجيه دقيق! تم فرز الحزمة إلى الوحدة الصحيحة.'
+            : 'Exact match! Signal packet routed to the correct HR terminal.');
+          if (m2.idx >= M2_PACKETS.length) {
+            const acc = calcAccuracy(m2.attempts, m2.errors);
+            showWinOverlay(
+              'أُنجزت بوابة التخطيط والاستقطاب!',
+              'Planning & Recruiting Desk Cleared!',
+              'ميّزتَ بدقة بين تحليل الوظائف والوصف والمواصفات الوظيفية، ووظّفتَ التقليص والذكاء الاصطناعي ووسائل التواصل في مواضعها.',
+              'You distinguished Job Analysis, Job Description, and Job Specifications, and applied Decruitment, AI, and Social Media accurately.',
+              acc,
+              'الإشارات المفرزة',
+              'Signals Routed',
+              `${M2_PACKETS.length}/${M2_PACKETS.length}`
+            );
+          }
+        } else {
+          m2.errors++;
+          audio.play('err');
+          showFeedback('err', state.lang === 'ar' ? pkt.err_ar : pkt.err_en);
+        }
+        renderAll();
+      }
+
+      // --- Mission 3: Selection Matrix & RJP Lab ---
+      function handleM3SelectTool(toolId) {
+        const m3 = state.m3;
+        const cand = M3_CANDIDATES[m3.idx];
+        if (!cand) return;
+        m3.attempts++;
+        if (toolId === cand.needTool) {
+          m3.toolUsed = toolId;
+          state.hintActive = false;
+          audio.play('step');
+          showFeedback('ok', state.lang === 'ar'
+            ? `أداة تقييم دقيقة: كشفت النتيجة العملية الحقيقية للمرشح (${cand.workSampleScore}/100). اضبط الآن المعاينة الوظيفية ثم قرر.`
+            : `Valid assessment tool! True simulation score revealed (${cand.workSampleScore}/100). Now set Job Preview and decide.`);
+        } else {
+          m3.errors++;
+          audio.play('err');
+          const msgAr = cand.isManagerial
+            ? 'مخالفة أداة: هذا منصب إداري؛ لتحديد الإمكانات الإدارية نستخدم مركز التقييم (Assessment Center) بمحاكاة أكثر تفصيلاً.'
+            : 'مخالفة أداة: للعمل الروتيني التشغيلي نستخدم اختبار عينة العمل (Work Sample Test) كأكثر أداة موثوقية وصدقاً.';
+          const msgEn = cand.isManagerial
+            ? 'Tool Violation: For managerial potential, use an Assessment Center with more elaborate simulations.'
+            : 'Tool Violation: For routine operational work, use a Work Sample Test—one of the most reliable and valid predictors.';
+          showFeedback('err', state.lang === 'ar' ? msgAr : msgEn);
+        }
+        renderAll();
+      }
+
+      function handleM3SetRJP(mode) {
+        const m3 = state.m3;
+        m3.rjpMode = mode;
+        audio.play('step');
+        if (mode === 'inflated') {
+          showFeedback('info', state.lang === 'ar'
+            ? 'تحذير: المعاينة المبالغ فيها (إيجابيات فقط) ترفع احتمال خيبة الأمل والدوران الوظيفي إذا قُبل المرشح.'
+            : 'Warning: Inflated info (positives only) lowers coping with frustrations and increases turnover if hired.');
+        } else {
+          showFeedback('ok', state.lang === 'ar'
+            ? 'تم تفعيل المعاينة الواقعية للوظيفة (RJP): عرض متوازن للإيجابيات والسلبيات لرفع الرضا وتقليل الدوران.'
+            : 'Realistic Job Preview (RJP) active: balanced positive & negative info to boost satisfaction and cut turnover.');
+        }
+        renderAll();
+      }
+
+      function handleM3Decide(decision) {
+        const m3 = state.m3;
+        const cand = M3_CANDIDATES[m3.idx];
+        if (!cand) return;
+        if (!m3.toolUsed) {
+          audio.play('err');
+          showFeedback('err', state.lang === 'ar'
+            ? 'شغّل أداة التقييم أولاً قبل قرار القبول أو الرفض! عدم التدقيق يعرض الشركة للمسؤولية وسوء السمعة وضعف الأداء.'
+            : 'Run the assessment tool before deciding! Failing to scrutinize candidates risks liability, poor reputation, and lower performance.');
+          return;
+        }
+        if (decision === 'accept' && !m3.rjpMode) {
+          audio.play('err');
+          showFeedback('err', state.lang === 'ar'
+            ? 'اختر نوع المعاينة الوظيفية (RJP أو مبالغ فيها) قبل قبول المرشح.'
+            : 'Select a job preview mode (RJP or Inflated) before accepting the applicant.');
+          return;
+        }
+
+        m3.attempts++;
+        let outcome = '';
+        let isError = false;
+        if (decision === 'accept' && cand.actualSuccess) {
+          outcome = 'correct_accept';
+        } else if (decision === 'reject' && !cand.actualSuccess) {
+          outcome = 'correct_reject';
+        } else if (decision === 'accept' && !cand.actualSuccess) {
+          outcome = 'accept_error';
+          isError = true;
+        } else {
+          outcome = 'reject_error';
+          isError = true;
+        }
+
+        if (decision === 'accept') {
+          if (m3.rjpMode === 'inflated') {
+            m3.turnover = Math.min(45, m3.turnover + 11);
+            m3.errors++;
+          } else {
+            m3.turnover = Math.max(4, m3.turnover - 3);
+          }
+        }
+
+        if (isError) {
+          m3.errors++;
+          audio.play('err');
+          const errTextAr = outcome === 'accept_error'
+            ? 'وقع خطأ القبول (Accept Error) في مصفوفة Exhibit 11-5! قبلتَ مرشحاً فشل عملياً.'
+            : 'وقع خطأ الرفض (Reject Error) في مصفوفة Exhibit 11-5! رفضتَ مرشحاً ذا كفاءة عالية.';
+          const errTextEn = outcome === 'accept_error'
+            ? 'Accept Error in Exhibit 11-5! You hired an applicant whose later job performance is unsuccessful.'
+            : 'Reject Error in Exhibit 11-5! You rejected an applicant who would have been successful.';
+          showFeedback('err', state.lang === 'ar' ? errTextAr : errTextEn);
+        } else {
+          audio.play('ok');
+          showFeedback('ok', state.lang === 'ar'
+            ? 'قرار صحيح (Correct Decision) في مصفوفة Exhibit 11-5!'
+            : 'Correct Decision logged in Exhibit 11-5!');
+        }
+
+        m3.history.push({
+          code: cand.code,
+          decision,
+          actual: cand.actualSuccess,
+          outcome,
+          rjpUsed: m3.rjpMode === 'rjp'
+        });
+        m3.idx++;
+        m3.toolUsed = null;
+        m3.rjpMode = null;
+        state.hintActive = false;
+
+        if (m3.idx >= M3_CANDIDATES.length) {
+          const acc = calcAccuracy(m3.attempts, m3.errors);
+          showWinOverlay(
+            'اكتملت مصفوفة الاختيار Exhibit 11-5!',
+            'Exhibit 11-5 Selection Matrix Complete!',
+            `أنهيتَ فرز جميع المرشحين بمعدل دوران وظيفي ${m3.turnover}%.`,
+            `You screened all candidates and kept projected turnover at ${m3.turnover}%.`,
+            acc,
+            'معدل الدوران',
+            'Turnover Rate',
+            `${m3.turnover}%`
+          );
+        }
+        renderAll();
+      }
+
+      // --- Mission 4: Development & Retention Engine ---
+      function handleM4Switch(optionId) {
+        const m4 = state.m4;
+        const c = M4_CASES[m4.idx];
+        if (!c) return;
+        m4.attempts++;
+        if (optionId === c.correct) {
+          m4.resolved.push(c.id);
+          m4.retention = Math.min(98, m4.retention + 6);
+          m4.performance = Math.min(98, m4.performance + 5);
+          m4.epmCalls += 6;
+          m4.epmAvgSec = Math.max(145, m4.epmAvgSec - 12);
+          m4.idx++;
+          state.hintActive = false;
+          audio.play('ok');
+          showFeedback('ok', state.lang === 'ar'
+            ? 'ضبط سليم! ارتفعت مؤشرات الأداء والاحتفاظ بالكفاءات.'
+            : 'Subsystem calibrated! Performance and Retention gauges climbed.');
+          if (m4.idx >= M4_CASES.length) {
+            const acc = calcAccuracy(m4.attempts, m4.errors);
+            showWinOverlay(
+              'استقر محرك التطوير والاحتفاظ!',
+              'Talent & Retention Engine Stabilized!',
+              'أحسنتَ التمييز بين نوعَي التوجيه، وبين التدريب والتطوير، والتغذية الفورية، ونظامَي الأجر بالمهارة والأجر المتغير.',
+              'You mastered Orientation types, Training vs. Development, Immediate Feedback, EPM, and Skill-Based vs. Variable Pay.',
+              acc,
+              'معدل الاحتفاظ',
+              'Retention Index',
+              `${m4.retention}%`
+            );
+          }
+        } else {
+          m4.errors++;
+          m4.retention = Math.max(30, m4.retention - 5);
+          m4.performance = Math.max(30, m4.performance - 4);
+          audio.play('err');
+          showFeedback('err', state.lang === 'ar' ? c.err_ar : c.err_en);
+        }
+        renderAll();
+      }
+
+      // =========================================================================
+      // 7. CANVAS RENDERING (2D Geometric Technical Diagrams — Zero Faces)
+      // =========================================================================
+      let canvasWidth = 600;
+      let canvasHeight = 360;
+      let hitTargets = []; // clickable canvas regions
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvasWidth = Math.max(280, rect.width);
+        canvasHeight = Math.max(260, rect.height);
+        canvas.width = Math.floor(canvasWidth * dpr);
+        canvas.height = Math.floor(canvasHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawCanvas();
+      }
+
+      function drawRoundRect(x, y, w, h, r, fill, stroke, lineWidth = 1.5) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+      }
+
+      function drawGridBg() {
+        ctx.fillStyle = '#080d1a';
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+        ctx.lineWidth = 1;
+        const step = 28;
+        for (let x = 0; x < canvasWidth; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvasHeight);
+          ctx.stroke();
+        }
+        for (let y = 0; y < canvasHeight; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvasWidth, y);
+          ctx.stroke();
+        }
+      }
+
+      function drawArrow(x1, y1, x2, y2, active) {
+        ctx.strokeStyle = active ? '#22d3ee' : 'rgba(148,163,184,0.28)';
+        ctx.lineWidth = active ? 2.2 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const head = 7;
+        ctx.fillStyle = active ? '#22d3ee' : 'rgba(148,163,184,0.35)';
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+
+        if (active) {
+          const t = (state.pulseTime * 0.7) % 1;
+          const px = x1 + (x2 - x1) * t;
+          const py = y1 + (y2 - y1) * t;
+          ctx.beginPath();
+          ctx.arc(px, py, 3, 0, Math.PI * 2);
+          ctx.fillStyle = '#67e8f9';
+          ctx.fill();
+        }
+      }
+
+      function drawMission1Canvas() {
+        const isAr = state.lang === 'ar';
+        const m1 = state.m1;
+        const pad = 16;
+        const shockPhase = m1.placed.length >= M1_SLOTS.length;
+
+        // Outer External Environment Frame (Exhibit 11-1)
+        const envColor = shockPhase ? '#f59e0b' : 'rgba(245, 158, 11, 0.45)';
+        drawRoundRect(pad, pad, canvasWidth - pad * 2, canvasHeight - pad * 2, 14, 'rgba(245, 158, 11, 0.05)', envColor, shockPhase ? 2.5 : 1.5);
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 11px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          isAr ? 'البيئة الخارجية (External Environment: الاقتصاد · القوانين · الديموغرافيا · الثقافة · النقابات)' : 'EXTERNAL ENVIRONMENT (Economy · Laws · Demographics · Culture · Labor Unions)',
+          canvasWidth / 2,
+          pad + 16
+        );
+
+        // Phase bands
+        const bands = [
+          { y: 0.17, h: 0.35, label: isAr ? '1. تحديد واختيار الأكفاء' : '1. Identify & Select', color: 'rgba(34,211,238,0.06)' },
+          { y: 0.54, h: 0.19, label: isAr ? '2. مهارات ومعارف محدثة' : '2. Up-to-Date Skills', color: 'rgba(20,184,166,0.07)' },
+          { y: 0.75, h: 0.19, label: isAr ? '3. الاحتفاظ بالكفاءات' : '3. Retain High Performers', color: 'rgba(16,185,129,0.07)' }
+        ];
+        bands.forEach(b => {
+          const bx = pad + 12;
+          const by = canvasHeight * b.y;
+          const bw = canvasWidth - (pad + 12) * 2;
+          const bh = canvasHeight * b.h;
+          drawRoundRect(bx, by, bw, bh, 10, b.color, 'rgba(148,163,184,0.16)', 1);
+          ctx.fillStyle = 'rgba(148,163,184,0.75)';
+          ctx.font = '600 10px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(b.label, bx + bw - 10, by + 14);
+        });
+
+        // Compute slot coordinates
+        const nodeW = Math.min(118, Math.max(76, canvasWidth * 0.21));
+        const nodeH = 34;
+        const pos = {};
+        M1_SLOTS.forEach(s => {
+          pos[s.id] = { cx: canvasWidth * s.x, cy: canvasHeight * s.y };
+        });
+
+        // Arrows
+        const edges = [
+          ['hrp', 'rec'],
+          ['rec', 'sel'],
+          ['hrp', 'dec'],
+          ['sel', 'ori'],
+          ['ori', 'trn'],
+          ['trn', 'pm'],
+          ['pm', 'cb'],
+          ['cb', 'cd']
+        ];
+        edges.forEach(([a, b]) => {
+          const active = m1.placed.includes(a) && m1.placed.includes(b);
+          const p1 = pos[a];
+          const p2 = pos[b];
+          if (a === 'hrp' && b === 'dec') {
+            drawArrow(p1.cx, p1.cy + nodeH / 2, p2.cx - nodeW / 2, p2.cy, active);
+          } else if (a === 'sel' && b === 'ori') {
+            drawArrow(p1.cx, p1.cy + nodeH / 2, p2.cx, p2.cy - nodeH / 2, active);
+          } else if (a === 'trn' && b === 'pm') {
+            drawArrow(p1.cx, p1.cy + nodeH / 2, p2.cx + nodeW * 0.2, p2.cy - nodeH / 2, active);
+          } else {
+            drawArrow(p1.cx + nodeW / 2, p1.cy, p2.cx - nodeW / 2, p2.cy, active);
+          }
+        });
+
+        // Nodes
+        const expected = getM1NextExpectedSlot();
+        M1_SLOTS.forEach((s, idx) => {
+          const { cx, cy } = pos[s.id];
+          const x = cx - nodeW / 2;
+          const y = cy - nodeH / 2;
+          const isPlaced = m1.placed.includes(s.id);
+          const isHint = state.hintActive && s.id === expected;
+
+          let fill = 'rgba(15, 23, 42, 0.9)';
+          let stroke = 'rgba(148, 163, 184, 0.35)';
+          if (isPlaced) {
+            fill = s.id === 'dec' ? 'rgba(245, 158, 11, 0.22)' : 'rgba(20, 184, 166, 0.24)';
+            stroke = s.id === 'dec' ? '#f59e0b' : '#2dd4bf';
+          } else if (isHint) {
+            fill = 'rgba(245, 158, 11, 0.16)';
+            stroke = '#fbbf24';
+          }
+
+          drawRoundRect(x, y, nodeW, nodeH, 8, fill, stroke, isPlaced || isHint ? 2 : 1.2);
+          ctx.fillStyle = isPlaced ? '#f8fafc' : (isHint ? '#fde68a' : '#64748b');
+          ctx.font = '700 11px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const label = isPlaced ? (isAr ? s.ar : s.en) : (isHint ? (isAr ? s.ar : s.en) : `#${idx + 1}`);
+          ctx.fillText(label, cx, cy);
+        });
+        ctx.textBaseline = 'alphabetic';
+      }
+
+      function drawMission2Canvas() {
+        const isAr = state.lang === 'ar';
+        const m2 = state.m2;
+        const pkt = M2_PACKETS[m2.idx];
+        const pad = 16;
+
+        // Top Signal Bus displaying current incoming packet
+        drawRoundRect(pad, pad, canvasWidth - pad * 2, 74, 12, 'rgba(15, 23, 42, 0.92)', '#22d3ee', 1.8);
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(pkt ? `SIGNAL PACKET ${m2.idx + 1}/${M2_PACKETS.length}` : 'BUS IDLE · ALL ROUTED', pad + 14, pad + 20);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 13px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        const msg = pkt ? (isAr ? pkt.text_ar : pkt.text_en) : (isAr ? 'اكتمل فرز جميع إشارات التخطيط والاستقطاب!' : 'All HR Planning & Tech signals routed!');
+        wrapText(ctx, msg, canvasWidth / 2, pad + 44, canvasWidth - pad * 2 - 28, 18);
+
+        // 6 Terminal Nodes in a 3x2 grid (clickable directly on Canvas too!)
+        const terminals = [
+          { id: 'job_analysis', ar: 'تحليل الوظائف', en: 'Job Analysis', color: '#38bdf8' },
+          { id: 'job_desc', ar: 'الوصف الوظيفي', en: 'Job Description', color: '#2dd4bf' },
+          { id: 'job_spec', ar: 'المواصفات الوظيفية', en: 'Job Specifications', color: '#34d399' },
+          { id: 'decruitment', ar: 'التقليص (Decruitment)', en: 'Decruitment', color: '#f59e0b' },
+          { id: 'ai_tech', ar: 'الذكاء الاصطناعي (AI)', en: 'AI Screening', color: '#a78bfa' },
+          { id: 'social_media', ar: 'التواصل الاجتماعي', en: 'Social Media', color: '#f472b6' }
+        ];
+
+        const cols = 3;
+        const rows = 2;
+        const gap = 12;
+        const areaY = pad + 92;
+        const areaH = canvasHeight - areaY - pad;
+        const cellW = (canvasWidth - pad * 2 - gap * (cols - 1)) / cols;
+        const cellH = (areaH - gap * (rows - 1)) / rows;
+
+        terminals.forEach((t, i) => {
+          const c = i % cols;
+          const r = Math.floor(i / cols);
+          const x = pad + c * (cellW + gap);
+          const y = areaY + r * (cellH + gap);
+          const isHint = state.hintActive && pkt && pkt.target === t.id;
+          const isHit = m2.routed.some(pid => M2_PACKETS.find(p => p.id === pid)?.target === t.id);
+
+          drawRoundRect(
+            x, y, cellW, cellH, 12,
+            isHint ? 'rgba(245, 158, 11, 0.2)' : (isHit ? 'rgba(16, 185, 129, 0.14)' : 'rgba(17, 28, 51, 0.9)'),
+            isHint ? '#fbbf24' : (isHit ? '#10b981' : t.color),
+            isHint ? 2.5 : 1.5
+          );
+
+          // Decorative terminal LED bar
+          drawRoundRect(x + 12, y + 12, 26, 5, 3, isHit ? '#10b981' : t.color, null);
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '700 12px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          wrapText(ctx, isAr ? t.ar : t.en, x + cellW / 2, y + cellH / 2 + 4, cellW - 14, 16);
+          ctx.textBaseline = 'alphabetic';
+
+          hitTargets.push({ x, y, w: cellW, h: cellH, action: () => handleM2Route(t.id) });
+        });
+      }
+
+      function drawMission3Canvas() {
+        const isAr = state.lang === 'ar';
+        const m3 = state.m3;
+        const pad = 16;
+
+        // Left/Top: Exhibit 11-5 2x2 Selection Decision Matrix
+        const splitX = canvasWidth * 0.56;
+        const matX = pad + 26;
+        const matY = pad + 38;
+        const matW = splitX - matX - 14;
+        const matH = canvasHeight - matY - pad - 10;
+        const halfW = matW / 2;
+        const halfH = matH / 2;
+
+        // Matrix Title
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '700 12px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isAr ? 'مصفوفة قرارات الاختيار (Exhibit 11-5)' : 'Selection Decision Matrix (Exhibit 11-5)', matX + matW / 2, pad + 14);
+
+        // Column headers: Accept | Reject
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 11px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+        ctx.fillText(isAr ? 'قبول (Accept)' : 'Accept', matX + halfW * 0.5, matY - 8);
+        ctx.fillText(isAr ? 'رفض (Reject)' : 'Reject', matX + halfW * 1.5, matY - 8);
+
+        // Row labels (rotated)
+        ctx.save();
+        ctx.translate(pad + 10, matY + halfH * 0.5);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText(isAr ? 'ناجح' : 'Successful', 0, 0);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(pad + 10, matY + halfH * 1.5);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText(isAr ? 'غير ناجح' : 'Unsuccessful', 0, 0);
+        ctx.restore();
+
+        const cells = [
+          { key: 'correct_accept', x: matX, y: matY, bg: 'rgba(16,185,129,0.16)', stroke: '#10b981', ar: 'قرار صحيح', en: 'Correct Decision' },
+          { key: 'reject_error', x: matX + halfW, y: matY, bg: 'rgba(244,63,94,0.14)', stroke: '#f43f5e', ar: 'خطأ الرفض', en: 'Reject Error' },
+          { key: 'accept_error', x: matX, y: matY + halfH, bg: 'rgba(244,63,94,0.14)', stroke: '#f43f5e', ar: 'خطأ القبول', en: 'Accept Error' },
+          { key: 'correct_reject', x: matX + halfW, y: matY + halfH, bg: 'rgba(16,185,129,0.16)', stroke: '#10b981', ar: 'قرار صحيح', en: 'Correct Decision' }
+        ];
+
+        cells.forEach(c => {
+          const hits = m3.history.filter(h => h.outcome === c.key);
+          drawRoundRect(c.x + 3, c.y + 3, halfW - 6, halfH - 6, 10, c.bg, c.stroke, hits.length ? 2.2 : 1.2);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '700 11px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(isAr ? c.ar : c.en, c.x + halfW / 2, c.y + 22);
+
+          // Draw geometric candidate tokens inside quadrant
+          hits.forEach((h, idx) => {
+            const tx = c.x + 18 + (idx % 2) * 58;
+            const ty = c.y + 38 + Math.floor(idx / 2) * 24;
+            drawRoundRect(tx, ty, 52, 18, 5, 'rgba(15,23,42,0.9)', c.stroke, 1);
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '700 9px "JetBrains Mono", monospace';
+            ctx.fillText(h.code, tx + 26, ty + 12);
+          });
+        });
+
+        // Right Panel: Active Candidate Telemetry (Abstract bars — zero faces)
+        const cardX = splitX + 4;
+        const cardW = canvasWidth - cardX - pad;
+        const cardH = canvasHeight - pad * 2;
+        drawRoundRect(cardX, pad, cardW, cardH, 12, 'rgba(17, 28, 51, 0.95)', 'rgba(148,163,184,0.3)', 1.5);
+
+        const cand = M3_CANDIDATES[m3.idx];
+        ctx.textAlign = 'center';
+        if (cand) {
+          ctx.fillStyle = '#22d3ee';
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.fillText(cand.code, cardX + cardW / 2, pad + 24);
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '700 12px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          wrapText(ctx, isAr ? cand.role_ar : cand.role_en, cardX + cardW / 2, pad + 44, cardW - 16, 16);
+
+          // Résumé Claim bar
+          const bx = cardX + 14;
+          const bw = cardW - 28;
+          drawMeter(bx, pad + 82, bw, isAr ? 'ادعاء السيرة الذاتية' : 'Résumé Claim', cand.resumeClaim, '#64748b');
+
+          // Verified Simulation Score (locked until tool run)
+          const simVal = m3.toolUsed ? cand.workSampleScore : 0;
+          const simLabel = m3.toolUsed
+            ? (isAr ? 'نتيجة المحاكاة الفعلية' : 'Verified Simulation')
+            : (isAr ? 'المحاكاة (مغلق — شغّل الأداة)' : 'Simulation (Run Tool)');
+          const simColor = m3.toolUsed ? (cand.workSampleScore >= 70 ? '#10b981' : '#f43f5e') : '#475569';
+          drawMeter(bx, pad + 132, bw, simLabel, simVal, simColor);
+
+          // Turnover Gauge
+          drawMeter(bx, pad + 182, bw, isAr ? 'معدل الدوران المتوقع' : 'Projected Turnover', m3.turnover, m3.turnover <= 15 ? '#2dd4bf' : '#f59e0b');
+
+          // Status badge
+          const statusY = pad + 236;
+          drawRoundRect(bx, statusY, bw, 32, 8, 'rgba(15,23,42,0.85)', m3.rjpMode === 'rjp' ? '#10b981' : '#64748b', 1.2);
+          ctx.fillStyle = m3.rjpMode === 'rjp' ? '#6ee7b7' : '#94a3b8';
+          ctx.font = '600 11px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          ctx.fillText(
+            m3.rjpMode === 'rjp'
+              ? (isAr ? 'RJP: معاينة واقعية ✓' : 'RJP: Realistic ✓')
+              : (m3.rjpMode === 'inflated' ? (isAr ? 'تحذير: معاينة مبالغ فيها' : 'Warning: Inflated') : (isAr ? 'بانتظار ضبط RJP' : 'Awaiting RJP Setting')),
+            cardX + cardW / 2,
+            statusY + 20
+          );
+        } else {
+          ctx.fillStyle = '#10b981';
+          ctx.font = '700 14px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          ctx.fillText(isAr ? 'اكتمل فحص الدفعة' : 'Batch Complete', cardX + cardW / 2, canvasHeight / 2);
+        }
+      }
+
+      function drawMission4Canvas() {
+        const isAr = state.lang === 'ar';
+        const m4 = state.m4;
+        const c = M4_CASES[m4.idx];
+        const pad = 16;
+
+        // Top Gauges: Performance & Retention
+        const topH = 82;
+        const halfW = (canvasWidth - pad * 2 - 12) / 2;
+        drawRoundRect(pad, pad, halfW, topH, 12, 'rgba(17,28,51,0.92)', '#14b8a6', 1.5);
+        drawMeter(pad + 14, pad + 32, halfW - 28, isAr ? 'الاحتفاظ بالكفاءات (Retention)' : 'Employee Retention', m4.retention, '#14b8a6');
+
+        drawRoundRect(pad + halfW + 12, pad, halfW, topH, 12, 'rgba(17,28,51,0.92)', '#38bdf8', 1.5);
+        drawMeter(pad + halfW + 26, pad + 32, halfW - 28, isAr ? 'مؤشر الأداء (Performance)' : 'Workforce Performance', m4.performance, '#38bdf8');
+
+        // Middle: 4 Subsystem Status Nodes
+        const subY = pad + topH + 14;
+        const subH = 68;
+        const subGap = 8;
+        const subW = (canvasWidth - pad * 2 - subGap * 3) / 4;
+        const subs = [
+          { id: 'orientation', ar: 'التوجيه', en: 'Orientation' },
+          { id: 'growth', ar: 'التدريب/التطوير', en: 'Train / Dev' },
+          { id: 'feedback', ar: 'التغذية الراجعة', en: 'Feedback' },
+          { id: 'pay', ar: 'التعويضات', en: 'Pay System' }
+        ];
+        subs.forEach((s, i) => {
+          const x = pad + i * (subW + subGap);
+          const active = c && c.subsys === s.id;
+          drawRoundRect(x, subY, subW, subH, 10, active ? 'rgba(34,211,238,0.18)' : 'rgba(15,23,42,0.88)', active ? '#22d3ee' : 'rgba(148,163,184,0.28)', active ? 2.2 : 1.2);
+          ctx.fillStyle = active ? '#67e8f9' : '#94a3b8';
+          ctx.font = '700 11px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(isAr ? s.ar : s.en, x + subW / 2, subY + 28);
+          ctx.font = '700 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = active ? '#fde68a' : '#475569';
+          ctx.fillText(active ? 'ACTIVE' : 'READY', x + subW / 2, subY + 48);
+        });
+
+        // Bottom: Live EPM (Electronic Performance Monitoring — Call Center Telemetry, Slide 24)
+        const epmY = subY + subH + 14;
+        const epmH = canvasHeight - epmY - pad;
+        drawRoundRect(pad, epmY, canvasWidth - pad * 2, epmH, 12, 'rgba(15, 23, 42, 0.92)', 'rgba(167, 139, 250, 0.45)', 1.5);
+        ctx.fillStyle = '#c4b5fd';
+        ctx.font = '700 11px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          isAr ? 'مراقبة الأداء الإلكترونية اللحظية (EPM · مركز الاتصال)' : 'Electronic Performance Monitoring (EPM · Live Call Center)',
+          canvasWidth / 2,
+          epmY + 20
+        );
+
+        const metrics = [
+          { label: isAr ? 'متوسط مدة المكالمة' : 'Avg Call Handling', val: `${m4.epmAvgSec}s`, color: '#38bdf8' },
+          { label: isAr ? 'إجمالي المكالمات' : 'Total Calls Handled', val: `${m4.epmCalls}`, color: '#10b981' },
+          { label: isAr ? 'وقت الاستراحات' : 'Time on Breaks', val: `${m4.epmBreakMin}m`, color: '#f59e0b' }
+        ];
+        const mw = (canvasWidth - pad * 2 - 24) / 3;
+        metrics.forEach((mt, i) => {
+          const mx = pad + 12 + i * mw;
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 10px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+          ctx.fillText(mt.label, mx + mw / 2, epmY + 44);
+          ctx.fillStyle = mt.color;
+          ctx.font = '700 18px "JetBrains Mono", monospace';
+          ctx.fillText(mt.val, mx + mw / 2, epmY + 68);
+        });
+      }
+
+      function drawMeter(x, y, w, label, pct, color) {
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 10px "IBM Plex Sans Arabic", "Space Grotesk", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, x, y - 6);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = color;
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillText(`${pct}%`, x + w, y - 6);
+
+        drawRoundRect(x, y, w, 10, 5, 'rgba(15,23,42,0.95)', 'rgba(148,163,184,0.2)', 1);
+        const fillW = Math.max(0, Math.min(w, (pct / 100) * w));
+        if (fillW > 2) {
+          drawRoundRect(x, y, fillW, 10, 5, color, null);
+        }
+      }
+
+      function wrapText(context, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        let line = '';
+        let cy = y;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + ' ';
+          if (context.measureText(testLine).width > maxWidth && n > 0) {
+            context.fillText(line.trim(), x, cy);
+            line = words[n] + ' ';
+            cy += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        context.fillText(line.trim(), x, cy);
+      }
+
+      function drawCanvas() {
+        hitTargets = [];
+        drawGridBg();
+        if (state.missionIdx === 0) drawMission1Canvas();
+        else if (state.missionIdx === 1) drawMission2Canvas();
+        else if (state.missionIdx === 2) drawMission3Canvas();
+        else drawMission4Canvas();
+      }
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        for (const t of hitTargets) {
+          if (x >= t.x && x <= t.x + t.w && y >= t.y && y <= t.y + t.h) {
+            t.action();
+            return;
+          }
+        }
+      });
+
+      // =========================================================================
+      // 8. UI RENDERING (Tabs, Action Deck, Live State Panel)
+      // =========================================================================
+      function renderTabs() {
+        const isAr = state.lang === 'ar';
+        els.missionTabs.innerHTML = MISSIONS_META.map((m, i) => {
+          const active = i === state.missionIdx ? 'active' : '';
+          const done = state.completed[i] ? 'done' : '';
+          const badge = state.completed[i] ? '<span class="mono text-emerald-400 text-xs">✓</span>' : `<span class="mono text-xs opacity-60">${m.id}</span>`;
+          return `
+            <button type="button" data-mission="${i}" class="mission-tab touch-btn rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 ${active} ${done}">
+              <span class="truncate">${isAr ? m.tab_ar : m.tab_en}</span>
+              ${badge}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderActionDeck() {
+        const isAr = state.lang === 'ar';
+        if (state.missionIdx === 0) {
+          const m1 = state.m1;
+          const allPlaced = m1.placed.length >= M1_SLOTS.length;
+          if (!allPlaced) {
+            els.controlsHeading.textContent = isAr ? 'اضغط على النشاط التالي لتوصيله في المخطط' : 'Tap the Next HRM Activity to Wire';
+            els.cueBadge.textContent = isAr ? 'التسلسل: التخطيط ← الاستقطاب/التقليص ← الاختيار...' : 'Flow: Planning → Recruit/Decruit → Select...';
+            const remaining = M1_SLOTS.filter(s => !m1.placed.includes(s.id));
+            // Deterministic shuffled order so player actually applies the rule
+            const displayOrder = ['trn', 'hrp', 'sel', 'cb', 'rec', 'ori', 'cd', 'dec', 'pm'];
+            const orderedRemaining = displayOrder
+              .map(id => remaining.find(r => r.id === id))
+              .filter(Boolean);
+            const expected = getM1NextExpectedSlot();
+
+            els.actionDeck.innerHTML = `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                ${orderedRemaining.map(s => {
+                  const isHint = state.hintActive && s.id === expected;
+                  return `
+                    <button type="button" data-m1-place="${s.id}" class="touch-btn px-3 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border ${isHint ? 'border-amber-400 hint-pulse' : 'border-slate-600/60'} text-slate-100 text-xs sm:text-sm font-semibold text-start flex items-center justify-between gap-2">
+                      <span>${isAr ? s.full_ar : s.full_en}</span>
+                      <span class="mono text-xs text-cyan-400">+</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          } else {
+            const shock = M1_SHOCKS[m1.shockIdx];
+            els.controlsHeading.textContent = isAr ? 'استجابة البيئة الخارجية (External Environment)' : 'External Environment Regulator';
+            els.cueBadge.textContent = isAr ? `صدمة ${m1.shockIdx + 1}/${M1_SHOCKS.length}` : `Shock ${m1.shockIdx + 1}/${M1_SHOCKS.length}`;
+            if (shock) {
+              els.actionDeck.innerHTML = `
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold">
+                  ${isAr ? shock.prompt_ar : shock.prompt_en}
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                  ${shock.options.map(o => {
+                    const isHint = state.hintActive && o.id === shock.correct;
+                    return `
+                      <button type="button" data-m1-shock="${o.id}" class="touch-btn px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border ${isHint ? 'border-amber-400 hint-pulse' : 'border-slate-600/60'} text-slate-100 text-xs sm:text-sm font-semibold text-start">
+                        ${isAr ? o.ar : o.en}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `;
+            }
+          }
+        } else if (state.missionIdx === 1) {
+          const m2 = state.m2;
+          const pkt = M2_PACKETS[m2.idx];
+          els.controlsHeading.textContent = isAr ? 'اختر الوحدة المستهدفة (أو اضغط مباشرة على اللوحة)' : 'Select Target Terminal (or Tap Directly on Board)';
+          els.cueBadge.textContent = pkt ? `${m2.idx + 1}/${M2_PACKETS.length}` : '✓';
+          const btns = [
+            { id: 'job_analysis', ar: 'تحليل الوظائف (Job Analysis)', en: 'Job Analysis' },
+            { id: 'job_desc', ar: 'الوصف الوظيفي (Job Description)', en: 'Job Description' },
+            { id: 'job_spec', ar: 'المواصفات الوظيفية (Job Specifications)', en: 'Job Specifications' },
+            { id: 'decruitment', ar: 'تقليص القوى العاملة (Decruitment)', en: 'Decruitment' },
+            { id: 'ai_tech', ar: 'الذكاء الاصطناعي (AI Screening)', en: 'AI Screening' },
+            { id: 'social_media', ar: 'وسائل التواصل (Social Media)', en: 'Social Media' }
+          ];
+          els.actionDeck.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${btns.map(b => {
+                const isHint = state.hintActive && pkt && pkt.target === b.id;
+                return `
+                  <button type="button" data-m2-route="${b.id}" class="touch-btn px-3 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border ${isHint ? 'border-amber-400 hint-pulse' : 'border-slate-600/60'} text-slate-100 text-xs sm:text-sm font-semibold">
+                    ${isAr ? b.ar : b.en}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (state.missionIdx === 2) {
+          const m3 = state.m3;
+          const cand = M3_CANDIDATES[m3.idx];
+          els.controlsHeading.textContent = isAr ? 'لوحة الفحص وقرار الاختيار' : 'Screening & Selection Console';
+          els.cueBadge.textContent = cand ? `${cand.code} · ${isAr ? cand.role_ar : cand.role_en}` : '✓';
+          if (cand) {
+            const toolHint = state.hintActive && !m3.toolUsed ? cand.needTool : null;
+            const decHint = state.hintActive && m3.toolUsed ? (cand.actualSuccess ? 'accept' : 'reject') : null;
+            els.actionDeck.innerHTML = `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" data-m3-tool="work_sample" class="touch-btn px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold ${m3.toolUsed === 'work_sample' ? 'bg-teal-500/25 border-teal-400 text-teal-200' : 'bg-slate-800/90 hover:bg-slate-700 border-slate-600/60 text-slate-100'} ${toolHint === 'work_sample' ? 'hint-pulse border-amber-400' : ''}">
+                  1. ${isAr ? 'تشغيل اختبار عينة العمل (Work Sample)' : 'Run Work Sample Test'}
+                </button>
+                <button type="button" data-m3-tool="assessment_center" class="touch-btn px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold ${m3.toolUsed === 'assessment_center' ? 'bg-teal-500/25 border-teal-400 text-teal-200' : 'bg-slate-800/90 hover:bg-slate-700 border-slate-600/60 text-slate-100'} ${toolHint === 'assessment_center' ? 'hint-pulse border-amber-400' : ''}">
+                  1. ${isAr ? 'تشغيل مركز التقييم الإداري (Assessment Center)' : 'Run Assessment Center'}
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" data-m3-rjp="rjp" class="touch-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold ${m3.rjpMode === 'rjp' ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-300'}">
+                  2. ${isAr ? 'معاينة واقعية RJP (إيجابيات + سلبيات)' : 'Realistic Job Preview (Pros + Cons)'}
+                </button>
+                <button type="button" data-m3-rjp="inflated" class="touch-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold ${m3.rjpMode === 'inflated' ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-300'}">
+                  2. ${isAr ? 'معاينة مبالغ فيها (إيجابيات فقط)' : 'Inflated Preview (Positives Only)'}
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" data-m3-decide="accept" class="touch-btn px-3 py-2.5 rounded-xl bg-emerald-600/85 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm ${decHint === 'accept' ? 'ring-2 ring-amber-400' : ''}">
+                  3. ${isAr ? 'قبول (Accept)' : 'Accept Applicant'}
+                </button>
+                <button type="button" data-m3-decide="reject" class="touch-btn px-3 py-2.5 rounded-xl bg-rose-600/85 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm ${decHint === 'reject' ? 'ring-2 ring-amber-400' : ''}">
+                  3. ${isAr ? 'رفض (Reject)' : 'Reject Applicant'}
+                </button>
+              </div>
+            `;
+          } else {
+            els.actionDeck.innerHTML = '';
+          }
+        } else {
+          const m4 = state.m4;
+          const c = M4_CASES[m4.idx];
+          els.controlsHeading.textContent = isAr ? 'حالة تشغيلية نشطة — اضبط المفتاح الصحيح' : 'Active Operational Scenario — Flip Correct Switch';
+          els.cueBadge.textContent = c ? `${m4.idx + 1}/${M4_CASES.length}` : '✓';
+          if (c) {
+            els.actionDeck.innerHTML = `
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-cyan-500/35 text-slate-100 text-xs sm:text-sm font-semibold leading-relaxed">
+                ${isAr ? c.text_ar : c.text_en}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${c.options.map(o => {
+                  const isHint = state.hintActive && o.id === c.correct;
+                  return `
+                    <button type="button" data-m4-switch="${o.id}" class="touch-btn px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border ${isHint ? 'border-amber-400 hint-pulse' : 'border-slate-600/60'} text-slate-100 text-xs sm:text-sm font-semibold">
+                      ${isAr ? o.ar : o.en}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          } else {
+            els.actionDeck.innerHTML = '';
+          }
+        }
+      }
+
+      function renderLiveState() {
+        const isAr = state.lang === 'ar';
+        els.statePanelTitle.textContent = isAr ? 'الحالة الحية والقواعد المرجعية' : 'Live Technical State & Rules';
+
+        if (state.missionIdx === 0) {
+          const m1 = state.m1;
+          els.liveStateBody.innerHTML = `
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70">
+              <div class="text-slate-400 text-xs mb-1">${isAr ? 'مجموعات Exhibit 11-1 الثلاث' : 'Exhibit 11-1 Three Groups'}</div>
+              <ul class="space-y-1 text-slate-200">
+                <li>1. ${isAr ? 'تحديد واختيار الأكفاء' : 'Identify & select competent employees'} <span class="mono text-cyan-300">(${m1.placed.filter(id => ['hrp','rec','dec','sel'].includes(id)).length}/4)</span></li>
+                <li>2. ${isAr ? 'مهارات ومعارف محدثة' : 'Up-to-date skills & knowledge'} <span class="mono text-teal-300">(${m1.placed.filter(id => ['ori','trn'].includes(id)).length}/2)</span></li>
+                <li>3. ${isAr ? 'الاحتفاظ بالكفاءات' : 'Retain high-performing employees'} <span class="mono text-emerald-300">(${m1.placed.filter(id => ['pm','cb','cd'].includes(id)).length}/3)</span></li>
+              </ul>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70 space-y-1.5">
+              <div class="text-amber-300 font-bold text-xs">${isAr ? 'أرقام البيئة الخارجية من الشرائح' : 'External Factor Facts (Slides 8–10)'}</div>
+              <div class="text-slate-300">• ${isAr ? 'بحلول 2040: أكثر من 50% من القوى العاملة الأمريكية فوق سن 40.' : 'By 2040: >50% of US workforce will be over age 40.'}</div>
+              <div class="text-slate-300">• ${isAr ? 'النساء: ~47% من خريجي الجامعات، 8.2% من الرؤساء التنفيذيين، 24% من المناصب التنفيذية الأخرى.' : 'Women: ~47% college-educated workforce, 8.2% CEOs, 24% other executive roles.'}</div>
+              <div class="text-slate-300">• ${termBtn('labor_union')}: ${isAr ? 'ذروة ~35% (منتصف الخمسينيات)، حالياً ~11%، +53% طلبات انتخاب 2022.' : 'Peaked ~35% (mid-1950s), currently ~11%, +53% NLRB petitions in 2022.'}</div>
+            </div>
+          `;
+        } else if (state.missionIdx === 1) {
+          const m2 = state.m2;
+          els.liveStateBody.innerHTML = `
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70 flex items-center justify-between">
+              <span class="text-slate-400">${isAr ? 'حجم القوى العاملة الحالي' : 'Active Workforce Count'}</span>
+              <span class="mono font-bold text-cyan-300">${m2.headcount}</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70 space-y-1.5">
+              <div class="text-cyan-300 font-bold text-xs">${isAr ? 'مقارنة التقييم الحالي (Slide 12)' : 'Current Assessment Distinction'}</div>
+              <div class="text-slate-300">• ${termBtn('job_analysis')}: ${isAr ? 'يحدد الوظائف والسلوكيات.' : 'Defines jobs & behaviors.'}</div>
+              <div class="text-slate-300">• ${termBtn('job_desc')}: ${isAr ? 'بيان مكتوب يصف الوظيفة.' : 'Written statement describing the job.'}</div>
+              <div class="text-slate-300">• ${termBtn('job_spec')}: ${isAr ? 'الحد الأدنى لمؤهلات الشخص.' : 'Minimum qualifications of the person.'}</div>
+            </div>
+          `;
+        } else if (state.missionIdx === 2) {
+          const m3 = state.m3;
+          const okCount = m3.history.filter(h => h.outcome.startsWith('correct')).length;
+          const errCount = m3.history.length - okCount;
+          els.liveStateBody.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                <div class="text-slate-400 text-xs">${isAr ? 'قرارات صحيحة' : 'Correct Decisions'}</div>
+                <div class="mono text-base font-bold text-emerald-400">${okCount}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                <div class="text-slate-400 text-xs">${isAr ? 'أخطاء المصفوفة' : 'Matrix Errors'}</div>
+                <div class="mono text-base font-bold text-rose-400">${errCount}</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70 space-y-1.5">
+              <div class="text-teal-300 font-bold text-xs">${isAr ? 'قواعد الاختيار (Slides 16–18)' : 'Selection Rules (Slides 16–18)'}</div>
+              <div class="text-slate-300">• ${termBtn('work_sample')}: ${isAr ? 'محاكاة عملية للعمل الروتيني.' : 'Hands-on simulation of routine work.'}</div>
+              <div class="text-slate-300">• ${termBtn('assessment_center')}: ${isAr ? 'محاكاة متقدمة للإمكانات الإدارية.' : 'Elaborate simulations for managerial potential.'}</div>
+              <div class="text-slate-300">• ${termBtn('rjp')}: ${isAr ? 'إيجابيات + سلبيات ← رضا أعلى ودوران أقل.' : 'Positives + negatives → higher satisfaction, lower turnover.'}</div>
+            </div>
+          `;
+        } else {
+          const m4 = state.m4;
+          els.liveStateBody.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                <div class="text-slate-400 text-xs">${isAr ? 'الاحتفاظ بالكفاءات' : 'Retention'}</div>
+                <div class="mono text-base font-bold text-teal-400">${m4.retention}%</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                <div class="text-slate-400 text-xs">${isAr ? 'الأداء العام' : 'Performance'}</div>
+                <div class="mono text-base font-bold text-cyan-300">${m4.performance}%</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70 space-y-1.5">
+              <div class="text-cyan-300 font-bold text-xs">${isAr ? 'ملخص الخطوات 4–7' : 'Steps 4–7 Reference'}</div>
+              <div class="text-slate-300">• ${termBtn('orientation')}: ${isAr ? 'وحدة العمل (المهام) مقابل المنظمة (التاريخ والقواعد).' : 'Work Unit vs. Organization.'}</div>
+              <div class="text-slate-300">• ${termBtn('training_dev')}: ${isAr ? 'الحالي مقابل المستقبلي.' : 'Current job vs. Future roles.'}</div>
+              <div class="text-slate-300">• ${termBtn('skill_pay')} / ${termBtn('variable_pay')}</div>
+            </div>
+          `;
+        }
+      }
+
+      function renderHeaderAndMeta() {
+        const isAr = state.lang === 'ar';
+        document.documentElement.lang = isAr ? 'ar' : 'en';
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+        els.appTitle.textContent = isAr ? 'مختبر إدارة الموارد البشرية التفاعلي' : 'Human Resource Management Interactive Lab';
+        els.langToggleLabel.textContent = isAr ? 'وضع الامتحان (English)' : 'وضع الفهم (العربية)';
+        els.muteLabel.textContent = audio.muted ? (isAr ? 'مكتوم' : 'Muted') : (isAr ? 'الصوت' : 'Sound');
+        els.resetLabel.textContent = isAr ? 'إعادة' : 'Reset';
+        els.scoreTitle.textContent = isAr ? 'الدقة' : 'Accuracy';
+        els.progressTitle.textContent = isAr ? 'التقدم' : 'Progress';
+        els.hintLabel.textContent = isAr ? 'تلميح' : 'Hint';
+
+        const meta = MISSIONS_META[state.missionIdx];
+        els.missionTag.textContent = meta.id;
+        els.missionTitle.textContent = isAr ? meta.title_ar : meta.title_en;
+        els.missionGoal.innerHTML = isAr ? meta.goal_ar() : meta.goal_en();
+
+        let attempts = 0, errors = 0, progText = '';
+        if (state.missionIdx === 0) {
+          attempts = state.m1.attempts;
+          errors = state.m1.errors;
+          progText = `${state.m1.placed.length + state.m1.shocksDone}/${M1_SLOTS.length + M1_SHOCKS.length}`;
+        } else if (state.missionIdx === 1) {
+          attempts = state.m2.attempts;
+          errors = state.m2.errors;
+          progText = `${state.m2.idx}/${M2_PACKETS.length}`;
+        } else if (state.missionIdx === 2) {
+          attempts = state.m3.attempts;
+          errors = state.m3.errors;
+          progText = `${state.m3.idx}/${M3_CANDIDATES.length}`;
+        } else {
+          attempts = state.m4.attempts;
+          errors = state.m4.errors;
+          progText = `${state.m4.idx}/${M4_CASES.length}`;
+        }
+        els.scoreVal.textContent = `${calcAccuracy(attempts, errors)}%`;
+        els.progressVal.textContent = progText;
+      }
+
+      function renderAll() {
+        renderHeaderAndMeta();
+        renderTabs();
+        renderActionDeck();
+        renderLiveState();
+        drawCanvas();
+      }
+
+      // =========================================================================
+      // 9. EVENT DELEGATION & ANIMATION LOOP
+      // =========================================================================
+      document.addEventListener('click', (e) => {
+        const termEl = e.target.closest('[data-term]');
+        if (termEl) {
+          openGlossary(termEl.dataset.term);
+          return;
+        }
+        const tabEl = e.target.closest('[data-mission]');
+        if (tabEl) {
+          audio.play('step');
+          state.missionIdx = Number(tabEl.dataset.mission);
+          state.hintActive = false;
+          clearFeedback();
+          els.missionOverlay.classList.add('hidden');
+          renderAll();
+          return;
+        }
+        const m1p = e.target.closest('[data-m1-place]');
+        if (m1p) return handleM1Place(m1p.dataset.m1Place);
+
+        const m1s = e.target.closest('[data-m1-shock]');
+        if (m1s) return handleM1Shock(m1s.dataset.m1Shock);
+
+        const m2r = e.target.closest('[data-m2-route]');
+        if (m2r) return handleM2Route(m2r.dataset.m2Route);
+
+        const m3t = e.target.closest('[data-m3-tool]');
+        if (m3t) return handleM3SelectTool(m3t.dataset.m3Tool);
+
+        const m3r = e.target.closest('[data-m3-rjp]');
+        if (m3r) return handleM3SetRJP(m3r.dataset.m3Rjp);
+
+        const m3d = e.target.closest('[data-m3-decide]');
+        if (m3d) return handleM3Decide(m3d.dataset.m3Decide);
+
+        const m4s = e.target.closest('[data-m4-switch]');
+        if (m4s) return handleM4Switch(m4s.dataset.m4Switch);
+      });
+
+      els.langToggleBtn.addEventListener('click', () => {
+        audio.play('step');
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        els.glossaryBar.classList.add('hidden');
+        clearFeedback();
+        renderAll();
+      });
+
+      els.muteBtn.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+        els.soundOnIcon.classList.toggle('hidden', audio.muted);
+        els.soundOffIcon.classList.toggle('hidden', !audio.muted);
+        renderHeaderAndMeta();
+      });
+
+      els.resetMissionBtn.addEventListener('click', () => {
+        audio.play('step');
+        resetMission(state.missionIdx);
+      });
+
+      els.hintBtn.addEventListener('click', () => {
+        audio.play('step');
+        state.hintActive = true;
+        showFeedback('info', state.lang === 'ar'
+          ? 'تم تفعيل التلميح: لاحظ الإطار الذهبي النابض على الخيار الصحيح.'
+          : 'Hint active: Look for the pulsing amber highlight on the valid next move.');
+        renderAll();
+      });
+
+      els.closeGlossaryBtn.addEventListener('click', () => {
+        els.glossaryBar.classList.add('hidden');
+      });
+
+      els.overlayNextBtn.addEventListener('click', () => {
+        audio.play('step');
+        state.missionIdx = (state.missionIdx + 1) % MISSIONS_META.length;
+        state.hintActive = false;
+        clearFeedback();
+        els.missionOverlay.classList.add('hidden');
+        renderAll();
+      });
+
+      els.overlayReplayBtn.addEventListener('click', () => {
+        audio.play('step');
+        resetMission(state.missionIdx);
+      });
+
+      // Subtle continuous animation loop for pipeline flow particles
+      function tick(ts) {
+        state.pulseTime = ts / 1000;
+        if (state.missionIdx === 0 && state.m1.placed.length > 1) {
+          drawCanvas();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('load', () => {
+        renderAll();
+        resizeCanvas();
+        requestAnimationFrame(tick);
+      });
+      window.addEventListener('resize', resizeCanvas);
+    })();
+  </script>
+</body>
+</html>
