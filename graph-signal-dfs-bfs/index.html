@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Graph Signal — Interactive DFS &amp; BFS Lab</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #090e1a;
+      --bg-panel: #111827;
+      --bg-card: #182235;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --dfs-accent: #f59e0b;
+      --bfs-accent: #22d3ee;
+      --tree-accent: #10b981;
+      --back-accent: #f43f5e;
+      --cross-accent: #a78bfa;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, #13203b 0%, #090e1a 55%, #060911 100%);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body.ar {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .glass {
+      background: rgba(17, 24, 39, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+    canvas#graphCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+    .mission-btn.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(245, 158, 11, 0.14));
+      border-color: rgba(34, 211, 238, 0.55);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.15);
+    }
+    .stack-item {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(-8px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.35s ease-in-out; }
+    .code-line {
+      transition: background-color 0.2s ease, color 0.2s ease;
+      border-left: 2px solid transparent;
+    }
+    .code-line.active-dfs {
+      background: rgba(245, 158, 11, 0.16);
+      border-left-color: #f59e0b;
+      color: #fde68a;
+    }
+    .code-line.active-bfs {
+      background: rgba(34, 211, 238, 0.16);
+      border-left-color: #22d3ee;
+      color: #a5f3fc;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 flex flex-col gap-3 min-h-screen">
+    <!-- Top Header -->
+    <header class="glass rounded-2xl px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-start sm:items-center gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500/25 via-cyan-500/20 to-emerald-500/25 border border-cyan-400/30 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="6" r="2.5"></circle>
+            <circle cx="18" cy="6" r="2.5"></circle>
+            <circle cx="12" cy="18" r="2.5"></circle>
+            <line x1="8.2" y1="7.2" x2="15.8" y2="6.8"></line>
+            <line x1="7.2" y1="8.2" x2="10.8" y2="15.8"></line>
+            <line x1="16.8" y1="8.2" x2="13.2" y2="15.8"></line>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="appTitle" class="text-sm sm:text-lg font-extrabold tracking-tight text-white leading-snug">Graph Signal: DFS &amp; BFS Lab</h1>
+            <span id="courseTag" class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">Dr. Khaled Alrfou · TTU</span>
+          </div>
+          <p id="appSubtitle" class="text-[11px] sm:text-xs text-slate-400 leading-snug mt-0.5">You are the algorithm — obey the Stack (LIFO) or Queue (FIFO) to win.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap shrink-0">
+        <button id="btnRefModal" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="lblRefBtn">DFS vs BFS Sheet</span>
+        </button>
+        <button id="btnSound" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" aria-label="Toggle Sound">
+          🔊 <span id="lblSound">Sound</span>
+        </button>
+        <button id="btnLang" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 transition">
+          العربية
+        </button>
+      </div>
+    </header>
+
+    <!-- Mission Bar -->
+    <nav id="missionBar" class="flex items-center gap-2 overflow-x-auto custom-scroll pb-1" aria-label="Missions"></nav>
+
+    <!-- Main Workspace -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1">
+      <!-- Left / Center: Interactive Graph Arena -->
+      <section class="lg:col-span-8 flex flex-col gap-3">
+        <!-- Mission Objective Strip -->
+        <div id="objectiveCard" class="glass rounded-2xl px-3.5 sm:px-4 py-3 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="algoBadge" class="mono text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">DFS · STACK</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900/75 border border-slate-800">
+                <span id="lblIntegrity" class="text-[10px] uppercase tracking-wider text-slate-400">Integrity</span>
+                <span id="integrityDisplay" class="text-xs sm:text-sm font-bold text-emerald-400 mono">❤️❤️❤️</span>
+              </div>
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900/75 border border-slate-800">
+                <span id="lblVisited" class="text-[10px] uppercase tracking-wider text-slate-400">Visited</span>
+                <span id="progressDisplay" class="text-xs sm:text-sm font-bold text-cyan-300 mono">1 / 7</span>
+              </div>
+            </div>
+          </div>
+          <div class="w-full">
+            <h2 id="missionTitle" class="text-sm sm:text-base font-bold text-white leading-snug"></h2>
+            <p id="missionGoal" class="text-xs sm:text-[13px] text-slate-300 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Graph Canvas Container -->
+        <div id="canvasShell" class="glass rounded-2xl relative overflow-hidden flex-1 min-h-[340px] sm:min-h-[430px] flex flex-col">
+          <!-- Floating Action Feedback Toast -->
+          <div id="feedbackBanner" class="px-3.5 sm:px-4 py-2 text-xs font-medium border-b border-slate-800/80 bg-slate-900/75 flex items-start sm:items-center justify-between gap-2">
+            <span id="feedbackText" class="text-slate-200 leading-relaxed flex-1 min-w-0"></span>
+            <span id="stepCounter" class="mono text-[11px] text-slate-400 shrink-0 pt-0.5 sm:pt-0">Step 0</span>
+          </div>
+
+          <div id="canvasWrap" class="relative flex-1 w-full min-h-[290px] sm:min-h-[370px]">
+            <canvas id="graphCanvas"></canvas>
+
+            <!-- Victory / Game Over Overlay -->
+            <div id="statusOverlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-20">
+              <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 max-w-md w-full shadow-2xl text-center">
+                <div id="overlayIcon" class="text-3xl mb-2">🏆</div>
+                <h3 id="overlayTitle" class="text-lg font-extrabold text-white"></h3>
+                <p id="overlayDesc" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+                <div id="overlayStats" class="mt-3 p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300 mono"></div>
+                <div class="mt-4 flex items-center justify-center gap-2 flex-wrap">
+                  <button id="btnOverlayCompare" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition"></button>
+                  <button id="btnOverlayReplay" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"></button>
+                  <button id="btnOverlayNext" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="px-3 sm:px-4 py-2.5 border-t border-slate-800/80 bg-slate-900/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="btnBacktrack" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/15 transition flex items-center gap-1.5 disabled:opacity-35 disabled:cursor-not-allowed">
+                <span>↩</span>
+                <span id="lblBacktrack">Backtrack (Pop)</span>
+              </button>
+              <button id="btnHint" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition">
+                💡 <span id="lblHint">Hint</span>
+              </button>
+              <button id="btnCompareDfs" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition">
+                ⚡ <span id="lblCompareDfs">Show DFS Detour</span>
+              </button>
+              <button id="btnReset" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                ↺ <span id="lblReset">Reset</span>
+              </button>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex items-center gap-3 text-[11px] text-slate-400 flex-wrap">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span><span id="legTree">Tree Edge</span></span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span><span id="legBack">Back Edge</span></span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-violet-400 inline-block"></span><span id="legCross">Cross Edge</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order of Discovery Strip (Slide 7 style) -->
+        <div class="glass rounded-2xl px-4 py-3">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="lblDiscovery" class="text-xs font-bold uppercase tracking-wider text-slate-400">Order of Discovery</span>
+            <span id="edgeCounts" class="mono text-[11px] text-slate-400">Tree: 0 · Back: 0 · Cross: 0</span>
+          </div>
+          <div id="discoveryStrip" class="flex items-center gap-1.5 flex-wrap min-h-[32px]"></div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Live Data Structure + Pseudocode -->
+      <aside class="lg:col-span-4 flex flex-col gap-3">
+        <!-- Live Stack / Queue Visualizer -->
+        <div class="glass rounded-2xl p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 id="dsTitle" class="text-sm font-extrabold text-white">STACK (LIFO)</h3>
+              <p id="dsDesc" class="text-[11px] text-slate-400">Push on visit · Pop on backtrack</p>
+            </div>
+            <span id="dsActivePill" class="mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/35">TOP: 0</span>
+          </div>
+
+          <div id="dsContainer" class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 min-h-[168px] max-h-[215px] overflow-y-auto custom-scroll flex flex-col gap-1.5"></div>
+        </div>
+
+        <!-- Live Pseudocode (Slides 8 & 15) -->
+        <div class="glass rounded-2xl p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <h3 id="codeTitle" class="text-xs font-bold uppercase tracking-wider text-slate-400">DFS Pseudocode (Slide 8)</h3>
+            <span id="complexityPill" class="mono text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md">List: O(|V|+|E|)</span>
+          </div>
+          <pre id="pseudocodeBox" dir="ltr" class="mono text-[11px] sm:text-xs leading-relaxed bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 overflow-x-auto text-slate-300"></pre>
+        </div>
+
+        <!-- Live Action Log -->
+        <div class="glass rounded-2xl p-4 flex flex-col gap-2 flex-1 min-h-[120px]">
+          <h3 id="lblTraceLog" class="text-xs font-bold uppercase tracking-wider text-slate-400">Execution Trace</h3>
+          <div id="traceLog" class="flex flex-col gap-1.5 max-h-[150px] overflow-y-auto custom-scroll text-xs"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Reference Modal (Slides 10, 17, 19) -->
+  <div id="refModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-4 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 id="refModalTitle" class="text-base font-extrabold text-white">DFS vs BFS — Lecture Summary</h3>
+        <button id="btnCloseRef" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th id="thFeat" class="py-2 px-2.5">Feature</th>
+              <th class="py-2 px-2.5 text-amber-300">DFS</th>
+              <th class="py-2 px-2.5 text-cyan-300">BFS</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-slate-200">
+            <tr>
+              <td id="tdStruct" class="py-2 px-2.5 font-semibold text-slate-400">Data Structure</td>
+              <td class="py-2 px-2.5 mono">Stack (LIFO) / Recursion</td>
+              <td class="py-2 px-2.5 mono">Queue (FIFO)</td>
+            </tr>
+            <tr>
+              <td id="tdStrat" class="py-2 px-2.5 font-semibold text-slate-400">Strategy</td>
+              <td id="tdDfsStrat" class="py-2 px-2.5">Go as deep as possible, then backtrack</td>
+              <td id="tdBfsStrat" class="py-2 px-2.5">Explore level by level</td>
+            </tr>
+            <tr>
+              <td id="tdPath" class="py-2 px-2.5 font-semibold text-slate-400">Shortest Path</td>
+              <td id="tdDfsPath" class="py-2 px-2.5 text-rose-300">Not guaranteed</td>
+              <td id="tdBfsPath" class="py-2 px-2.5 text-emerald-300">Guaranteed (min edges)</td>
+            </tr>
+            <tr>
+              <td id="tdEdges" class="py-2 px-2.5 font-semibold text-slate-400">Edge Types</td>
+              <td class="py-2 px-2.5">Tree edges, Back edges</td>
+              <td class="py-2 px-2.5">Tree edges, Cross edges</td>
+            </tr>
+            <tr>
+              <td id="tdComp" class="py-2 px-2.5 font-semibold text-slate-400">Complexity</td>
+              <td colspan="2" class="py-2 px-2.5 mono text-emerald-300">Adjacency Matrix: O(|V|²) · Adjacency List: O(|V| + |E|)</td>
+            </tr>
+            <tr>
+              <td id="tdApp" class="py-2 px-2.5 font-semibold text-slate-400">Key Applications</td>
+              <td id="tdDfsApp" class="py-2 px-2.5">Cycle detection, Connected components, Articulation points</td>
+              <td id="tdBfsApp" class="py-2 px-2.5">Shortest path, Connectivity, Level-order traversal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. MISSIONS (Directly grounded in Dr. Khaled Alrfou's PDF)
+    // =========================================================
+    const MISSIONS = [
+      {
+        id: 'dfs-slide5',
+        algo: 'DFS',
+        slide: 'Slide 5',
+        shortEn: '1. DFS Basics',
+        shortAr: '1. أساسيات DFS',
+        titleEn: 'Mission 1: Go Deep & Backtrack (Slide 5)',
+        titleAr: 'المهمة 1: الغوص والتراجع (الشريحة 5)',
+        goalEn: 'Start at 0. Click an unvisited neighbor of the Stack TOP to go deeper. When stuck at a dead end, click Backtrack (Pop).',
+        goalAr: 'ابدأ من 0. انقر جارًا غير مزور للعقدة التي في أعلى المكدّس لتغوص أعمق، وإذا بلغت طريقًا مسدودًا انقر «تراجع (Pop)».',
+        start: '0',
+        cycleHunt: false,
+        target: null,
+        nodes: [
+          { id: '0', x: 0.44, y: 0.16 },
+          { id: '1', x: 0.27, y: 0.46 },
+          { id: '2', x: 0.67, y: 0.46 },
+          { id: '3', x: 0.12, y: 0.80 },
+          { id: '4', x: 0.28, y: 0.80 },
+          { id: '5', x: 0.44, y: 0.80 },
+          { id: '6', x: 0.80, y: 0.80 }
+        ],
+        edges: [
+          ['0', '1'], ['0', '2'],
+          ['1', '3'], ['1', '4'], ['1', '5'],
+          ['2', '6']
+        ]
+      },
+      {
+        id: 'dfs-slide7',
+        algo: 'DFS',
+        slide: 'Slide 7',
+        shortEn: '2. Stack Trace',
+        shortAr: '2. تتبّع المكدّس',
+        titleEn: 'Mission 2: Iconic Stack Trace (Slide 7)',
+        titleAr: 'المهمة 2: تتبّع المكدّس الكامل (الشريحة 7)',
+        goalEn: 'Traverse all 9 nodes (A–K) using DFS from A. Watch how Backtracking pops dead ends like C while keeping the active path on the Stack.',
+        goalAr: 'اجتز العقد التسع (A–K) بـ DFS من A. راقب كيف يطرح التراجع العقد المسدودة مثل C مع بقاء المسار النشط في المكدّس.',
+        start: 'A',
+        cycleHunt: false,
+        target: null,
+        nodes: [
+          { id: 'A', x: 0.18, y: 0.16 },
+          { id: 'G', x: 0.46, y: 0.28 },
+          { id: 'F', x: 0.80, y: 0.14 },
+          { id: 'B', x: 0.25, y: 0.46 },
+          { id: 'J', x: 0.69, y: 0.34 },
+          { id: 'D', x: 0.69, y: 0.58 },
+          { id: 'C', x: 0.16, y: 0.78 },
+          { id: 'E', x: 0.46, y: 0.84 },
+          { id: 'K', x: 0.80, y: 0.84 }
+        ],
+        edges: [
+          ['A', 'B'], ['A', 'G'],
+          ['B', 'C'], ['B', 'G'],
+          ['G', 'E'],
+          ['E', 'J'], ['E', 'K'],
+          ['J', 'F'], ['J', 'D'],
+          ['D', 'K']
+        ]
+      },
+      {
+        id: 'dfs-slide9',
+        algo: 'DFS',
+        slide: 'Slide 9',
+        shortEn: '3. Cycle Hunter',
+        shortAr: '3. صيد الدورات',
+        titleEn: 'Mission 3: Back Edges & Cycle Detection (Slide 9)',
+        titleAr: 'المهمة 3: الحواف الراجعة وكشف الدورات (الشريحة 9)',
+        goalEn: 'Run DFS from 1. Whenever the active node touches an already-visited NON-PARENT node, click that visited node to flag the Back Edge (Cycle)!',
+        goalAr: 'شغّل DFS من 1. متى اتصلت العقدة النشطة بعقدة مزورة ليست أباها المباشر، انقرها لتمييز الحافة الراجعة (Back Edge) وكشف الدورة!',
+        start: '1',
+        cycleHunt: true,
+        target: null,
+        nodes: [
+          { id: '1', x: 0.20, y: 0.44 },
+          { id: '2', x: 0.46, y: 0.18 },
+          { id: '3', x: 0.76, y: 0.30 },
+          { id: '4', x: 0.76, y: 0.66 },
+          { id: '5', x: 0.46, y: 0.76 },
+          { id: '6', x: 0.20, y: 0.82 }
+        ],
+        edges: [
+          ['1', '2'], ['1', '5'], ['1', '6'],
+          ['2', '3'], ['2', '5'],
+          ['3', '4'], ['4', '5']
+        ]
+      },
+      {
+        id: 'bfs-slide13',
+        algo: 'BFS',
+        slide: 'Slide 13',
+        shortEn: '4. BFS Wave',
+        shortAr: '4. موجات BFS',
+        titleEn: 'Mission 4: Level-by-Level Wavefront (Slide 13)',
+        titleAr: 'المهمة 4: التوسّع طبقةً فطبقة (الشريحة 13)',
+        goalEn: 'Obey the Queue (FIFO) from 0. Visit ALL unvisited neighbors of the Queue FRONT before moving to the next layer. Spot the Cross Edge!',
+        goalAr: 'اتّبع الطابور (FIFO) من 0. زُر جميع الجيران غير المزورين لرأس الطابور قبل الانتقال إلى الطبقة التالية، ولاحظ الحافة العابرة (Cross Edge)!',
+        start: '0',
+        cycleHunt: false,
+        target: null,
+        nodes: [
+          { id: '0', x: 0.50, y: 0.15, layer: 0 },
+          { id: '1', x: 0.26, y: 0.48, layer: 1 },
+          { id: '2', x: 0.50, y: 0.48, layer: 1 },
+          { id: '3', x: 0.74, y: 0.48, layer: 1 },
+          { id: '4', x: 0.14, y: 0.82, layer: 2 },
+          { id: '5', x: 0.36, y: 0.82, layer: 2 },
+          { id: '6', x: 0.58, y: 0.82, layer: 2 },
+          { id: '7', x: 0.82, y: 0.82, layer: 2 }
+        ],
+        edges: [
+          ['0', '1'], ['0', '2'], ['0', '3'],
+          ['1', '4'], ['1', '5'],
+          ['2', '6'], ['2', '7'],
+          ['3', '7']
+        ]
+      },
+      {
+        id: 'bfs-duel',
+        algo: 'BFS',
+        slide: 'Slides 18–19',
+        shortEn: '5. Shortest Path',
+        shortAr: '5. أقصر مسار',
+        titleEn: 'Mission 5: Shortest Path Duel — BFS vs DFS',
+        titleAr: 'المهمة 5: مواجهة أقصر مسار — BFS ضد DFS',
+        goalEn: 'Reach Target T from S using BFS (minimum edges). Once you lock the 2-edge shortest path, compare it against DFS’s 5-edge detour!',
+        goalAr: 'بَلِّغ الإشارة من S إلى الهدف T بـ BFS (أقل عدد حواف). بعد الفوز بأقصر مسار (حافتان)، قارنه بمسار DFS الطويل (5 حواف)!',
+        start: 'S',
+        cycleHunt: false,
+        target: 'T',
+        dfsDetourPath: ['S', 'B', 'C', 'D', 'E', 'T'],
+        nodes: [
+          { id: 'S', x: 0.12, y: 0.50 },
+          { id: 'A', x: 0.50, y: 0.22 },
+          { id: 'T', x: 0.88, y: 0.50 },
+          { id: 'B', x: 0.26, y: 0.80 },
+          { id: 'C', x: 0.44, y: 0.82 },
+          { id: 'D', x: 0.62, y: 0.82 },
+          { id: 'E', x: 0.78, y: 0.76 }
+        ],
+        edges: [
+          ['S', 'B'], ['S', 'A'],
+          ['A', 'T'],
+          ['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'T']
+        ]
+      }
+    ];
+
+    const PSEUDOCODE = {
+      DFS: [
+        'dfs(v):',
+        '  mark v visited  // Push v to Stack',
+        '  for each neighbor w of v:',
+        '    if w not visited:',
+        '      dfs(w)      // Tree Edge → Go Deeper',
+        '    else if w != parent[v]:',
+        '      flag Back Edge (Cycle!)',
+        '  return          // Pop v (Backtrack)'
+      ],
+      BFS: [
+        'bfs(start):',
+        '  mark start visited; enqueue(start)',
+        '  while queue not empty:',
+        '    u = front(queue) // Active Node',
+        '    for each neighbor w of u:',
+        '      if w not visited:',
+        '        mark w visited; enqueue(w) // Tree Edge',
+        '    dequeue(u)       // Layer neighbor done'
+      ]
+    };
+
+    const I18N = {
+      en: {
+        appTitle: 'Graph Signal: DFS & BFS Lab',
+        appSubtitle: 'You are the algorithm — obey the Stack (LIFO) or Queue (FIFO) to win.',
+        refBtn: 'DFS vs BFS Sheet',
+        soundOn: 'Sound',
+        soundOff: 'Muted',
+        langBtn: 'العربية',
+        integrity: 'Integrity',
+        visited: 'Visited',
+        backtrack: 'Backtrack (Pop)',
+        hint: 'Hint',
+        compareDfs: 'Show DFS Detour',
+        hideDfs: 'Hide DFS Detour',
+        reset: 'Reset',
+        legTree: 'Tree Edge',
+        legBack: 'Back Edge',
+        legCross: 'Cross Edge',
+        discovery: 'Order of Discovery',
+        traceLog: 'Execution Trace',
+        dfsTitle: 'STACK (LIFO)',
+        dfsDesc: 'Push on visit · Pop on backtrack',
+        bfsTitle: 'QUEUE (FIFO)',
+        bfsDesc: 'Enqueue neighbors · Dequeue front',
+        dfsCodeTitle: 'DFS Pseudocode (Slide 8)',
+        bfsCodeTitle: 'BFS Pseudocode (Slide 15)',
+        refModalTitle: 'DFS vs BFS — Lecture Summary (Slides 10, 17, 19)',
+        thFeat: 'Feature',
+        tdStruct: 'Data Structure',
+        tdStrat: 'Strategy',
+        tdDfsStrat: 'Go as deep as possible, then backtrack',
+        tdBfsStrat: 'Explore level by level',
+        tdPath: 'Shortest Path',
+        tdDfsPath: 'Not guaranteed',
+        tdBfsPath: 'Guaranteed (min edges)',
+        tdEdges: 'Edge Types',
+        tdComp: 'Complexity',
+        tdApp: 'Key Applications',
+        tdDfsApp: 'Cycle detection, Connected components, Articulation points',
+        tdBfsApp: 'Shortest path, Connectivity, Level-order traversal',
+        replay: 'Replay Mission',
+        nextMission: 'Next Mission →',
+        allDone: 'All 5 Missions Complete!'
+      },
+      ar: {
+        appTitle: 'مسار البيان: مختبر DFS وBFS',
+        appSubtitle: 'أنت الخوارزمية — التزم قواعد المكدّس (LIFO) أو الطابور (FIFO) لتفوز.',
+        refBtn: 'مقارنة DFS وBFS',
+        soundOn: 'الصوت',
+        soundOff: 'صامت',
+        langBtn: 'English',
+        integrity: 'السلامة',
+        visited: 'المزورة',
+        backtrack: 'تراجع (Pop)',
+        hint: 'تلميح',
+        compareDfs: 'اعرض مسار DFS الطويل',
+        hideDfs: 'أخفِ مسار DFS',
+        reset: 'إعادة',
+        legTree: 'حافة شجرة (Tree)',
+        legBack: 'حافة راجعة (Back)',
+        legCross: 'حافة عابرة (Cross)',
+        discovery: 'ترتيب الاكتشاف (Order of Discovery)',
+        traceLog: 'سجلّ التنفيذ',
+        dfsTitle: 'المكدّس — STACK (LIFO)',
+        dfsDesc: 'دفع (Push) عند الزيارة · سحب (Pop) عند التراجع',
+        bfsTitle: 'الطابور — QUEUE (FIFO)',
+        bfsDesc: 'إدخال الجيران (Enqueue) · إخراج الرأس (Dequeue)',
+        dfsCodeTitle: 'خوارزمية DFS (الشريحة 8)',
+        bfsCodeTitle: 'خوارزمية BFS (الشريحة 15)',
+        refModalTitle: 'ملخص المقارنة — DFS ضد BFS (الشرائح 10 و17 و19)',
+        thFeat: 'الخاصية',
+        tdStruct: 'بنية البيانات',
+        tdStrat: 'الاستراتيجية',
+        tdDfsStrat: 'الغوص إلى أقصى عمق ثم التراجع',
+        tdBfsStrat: 'الاستكشاف طبقةً تلو طبقة',
+        tdPath: 'أقصر مسار',
+        tdDfsPath: 'غير مضمون',
+        tdBfsPath: 'مضمون (أقل عدد حواف)',
+        tdEdges: 'أنواع الحواف',
+        tdComp: 'التعقيد الزمني',
+        tdApp: 'أبرز التطبيقات',
+        tdDfsApp: 'كشف الدورات، المكونات المتصلة، نقاط التمفصل',
+        tdBfsApp: 'أقصر مسار، فحص الترابط، المرور حسب المستويات',
+        replay: 'إعادة المهمة',
+        nextMission: 'المهمة التالية ←',
+        allDone: 'أتممت المهمات الخمس!'
+      }
+    };
+
+    // =========================================================
+    // 2. AUDIO ENGINE (Web Audio API — zero external audio files)
+    // =========================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'visit') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'pop') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.11);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'cycle') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(880, now + 0.07);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(135, now + 0.18);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            const t = now + i * 0.08;
+            o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.1, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+            o.start(t);
+            o.stop(t + 0.28);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors in restricted environments
+      }
+    }
+
+    // =========================================================
+    // 3. DETERMINISTIC GAME STATE
+    // =========================================================
+    let lang = 'en';
+    let currentMissionIdx = 0;
+    const completedMissions = new Set();
+
+    let state = null;
+    let hoveredNode = null;
+    let animFrameId = null;
+    let pulseTime = 0;
+
+    function edgeKey(u, v) {
+      return u < v ? `${u}|${v}` : `${v}|${u}`;
+    }
+
+    function buildAdj(mission) {
+      const adj = {};
+      mission.nodes.forEach(n => { adj[n.id] = []; });
+      mission.edges.forEach(([u, v]) => {
+        adj[u].push(v);
+        adj[v].push(u);
+      });
+      return adj;
+    }
+
+    function initMission(idx) {
+      currentMissionIdx = idx;
+      const m = MISSIONS[idx];
+      const adj = buildAdj(m);
+      const start = m.start;
+
+      state = {
+        mission: m,
+        adj,
+        visited: new Set([start]),
+        finished: new Set(),
+        parent: { [start]: null },
+        depth: { [start]: 0 },
+        discovery: [start],
+        stack: m.algo === 'DFS' ? [start] : [],
+        queue: m.algo === 'BFS' ? [start] : [],
+        treeEdges: new Set(),
+        backEdges: new Set(),
+        crossEdges: new Set(),
+        shortestPathEdges: new Set(),
+        showDfsDetour: false,
+        integrity: 3,
+        steps: 0,
+        activeCodeLine: 1,
+        hintActive: false,
+        status: 'playing', // playing | won | lost
+        feedback: lang === 'en'
+          ? `Started at node ${start}. Click a valid next node!`
+          : `بدأنا من العقدة ${start}. انقر العقدة الصحيحة التالية!`,
+        feedbackTone: 'neutral',
+        logs: [],
+        flashNode: null,
+        flashTime: 0
+      };
+
+      addLog(
+        m.algo === 'DFS'
+          ? (lang === 'en' ? `PUSH ${start} → Stack [${start}]` : `دفع ${start} ← المكدّس [${start}]`)
+          : (lang === 'en' ? `ENQUEUE ${start} → Queue [${start}]` : `إدخال ${start} ← الطابور [${start}]`),
+        'info'
+      );
+
+      document.getElementById('statusOverlay').classList.add('hidden');
+      renderAll();
+    }
+
+    function addLog(text, kind) {
+      state.logs.unshift({ text, kind, step: state.steps });
+      if (state.logs.length > 18) state.logs.pop();
+    }
+
+    function getActiveNode() {
+      if (state.mission.algo === 'DFS') {
+        return state.stack.length ? state.stack[state.stack.length - 1] : null;
+      }
+      return state.queue.length ? state.queue[0] : null;
+    }
+
+    function getUnvisitedNeighbors(u) {
+      if (!u) return [];
+      return state.adj[u].filter(w => !state.visited.has(w));
+    }
+
+    function getUnflaggedBackNeighbors(u) {
+      if (!u || !state.mission.cycleHunt) return [];
+      return state.adj[u].filter(w => {
+        if (!state.visited.has(w)) return false;
+        if (w === state.parent[u]) return false;
+        const k = edgeKey(u, w);
+        return !state.treeEdges.has(k) && !state.backEdges.has(k);
+      });
+    }
+
+    function getTotalCyclesInMission(m) {
+      // In connected undirected graph, fundamental cycles = |E| - |V| + 1
+      return m.edges.length - m.nodes.length + 1;
+    }
+
+    function triggerViolation(msgEn, msgAr, clickedNode) {
+      state.integrity = Math.max(0, state.integrity - 1);
+      state.feedback = lang === 'en' ? msgEn : msgAr;
+      state.feedbackTone = 'error';
+      state.flashNode = clickedNode;
+      state.flashTime = performance.now();
+      playTone('error');
+      addLog(lang === 'en' ? `✕ Rule Violation: ${msgEn}` : `✕ مخالفة: ${msgAr}`, 'error');
+
+      const shell = document.getElementById('canvasShell');
+      shell.classList.remove('shake');
+      void shell.offsetWidth;
+      shell.classList.add('shake');
+
+      if (state.integrity <= 0) {
+        state.status = 'lost';
+        showOverlay(false);
+      }
+      renderAll();
+    }
+
+    function checkWinCondition() {
+      const m = state.mission;
+      if (m.target && state.visited.has(m.target)) {
+        // Reconstruct shortest path
+        let cur = m.target;
+        while (cur && state.parent[cur]) {
+          state.shortestPathEdges.add(edgeKey(cur, state.parent[cur]));
+          cur = state.parent[cur];
+        }
+        state.status = 'won';
+        completedMissions.add(m.id);
+        playTone('win');
+        showOverlay(true);
+        return true;
+      }
+
+      const allVisited = state.visited.size === m.nodes.length;
+      if (m.cycleHunt) {
+        const needed = getTotalCyclesInMission(m);
+        if (allVisited && state.backEdges.size >= needed) {
+          state.status = 'won';
+          completedMissions.add(m.id);
+          playTone('win');
+          showOverlay(true);
+          return true;
+        }
+      } else if (allVisited) {
+        state.status = 'won';
+        completedMissions.add(m.id);
+        playTone('win');
+        showOverlay(true);
+        return true;
+      }
+      return false;
+    }
+
+    // =========================================================
+    // 4. PLAYER MOVE HANDLERS (DFS & BFS)
+    // =========================================================
+    function handleNodeClick(nodeId) {
+      if (!state || state.status !== 'playing') return;
+      const m = state.mission;
+      const active = getActiveNode();
+      if (!active) return;
+
+      state.hintActive = false;
+
+      if (m.algo === 'DFS') {
+        const unvisitedN = getUnvisitedNeighbors(active);
+        const backN = getUnflaggedBackNeighbors(active);
+
+        // Case A: Flagging a back edge in Cycle Hunter mode
+        if (m.cycleHunt && backN.includes(nodeId)) {
+          state.steps++;
+          const k = edgeKey(active, nodeId);
+          state.backEdges.add(k);
+          state.activeCodeLine = 6;
+          state.feedback = lang === 'en'
+            ? `Back Edge (${active} → ${nodeId}) flagged! Cycle detected because ${nodeId} is already visited and not ${active}'s parent.`
+            : `كشفتَ الحافة الراجعة (${active} ← ${nodeId})! توجد دورة لأن ${nodeId} مزورة مسبقًا وليست الأب المباشر لـ ${active}.`;
+          state.feedbackTone = 'cycle';
+          playTone('cycle');
+          addLog(lang === 'en' ? `⚡ BACK EDGE ${active}–${nodeId} (Cycle!)` : `⚡ حافة راجعة ${active}–${nodeId} (دورة!)`, 'cycle');
+          checkWinCondition();
+          renderAll();
+          return;
+        }
+
+        // Case B: Valid unvisited neighbor of Stack TOP
+        if (unvisitedN.includes(nodeId)) {
+          state.steps++;
+          state.visited.add(nodeId);
+          state.parent[nodeId] = active;
+          state.depth[nodeId] = state.depth[active] + 1;
+          state.discovery.push(nodeId);
+          state.treeEdges.add(edgeKey(active, nodeId));
+          state.stack.push(nodeId);
+          state.activeCodeLine = 4;
+
+          // Auto-mark passive back edges in non-cycleHunt DFS missions
+          if (!m.cycleHunt) {
+            state.adj[nodeId].forEach(nbr => {
+              if (state.visited.has(nbr) && nbr !== active) {
+                const ek = edgeKey(nodeId, nbr);
+                if (!state.treeEdges.has(ek)) state.backEdges.add(ek);
+              }
+            });
+          }
+
+          state.feedback = lang === 'en'
+            ? `Visited ${nodeId} via Tree Edge (${active} → ${nodeId}) and PUSHED ${nodeId} onto Stack.`
+            : `زرتَ ${nodeId} بحافة شجرة (${active} ← ${nodeId}) ودفعتَ ${nodeId} إلى أعلى المكدّس.`;
+          state.feedbackTone = 'ok';
+          playTone('visit');
+          addLog(lang === 'en' ? `PUSH ${nodeId} (Tree ${active}→${nodeId})` : `دفع ${nodeId} (شجرة ${active}←${nodeId})`, 'ok');
+          checkWinCondition();
+          renderAll();
+          return;
+        }
+
+        // Case C: Invalid clicks -> explain exact DFS rule!
+        if (unvisitedN.length === 0 && backN.length === 0) {
+          triggerViolation(
+            `Node ${active} is a dead end! Click "Backtrack (Pop)" to return up the Stack.`,
+            `العقدة ${active} طريق مسدود! انقر «تراجع (Pop)» للعودة في المكدّس.`,
+            nodeId
+          );
+          return;
+        }
+        if (m.cycleHunt && unvisitedN.length === 0 && backN.length > 0) {
+          triggerViolation(
+            `Node ${active} has an unflagged Back Edge to [${backN.join(', ')}] — click it to catch the cycle!`,
+            `للعقدة ${active} حافة راجعة لم تُمَيَّز نحو [${backN.join('، ')}] — انقرها لكشف الدورة!`,
+            nodeId
+          );
+          return;
+        }
+        if (state.visited.has(nodeId)) {
+          triggerViolation(
+            `${nodeId} is already visited! Pick an unvisited neighbor of Stack TOP (${active}).`,
+            `${nodeId} مزورة من قبل! اختر جارًا غير مزور لأعلى المكدّس (${active}).`,
+            nodeId
+          );
+          return;
+        }
+        triggerViolation(
+          `${nodeId} is NOT connected to Stack TOP (${active}). DFS must step from ${active} first!`,
+          `${nodeId} لا تتصل بأعلى المكدّس (${active}). يجب أن تخطو من ${active} أولًا!`,
+          nodeId
+        );
+      } else {
+        // BFS RULES
+        const unvisitedN = getUnvisitedNeighbors(active);
+
+        if (unvisitedN.includes(nodeId)) {
+          state.steps++;
+          state.visited.add(nodeId);
+          state.parent[nodeId] = active;
+          state.depth[nodeId] = state.depth[active] + 1;
+          state.discovery.push(nodeId);
+          state.treeEdges.add(edgeKey(active, nodeId));
+          state.queue.push(nodeId);
+          state.activeCodeLine = 6;
+
+          // Detect cross edges connected to newly visited node
+          state.adj[nodeId].forEach(nbr => {
+            if (state.visited.has(nbr) && nbr !== active) {
+              const ek = edgeKey(nodeId, nbr);
+              if (!state.treeEdges.has(ek)) state.crossEdges.add(ek);
+            }
+          });
+
+          playTone('visit');
+          addLog(
+            lang === 'en'
+              ? `ENQUEUE ${nodeId} (Layer ${state.depth[nodeId]}, from ${active})`
+              : `إدخال ${nodeId} (الطبقة ${state.depth[nodeId]}، من ${active})`,
+            'ok'
+          );
+
+          if (checkWinCondition()) {
+            renderAll();
+            return;
+          }
+
+          // Auto-dequeue front nodes that have no unvisited neighbors left
+          const dequeued = [];
+          while (state.queue.length > 0 && getUnvisitedNeighbors(state.queue[0]).length === 0) {
+            const doneNode = state.queue.shift();
+            state.finished.add(doneNode);
+            dequeued.push(doneNode);
+            // Mark any remaining cross edges touching doneNode
+            state.adj[doneNode].forEach(nbr => {
+              const ek = edgeKey(doneNode, nbr);
+              if (state.visited.has(nbr) && !state.treeEdges.has(ek)) {
+                state.crossEdges.add(ek);
+              }
+            });
+          }
+
+          if (dequeued.length > 0) {
+            state.activeCodeLine = 7;
+            const nextFront = state.queue[0];
+            addLog(
+              lang === 'en'
+                ? `DEQUEUE ${dequeued.join(', ')} → Front is now ${nextFront || 'empty'}`
+                : `إخراج ${dequeued.join('، ')} ← الرأس الآن ${nextFront || 'فارغ'}`,
+              'info'
+            );
+            state.feedback = lang === 'en'
+              ? `Enqueued ${nodeId}. Finished ${dequeued.join(', ')} → Queue FRONT moves to ${nextFront}!`
+              : `أُدخلت ${nodeId} في الطابور. اكتمل جيران ${dequeued.join('، ')} ← انتقل رأس الطابور إلى ${nextFront}!`;
+          } else {
+            state.feedback = lang === 'en'
+              ? `Enqueued ${nodeId} (Layer ${state.depth[nodeId]}). Finish remaining neighbors of Queue FRONT (${active})!`
+              : `أُدخلت ${nodeId} (الطبقة ${state.depth[nodeId]}). أتمّ بقية جيران رأس الطابور (${active})!`;
+          }
+          state.feedbackTone = 'ok';
+          renderAll();
+          return;
+        }
+
+        // Invalid BFS move
+        if (state.visited.has(nodeId)) {
+          triggerViolation(
+            `${nodeId} is already visited! Visit an unvisited neighbor of Queue FRONT (${active}).`,
+            `${nodeId} مزورة مسبقًا! زُر جارًا غير مزور لرأس الطابور (${active}).`,
+            nodeId
+          );
+          return;
+        }
+        triggerViolation(
+          `Queue Violation! BFS must finish ALL neighbors of FRONT (${active}) before jumping to ${nodeId}.`,
+          `مخالفة الطابور! يجب إتمام جميع جيران الرأس (${active}) قبل القفز إلى ${nodeId}.`,
+          nodeId
+        );
+      }
+    }
+
+    function handleBacktrack() {
+      if (!state || state.status !== 'playing' || state.mission.algo !== 'DFS') return;
+      const active = getActiveNode();
+      if (!active) return;
+
+      const unvisitedN = getUnvisitedNeighbors(active);
+      const backN = getUnflaggedBackNeighbors(active);
+
+      if (unvisitedN.length > 0) {
+        triggerViolation(
+          `Cannot Backtrack yet! ${active} still has unvisited neighbor(s): ${unvisitedN.join(', ')}.`,
+          `لا تراجع الآن! ما زال للعقدة ${active} جيران غير مزورين: ${unvisitedN.join('، ')}.`,
+          active
+        );
+        return;
+      }
+      if (state.mission.cycleHunt && backN.length > 0) {
+        triggerViolation(
+          `Don't leave ${active} yet! Flag its Back Edge to ${backN.join(', ')} first.`,
+          `لا تغادر ${active} بعد! ميّز الحافة الراجعة نحو ${backN.join('، ')} أولًا.`,
+          active
+        );
+        return;
+      }
+
+      state.steps++;
+      const popped = state.stack.pop();
+      state.finished.add(popped);
+      state.activeCodeLine = 7;
+      playTone('pop');
+
+      const newTop = getActiveNode();
+      state.feedback = lang === 'en'
+        ? `POPPED ${popped} (Backtracked). Stack TOP is now ${newTop || 'empty'}.`
+        : `سُحبت ${popped} (تراجع). أعلى المكدّس الآن ${newTop || 'فارغ'}.`;
+      state.feedbackTone = 'info';
+      addLog(lang === 'en' ? `POP ${popped} → Backtrack to ${newTop || 'done'}` : `سحب ${popped} ← تراجع إلى ${newTop || 'النهاية'}`, 'info');
+      renderAll();
+    }
+
+    function handleHint() {
+      if (!state || state.status !== 'playing') return;
+      state.hintActive = true;
+      const active = getActiveNode();
+      const unvisitedN = getUnvisitedNeighbors(active);
+      const backN = getUnflaggedBackNeighbors(active);
+
+      if (state.mission.algo === 'DFS') {
+        if (unvisitedN.length > 0) {
+          state.feedback = lang === 'en'
+            ? `Hint: Click an unvisited neighbor of ${active} → [ ${unvisitedN.join(' or ')} ]`
+            : `تلميح: انقر جارًا غير مزور للعقدة ${active} ← [ ${unvisitedN.join(' أو ')} ]`;
+        } else if (backN.length > 0) {
+          state.feedback = lang === 'en'
+            ? `Hint: Click visited node [ ${backN.join(', ')} ] to flag the Back Edge (Cycle)!`
+            : `تلميح: انقر العقدة المزورة [ ${backN.join('، ')} ] لتمييز الحافة الراجعة وكشف الدورة!`;
+        } else {
+          state.feedback = lang === 'en'
+            ? `Hint: ${active} has no unvisited neighbors left — click "Backtrack (Pop)"!`
+            : `تلميح: لم يبقَ لـ ${active} جيران غير مزورين — انقر «تراجع (Pop)»!`;
+        }
+      } else {
+        state.feedback = lang === 'en'
+          ? `Hint: Queue FRONT is ${active}. Click one of its unvisited neighbors → [ ${unvisitedN.join(', ')} ]`
+          : `تلميح: رأس الطابور هو ${active}. انقر أحد جيرانه غير المزورين ← [ ${unvisitedN.join('، ')} ]`;
+      }
+      state.feedbackTone = 'info';
+      renderAll();
+    }
+
+    function showOverlay(won) {
+      const m = state.mission;
+      const overlay = document.getElementById('statusOverlay');
+      const icon = document.getElementById('overlayIcon');
+      const title = document.getElementById('overlayTitle');
+      const desc = document.getElementById('overlayDesc');
+      const stats = document.getElementById('overlayStats');
+      const btnNext = document.getElementById('btnOverlayNext');
+      const btnReplay = document.getElementById('btnOverlayReplay');
+      const btnCompare = document.getElementById('btnOverlayCompare');
+      const t = I18N[lang];
+
+      overlay.classList.remove('hidden');
+      btnReplay.textContent = t.replay;
+
+      if (won) {
+        icon.textContent = '🏆';
+        title.textContent = lang === 'en' ? `${m.shortEn} — Cleared!` : `أحسنت! أتممت ${m.shortAr}`;
+        if (m.id === 'bfs-duel') {
+          desc.textContent = lang === 'en'
+            ? 'BFS guaranteed the 2-edge shortest path (S → A → T). Click below to overlay DFS’s 5-edge detour on the same graph!'
+            : 'ضمنت BFS أقصر مسار بحافتين (S → A → T). انقر أدناه لترى مسار DFS الطويل (5 حواف) على البيان نفسه!';
+          btnCompare.classList.remove('hidden');
+          btnCompare.textContent = t.compareDfs;
+        } else {
+          btnCompare.classList.add('hidden');
+          desc.textContent = lang === 'en'
+            ? `You executed ${m.algo} cleanly using ${m.algo === 'DFS' ? 'the Stack (LIFO)' : 'the Queue (FIFO)'}.`
+            : `نفّذت خوارزمية ${m.algo} بدقة وفق قواعد ${m.algo === 'DFS' ? 'المكدّس (LIFO)' : 'الطابور (FIFO)'}.`;
+        }
+        stats.textContent = `${lang === 'en' ? 'Order' : 'الترتيب'}: ${state.discovery.join(' → ')}  |  Tree: ${state.treeEdges.size} · Back: ${state.backEdges.size} · Cross: ${state.crossEdges.size}`;
+        if (currentMissionIdx < MISSIONS.length - 1) {
+          btnNext.classList.remove('hidden');
+          btnNext.textContent = t.nextMission;
+        } else {
+          btnNext.classList.add('hidden');
+        }
+      } else {
+        icon.textContent = '⚠️';
+        title.textContent = lang === 'en' ? 'Algorithm Halted' : 'توقفت الخوارزمية';
+        desc.textContent = lang === 'en'
+          ? 'Three rule violations broke the traversal. Reset and watch the Stack/Queue TOP or FRONT carefully.'
+          : 'ثلاث مخالفات أوقفت المسار. أعد المحاولة وراقب أعلى المكدّس أو رأس الطابور بدقة.';
+        stats.textContent = `${lang === 'en' ? 'Reached' : 'بلغتَ'}: ${state.discovery.join(' → ')}`;
+        btnCompare.classList.add('hidden');
+        btnNext.classList.add('hidden');
+      }
+    }
+
+    // =========================================================
+    // 5. RENDERING UI + CANVAS
+    // =========================================================
+    function renderMissionBar() {
+      const bar = document.getElementById('missionBar');
+      bar.innerHTML = '';
+      MISSIONS.forEach((m, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = i === currentMissionIdx;
+        const isDone = completedMissions.has(m.id);
+        btn.className = `mission-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+          isActive
+            ? 'active'
+            : 'bg-slate-900/75 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white'
+        }`;
+        const dotColor = m.algo === 'DFS' ? 'bg-amber-400' : 'bg-cyan-400';
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${lang === 'en' ? m.shortEn : m.shortAr}</span>${isDone ? '<span class="text-emerald-400">✓</span>' : ''}`;
+        btn.addEventListener('click', () => initMission(i));
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderStaticLabels() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ar', lang === 'ar');
+
+      document.getElementById('appTitle').textContent = t.appTitle;
+      document.getElementById('appSubtitle').textContent = t.appSubtitle;
+      document.getElementById('lblRefBtn').textContent = t.refBtn;
+      document.getElementById('lblSound').textContent = soundEnabled ? t.soundOn : t.soundOff;
+      document.getElementById('btnLang').textContent = t.langBtn;
+      document.getElementById('lblIntegrity').textContent = t.integrity;
+      document.getElementById('lblVisited').textContent = t.visited;
+      document.getElementById('lblBacktrack').textContent = t.backtrack;
+      document.getElementById('lblHint').textContent = t.hint;
+      document.getElementById('lblCompareDfs').textContent = state && state.showDfsDetour ? t.hideDfs : t.compareDfs;
+      document.getElementById('lblReset').textContent = t.reset;
+      document.getElementById('legTree').textContent = t.legTree;
+      document.getElementById('legBack').textContent = t.legBack;
+      document.getElementById('legCross').textContent = t.legCross;
+      document.getElementById('lblDiscovery').textContent = t.discovery;
+      document.getElementById('lblTraceLog').textContent = t.traceLog;
+
+      document.getElementById('refModalTitle').textContent = t.refModalTitle;
+      document.getElementById('thFeat').textContent = t.thFeat;
+      document.getElementById('tdStruct').textContent = t.tdStruct;
+      document.getElementById('tdStrat').textContent = t.tdStrat;
+      document.getElementById('tdDfsStrat').textContent = t.tdDfsStrat;
+      document.getElementById('tdBfsStrat').textContent = t.tdBfsStrat;
+      document.getElementById('tdPath').textContent = t.tdPath;
+      document.getElementById('tdDfsPath').textContent = t.tdDfsPath;
+      document.getElementById('tdBfsPath').textContent = t.tdBfsPath;
+      document.getElementById('tdEdges').textContent = t.tdEdges;
+      document.getElementById('tdComp').textContent = t.tdComp;
+      document.getElementById('tdApp').textContent = t.tdApp;
+      document.getElementById('tdDfsApp').textContent = t.tdDfsApp;
+      document.getElementById('tdBfsApp').textContent = t.tdBfsApp;
+    }
+
+    function renderAll() {
+      renderStaticLabels();
+      renderMissionBar();
+
+      const m = state.mission;
+      const t = I18N[lang];
+      const active = getActiveNode();
+
+      // Objective card
+      const badge = document.getElementById('algoBadge');
+      if (m.algo === 'DFS') {
+        badge.textContent = 'DFS · STACK';
+        badge.className = 'mono text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0';
+      } else {
+        badge.textContent = 'BFS · QUEUE';
+        badge.className = 'mono text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shrink-0';
+      }
+      document.getElementById('missionTitle').textContent = lang === 'en' ? m.titleEn : m.titleAr;
+      document.getElementById('missionGoal').textContent = lang === 'en' ? m.goalEn : m.goalAr;
+
+      // Integrity & Progress
+      document.getElementById('integrityDisplay').textContent = '❤️'.repeat(state.integrity) + '🖤'.repeat(3 - state.integrity);
+      document.getElementById('progressDisplay').textContent = m.cycleHunt
+        ? `${state.visited.size}/${m.nodes.length} · ⚡${state.backEdges.size}/${getTotalCyclesInMission(m)}`
+        : `${state.visited.size} / ${m.nodes.length}`;
+
+      // Feedback banner
+      const fb = document.getElementById('feedbackText');
+      fb.textContent = state.feedback;
+      fb.className = state.feedbackTone === 'error'
+        ? 'text-rose-300 font-semibold'
+        : state.feedbackTone === 'cycle'
+          ? 'text-amber-300 font-semibold'
+          : state.feedbackTone === 'ok'
+            ? 'text-emerald-300 font-medium'
+            : 'text-slate-200';
+      document.getElementById('stepCounter').textContent = `${lang === 'en' ? 'Steps' : 'الخطوات'}: ${state.steps}`;
+
+      // Buttons
+      const btnBacktrack = document.getElementById('btnBacktrack');
+      if (m.algo === 'DFS') {
+        btnBacktrack.classList.remove('hidden');
+        const unv = getUnvisitedNeighbors(active);
+        const bck = getUnflaggedBackNeighbors(active);
+        btnBacktrack.disabled = state.status !== 'playing' || state.stack.length <= 1;
+        if (state.status === 'playing' && unv.length === 0 && bck.length === 0 && state.stack.length > 1) {
+          btnBacktrack.classList.add('ring-2', 'ring-amber-300');
+        } else {
+          btnBacktrack.classList.remove('ring-2', 'ring-amber-300');
+        }
+      } else {
+        btnBacktrack.classList.add('hidden');
+      }
+
+      const btnCompare = document.getElementById('btnCompareDfs');
+      if (m.id === 'bfs-duel' && state.status === 'won') {
+        btnCompare.classList.remove('hidden');
+      } else {
+        btnCompare.classList.add('hidden');
+      }
+
+      // Order of Discovery
+      const strip = document.getElementById('discoveryStrip');
+      strip.innerHTML = '';
+      state.discovery.forEach((id, i) => {
+        const chip = document.createElement('span');
+        chip.className = 'mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-white';
+        chip.textContent = id;
+        strip.appendChild(chip);
+        if (i < state.discovery.length - 1) {
+          const arrow = document.createElement('span');
+          arrow.className = 'text-slate-500 text-xs';
+          arrow.textContent = lang === 'ar' ? '←' : '→';
+          strip.appendChild(arrow);
+        }
+      });
+      document.getElementById('edgeCounts').textContent = `Tree: ${state.treeEdges.size} · Back: ${state.backEdges.size} · Cross: ${state.crossEdges.size}`;
+
+      // Data structure panel
+      document.getElementById('dsTitle').textContent = m.algo === 'DFS' ? t.dfsTitle : t.bfsTitle;
+      document.getElementById('dsDesc').textContent = m.algo === 'DFS' ? t.dfsDesc : t.bfsDesc;
+      const dsPill = document.getElementById('dsActivePill');
+      if (m.algo === 'DFS') {
+        dsPill.textContent = `TOP: ${active || '—'}`;
+        dsPill.className = 'mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/35';
+      } else {
+        dsPill.textContent = `FRONT: ${active || '—'}`;
+        dsPill.className = 'mono text-xs font-bold px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/35';
+      }
+
+      const dsContainer = document.getElementById('dsContainer');
+      dsContainer.innerHTML = '';
+      if (m.algo === 'DFS') {
+        // Render Stack TOP at top
+        const reversed = [...state.stack].reverse();
+        if (reversed.length === 0) {
+          dsContainer.innerHTML = `<div class="text-xs text-slate-500 text-center py-6 mono">Stack Empty</div>`;
+        } else {
+          reversed.forEach((id, idx) => {
+            const isTop = idx === 0;
+            const row = document.createElement('div');
+            row.className = `stack-item flex items-center justify-between px-3 py-1.5 rounded-lg mono text-xs font-bold border ${
+              isTop
+                ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
+                : 'bg-slate-900/90 border-slate-800 text-slate-300'
+            }`;
+            row.innerHTML = `<span>Node ${id}</span><span class="text-[10px] uppercase ${isTop ? 'text-amber-300' : 'text-slate-500'}">${isTop ? '← TOP' : `depth ${state.depth[id]}`}</span>`;
+            dsContainer.appendChild(row);
+          });
+        }
+      } else {
+        if (state.queue.length === 0) {
+          dsContainer.innerHTML = `<div class="text-xs text-slate-500 text-center py-6 mono">Queue Empty</div>`;
+        } else {
+          state.queue.forEach((id, idx) => {
+            const isFront = idx === 0;
+            const isRear = idx === state.queue.length - 1;
+            const row = document.createElement('div');
+            row.className = `stack-item flex items-center justify-between px-3 py-1.5 rounded-lg mono text-xs font-bold border ${
+              isFront
+                ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-100'
+                : 'bg-slate-900/90 border-slate-800 text-slate-300'
+            }`;
+            const tag = isFront ? 'FRONT →' : (isRear ? '← REAR' : `Layer ${state.depth[id]}`);
+            row.innerHTML = `<span>Node ${id}</span><span class="text-[10px] uppercase ${isFront ? 'text-cyan-300' : 'text-slate-500'}">${tag}</span>`;
+            dsContainer.appendChild(row);
+          });
+        }
+      }
+
+      // Pseudocode
+      document.getElementById('codeTitle').textContent = m.algo === 'DFS' ? t.dfsCodeTitle : t.bfsCodeTitle;
+      const codeBox = document.getElementById('pseudocodeBox');
+      codeBox.innerHTML = '';
+      PSEUDOCODE[m.algo].forEach((line, i) => {
+        const div = document.createElement('div');
+        const activeClass = i === state.activeCodeLine ? (m.algo === 'DFS' ? 'active-dfs' : 'active-bfs') : '';
+        div.className = `code-line px-2 py-0.5 rounded ${activeClass}`;
+        div.textContent = line;
+        codeBox.appendChild(div);
+      });
+
+      // Trace log
+      const logBox = document.getElementById('traceLog');
+      logBox.innerHTML = '';
+      state.logs.forEach(item => {
+        const div = document.createElement('div');
+        const color = item.kind === 'error'
+          ? 'text-rose-300 bg-rose-500/10 border-rose-500/20'
+          : item.kind === 'cycle'
+            ? 'text-amber-300 bg-amber-500/10 border-amber-500/20'
+            : item.kind === 'ok'
+              ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20'
+              : 'text-slate-300 bg-slate-900/70 border-slate-800';
+        div.className = `mono text-[11px] px-2.5 py-1 rounded-lg border ${color}`;
+        div.textContent = item.text;
+        logBox.appendChild(div);
+      });
+
+      drawCanvas();
+    }
+
+    // =========================================================
+    // 6. CANVAS GRAPH RENDERER
+    // =========================================================
+    const canvas = document.getElementById('graphCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasW = 600;
+    let canvasH = 380;
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvasWrap');
+      const rect = wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasW = Math.max(280, rect.width);
+      canvasH = Math.max(280, rect.height);
+      canvas.width = Math.floor(canvasW * dpr);
+      canvas.height = Math.floor(canvasH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCanvas();
+    }
+
+    function getNodePos(n) {
+      const padX = Math.max(36, canvasW * 0.08);
+      const padY = Math.max(36, canvasH * 0.10);
+      return {
+        x: padX + n.x * (canvasW - padX * 2),
+        y: padY + n.y * (canvasH - padY * 2)
+      };
+    }
+
+    function getNodeRadius() {
+      return Math.max(18, Math.min(25, Math.min(canvasW, canvasH) * 0.062));
+    }
+
+    function drawCanvas() {
+      if (!state) return;
+      const m = state.mission;
+      const active = getActiveNode();
+      const r = getNodeRadius();
+      const now = performance.now();
+
+      ctx.clearRect(0, 0, canvasW, canvasH);
+
+      // Subtle background grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.05)';
+      ctx.lineWidth = 1;
+      const step = 32;
+      for (let x = 0; x < canvasW; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvasH); ctx.stroke();
+      }
+      for (let y = 0; y < canvasH; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvasW, y); ctx.stroke();
+      }
+
+      // Layer guide bands for BFS Slide 13
+      if (m.id === 'bfs-slide13') {
+        const layers = [
+          { y: 0.15, label: 'Layer 0' },
+          { y: 0.48, label: 'Layer 1' },
+          { y: 0.82, label: 'Layer 2' }
+        ];
+        layers.forEach(L => {
+          const py = Math.max(36, canvasH * 0.10) + L.y * (canvasH - Math.max(36, canvasH * 0.10) * 2);
+          ctx.save();
+          ctx.setLineDash([4, 6]);
+          ctx.strokeStyle = 'rgba(34, 211, 238, 0.12)';
+          ctx.beginPath(); ctx.moveTo(16, py); ctx.lineTo(canvasW - 16, py); ctx.stroke();
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+          ctx.font = '600 11px JetBrains Mono, monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(L.label, 14, py - 8);
+          ctx.restore();
+        });
+      }
+
+      const posMap = {};
+      m.nodes.forEach(n => { posMap[n.id] = getNodePos(n); });
+
+      // DFS Detour overlay for Mission 5
+      const detourSet = new Set();
+      if (state.showDfsDetour && m.dfsDetourPath) {
+        for (let i = 0; i < m.dfsDetourPath.length - 1; i++) {
+          detourSet.add(edgeKey(m.dfsDetourPath[i], m.dfsDetourPath[i + 1]));
+        }
+      }
+
+      // Draw edges
+      m.edges.forEach(([u, v]) => {
+        const p1 = posMap[u];
+        const p2 = posMap[v];
+        const k = edgeKey(u, v);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+
+        if (state.shortestPathEdges.has(k)) {
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 5;
+          ctx.shadowColor = 'rgba(16, 185, 129, 0.75)';
+          ctx.shadowBlur = 12;
+        } else if (detourSet.has(k)) {
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 4;
+          ctx.setLineDash([8, 5]);
+          ctx.shadowColor = 'rgba(245, 158, 11, 0.6)';
+          ctx.shadowBlur = 8;
+        } else if (state.backEdges.has(k)) {
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 3.2;
+          ctx.setLineDash([7, 5]);
+          ctx.shadowColor = 'rgba(244, 63, 94, 0.55)';
+          ctx.shadowBlur = 8;
+        } else if (state.crossEdges.has(k)) {
+          ctx.strokeStyle = '#a78bfa';
+          ctx.lineWidth = 2.8;
+          ctx.setLineDash([5, 5]);
+        } else if (state.treeEdges.has(k)) {
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 3.2;
+        } else {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+          ctx.lineWidth = 2;
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Hint candidates
+      const hintTargets = new Set();
+      if (state.hintActive && active) {
+        getUnvisitedNeighbors(active).forEach(x => hintTargets.add(x));
+        getUnflaggedBackNeighbors(active).forEach(x => hintTargets.add(x));
+      }
+
+      // Draw nodes
+      const pulse = 0.5 + 0.5 * Math.sin(pulseTime * 0.006);
+      m.nodes.forEach(n => {
+        const p = posMap[n.id];
+        const isActive = n.id === active && state.status === 'playing';
+        const isVisited = state.visited.has(n.id);
+        const isFinished = state.finished.has(n.id);
+        const isTarget = n.id === m.target;
+        const isHovered = n.id === hoveredNode;
+        const isHint = hintTargets.has(n.id);
+        const isFlashError = state.flashNode === n.id && (now - state.flashTime < 450);
+
+        // Pulsing outer ring for active node or hint target
+        if (isActive || isHint) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r + 5 + pulse * 5, 0, Math.PI * 2);
+          ctx.strokeStyle = isHint
+            ? `rgba(16, 185, 129, ${0.45 + pulse * 0.45})`
+            : (m.algo === 'DFS'
+              ? `rgba(245, 158, 11, ${0.45 + pulse * 0.45})`
+              : `rgba(34, 211, 238, ${0.45 + pulse * 0.45})`);
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Node fill & border
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, isHovered ? r + 2 : r, 0, Math.PI * 2);
+
+        if (isFlashError) {
+          ctx.fillStyle = '#be123c';
+          ctx.strokeStyle = '#fda4af';
+          ctx.lineWidth = 3;
+        } else if (isActive) {
+          ctx.fillStyle = m.algo === 'DFS' ? '#d97706' : '#0891b2';
+          ctx.strokeStyle = m.algo === 'DFS' ? '#fde68a' : '#a5f3fc';
+          ctx.lineWidth = 3;
+        } else if (isFinished) {
+          ctx.fillStyle = '#1e293b';
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 2.5;
+        } else if (isVisited) {
+          ctx.fillStyle = m.algo === 'DFS' ? '#78350f' : '#164e63';
+          ctx.strokeStyle = m.algo === 'DFS' ? '#f59e0b' : '#22d3ee';
+          ctx.lineWidth = 2.5;
+        } else if (isTarget) {
+          ctx.fillStyle = '#1e1b4b';
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2.5;
+        } else {
+          ctx.fillStyle = '#0f172a';
+          ctx.strokeStyle = isHovered ? '#94a3b8' : '#475569';
+          ctx.lineWidth = 2;
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        // Node label
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = `800 ${Math.round(r * 0.78)}px JetBrains Mono, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.id, p.x, p.y + 1);
+
+        // Discovery order tiny badge
+        const orderIdx = state.discovery.indexOf(n.id);
+        if (orderIdx !== -1) {
+          const bx = p.x + r * 0.76;
+          const by = p.y - r * 0.76;
+          ctx.beginPath();
+          ctx.arc(bx, by, 9, 0, Math.PI * 2);
+          ctx.fillStyle = '#10b981';
+          ctx.fill();
+          ctx.fillStyle = '#022c22';
+          ctx.font = '800 10px JetBrains Mono, monospace';
+          ctx.fillText(String(orderIdx + 1), bx, by + 0.5);
+        }
+
+        // Target tag for Mission 5
+        if (isTarget) {
+          ctx.fillStyle = '#34d399';
+          ctx.font = '700 10px Inter, sans-serif';
+          ctx.fillText('TARGET', p.x, p.y + r + 13);
+        }
+        ctx.restore();
+      });
+
+      // Legend badge for Mission 5 comparison
+      if (state.showDfsDetour && m.id === 'bfs-duel') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(12, 12, 232, 46, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '700 11px JetBrains Mono, monospace';
+        ctx.fillStyle = '#34d399';
+        ctx.textAlign = 'left';
+        ctx.fillText('BFS Shortest: S→A→T (2 edges)', 22, 30);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('DFS Detour:   S→B→C→D→E→T (5)', 22, 47);
+        ctx.restore();
+      }
+    }
+
+    function hitTestNode(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const r = getNodeRadius() + 8;
+      for (const n of state.mission.nodes) {
+        const p = getNodePos(n);
+        if (Math.hypot(x - p.x, y - p.y) <= r) return n.id;
+      }
+      return null;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const hit = hitTestNode(e.clientX, e.clientY);
+      if (hit) handleNodeClick(hit);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const hit = hitTestNode(e.clientX, e.clientY);
+      if (hit !== hoveredNode) {
+        hoveredNode = hit;
+        canvas.style.cursor = hit ? 'pointer' : 'default';
+      }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      hoveredNode = null;
+    });
+
+    // =========================================================
+    // 7. CONTROLS & LIFECYCLE
+    // =========================================================
+    document.getElementById('btnBacktrack').addEventListener('click', handleBacktrack);
+    document.getElementById('btnHint').addEventListener('click', handleHint);
+    document.getElementById('btnReset').addEventListener('click', () => initMission(currentMissionIdx));
+
+    document.getElementById('btnCompareDfs').addEventListener('click', () => {
+      state.showDfsDetour = !state.showDfsDetour;
+      renderAll();
+    });
+
+    document.getElementById('btnOverlayCompare').addEventListener('click', () => {
+      state.showDfsDetour = true;
+      document.getElementById('statusOverlay').classList.add('hidden');
+      renderAll();
+    });
+
+    document.getElementById('btnOverlayReplay').addEventListener('click', () => {
+      initMission(currentMissionIdx);
+    });
+
+    document.getElementById('btnOverlayNext').addEventListener('click', () => {
+      if (currentMissionIdx < MISSIONS.length - 1) {
+        initMission(currentMissionIdx + 1);
+      }
+    });
+
+    document.getElementById('btnSound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btnSound').firstChild.textContent = soundEnabled ? '🔊 ' : '🔇 ';
+      renderStaticLabels();
+    });
+
+    document.getElementById('btnLang').addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
+      renderAll();
+    });
+
+    document.getElementById('btnRefModal').addEventListener('click', () => {
+      document.getElementById('refModal').classList.remove('hidden');
+    });
+
+    document.getElementById('btnCloseRef').addEventListener('click', () => {
+      document.getElementById('refModal').classList.add('hidden');
+    });
+
+    document.getElementById('refModal').addEventListener('click', (e) => {
+      if (e.target.id === 'refModal') document.getElementById('refModal').classList.add('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('refModal').classList.add('hidden');
+      } else if ((e.key === 'Backspace' || e.key === 'b' || e.key === 'B') && state && state.mission.algo === 'DFS') {
+        handleBacktrack();
+      } else if (e.key === 'h' || e.key === 'H') {
+        handleHint();
+      } else if (e.key === 'r' || e.key === 'R') {
+        initMission(currentMissionIdx);
+      }
+    });
+
+    function loop(ts) {
+      pulseTime = ts;
+      drawCanvas();
+      animFrameId = requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      initMission(0);
+      resizeCanvas();
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animFrameId = requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>
