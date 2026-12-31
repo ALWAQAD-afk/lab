@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس التفاعلي: مادة القدس (ص 70 إلى النهاية)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F5F6F3; --side:#FBFBFA; --card:#FFFFFF; --soft:#F1F2EF; --ink:#1D2320; --muted:#5E6862; --line:#DFE3DD; --line2:#EEF0EC;
+  --accent:#1E6B62; --accent-ink:#FFFFFF; --accent-soft:#E3EFEC; --accent-line:#9FC3BC; --ar-bg:#F7FBFA;
+  --amber:#A8661B; --amber-dot:#D9A35B; --amber-soft:#FBF4EA; --amber-line:#EBD6B8; --amber-ink:#8A5414;
+  --good:#2F7A4B; --good-soft:#E4F2E9; --good-line:#BFDCC9; --bad:#B0432F; --bad-soft:#F8E4DF; --bad-line:#EBC7BC; --track:#E6EAE4;
+  --f-head:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-body:"IBM Plex Sans Arabic",Tahoma,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121614; --side:#161B19; --card:#1B211F; --soft:#222927; --ink:#E6ECE9; --muted:#9BA7A1; --line:#2E3733; --line2:#262E2B;
+  --accent:#6CC3B6; --accent-ink:#0E1513; --accent-soft:#1E3632; --accent-line:#2F5D56; --ar-bg:#18282A;
+  --amber:#E0A458; --amber-dot:#C78B3E; --amber-soft:#2C2418; --amber-line:#4A3A22; --amber-ink:#E8B676;
+  --good:#6CCB92; --good-soft:#1A3326; --good-line:#2E5A41; --bad:#EE8C78; --bad-soft:#3A221D; --bad-line:#5E342B; --track:#2A322F; color-scheme:dark }}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body)}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0} ul,ol{margin:0;padding-right:22px} li+li{margin-top:6px} b{font-weight:700}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}
+.mono{font-family:var(--f-mono)} .muted{color:var(--muted)}
+.lbl{font:600 12px/1.4 var(--f-body);color:var(--muted)}
+.eyebrow{font:600 12px/1.4 var(--f-body);color:var(--accent)}
+.eyebrow.amber{color:var(--amber)}
+
+.top{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.top .title{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.top .title .crumb{font:500 12px var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .title .name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:10px}
+.prog .bar{width:150px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog .n{font:500 13px var(--f-mono);color:var(--muted);white-space:nowrap}
+.pill{height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.only-phone{display:none}
+@media (max-width:899px){
+  .top{flex-wrap:wrap;gap:10px}
+  .prog{order:5;width:100%} .prog .bar{flex:1;width:auto}
+  .only-phone{display:inline-flex} .pill .wide{display:none}
+}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 66px)}
+@media (max-width:899px){.layout{grid-template-columns:1fr}}
+.side{padding:18px 14px 110px;display:flex;flex-direction:column;gap:12px}
+.side-wrap{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;background:var(--side);border-left:1px solid var(--line)}
+@media (max-width:899px){.side-wrap{display:none}}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.search input{border:0;outline:none;background:transparent;width:100%;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.sec{border-radius:10px}
+.sec.cur{background:var(--card);border:1px solid var(--line)}
+.sec-h{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:14px;font-weight:600}
+.sec-h .c{margin-right:auto;font:500 12px var(--f-mono);color:var(--muted)}
+.item{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 38px 4px 10px;border:0;background:none;text-align:right;cursor:pointer;font-size:13px;color:var(--muted);border-radius:6px}
+.item:hover{color:var(--ink)}
+.item[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.item .t{margin-right:auto;font-size:11px;color:var(--amber);white-space:nowrap}
+.item .seen{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;margin-right:-14px;margin-left:8px}
+.marked{border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-line);padding:12px;display:flex;flex-direction:column;gap:4px}
+.marked .lbl{color:var(--amber-ink)}
+.marked button{border:0;background:none;text-align:right;padding:6px 0;cursor:pointer;color:var(--ink);font-size:13px}
+.empty{font-size:13px;color:var(--muted);padding:6px 10px}
+
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between}
+.sheet-h h2{font:700 22px var(--f-head)}
+
+.main{padding:32px clamp(16px,4vw,52px) 120px;display:flex;justify-content:center;min-width:0}
+.slide{width:100%;max-width:820px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.slide.anim{animation:in .25s ease-out} @keyframes in{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slide h1{font:700 clamp(26px,4vw,38px)/1.25 var(--f-head)}
+.slide h1.hero{font-size:clamp(32px,5.5vw,48px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .body{font-size:17px;line-height:1.75}
+.ex-card .lbl{color:var(--amber)}
+.grid2,.grid3{display:grid;gap:12px} .grid2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.box.hi{background:var(--accent-soft)} .box .k{font-weight:700} .box.hi .k{color:var(--accent)}
+.def{background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.steps{display:grid;gap:10px;counter-reset:s}.steps>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps>div::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:700 13px var(--f-body)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px} th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font:600 12px var(--f-body);color:var(--muted);background:var(--soft)} tr:last-child td{border-bottom:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.ctl button:disabled{opacity:.4;cursor:default}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;min-height:46px;font-size:15px}
+
+.qwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:899px){.qwrap{grid-template-columns:1fr}}
+.qwrap h1{font-size:clamp(22px,3.2vw,28px);line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:right;cursor:pointer;font-size:16px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .let{width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;font:700 14px var(--f-body);background:var(--soft)}
+.opt .tg{margin-right:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.opt.right{border:2px solid var(--good);background:var(--good-soft)} .opt.right .let{background:var(--good);color:var(--card)} .opt.right .tg{color:var(--good)}
+.opt.wrong{border:2px solid var(--bad);background:var(--bad-soft)} .opt.wrong .let{background:var(--bad);color:var(--card)} .opt.wrong .tg{color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.hint{border:1px dashed var(--line);background:var(--side);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.fb{border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.fb.ok{background:var(--good-soft);border:1px solid var(--good-line)} .fb.no{background:var(--bad-soft);border:1px solid var(--bad-line)}
+.fb .h{font-size:18px;font-weight:700} .fb.ok .h{color:var(--good)} .fb.no .h{color:var(--bad)}
+.fb .others{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:899px){.fin{grid-template-columns:1fr}}
+.score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.score svg text{font:700 26px var(--f-body);fill:var(--ink)}
+.mast{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px 14px;align-items:center;font-size:14px}
+.mast .b{height:8px;border-radius:4px;background:var(--track);overflow:hidden} .mast .b i{display:block;height:100%;background:var(--accent)} .mast .b i.mid{background:var(--amber-dot)}
+.rev{background:var(--amber-soft);border:1px solid var(--amber-line)} .rev .lbl{color:var(--amber-ink)}
+.rev button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:right;border:0;border-radius:10px;background:var(--card);padding:12px 14px;cursor:pointer}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+@media (min-width:900px){.nav{right:300px}}
+.btn{height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav .mid{flex:1;text-align:center;font-size:13px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){.nav .btn{flex:1}.nav .btn.primary{flex:1.6}.nav .mid{display:none}}
+@media (prefers-reduced-motion:reduce){.slide.anim{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="pill only-phone" id="openContents" aria-label="الفهرس"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5h12M3 9h12M3 13.5h8"/></svg></button>
+  <div class="title"><span class="crumb" id="crumb"></span><span class="name" id="lname"></span></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="n" id="pnum"></span></div>
+</header>
+<div class="layout">
+  <div class="side-wrap"><nav class="side" id="side" aria-label="فهرس المحتوى"></nav></div>
+  <main class="main"><article class="slide" id="slide" aria-live="polite"></article></main>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="محتويات العرض">
+  <div class="sheet-h"><h2>الفهرس</h2><button class="pill" id="closeContents">إغلاق</button></div>
+  <div id="sheetBody" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+<div class="nav"><div class="in">
+  <button class="btn" id="prev">السابق ←</button><span class="mid" id="nextName"></span><button class="btn primary" id="next">→ التالي</button>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+var LESSON={"key": "quds_3400104_p70_lesson_v1", "title": "الدرس التفاعلي: مادة القدس (من الصفحة 70 إلى النهاية)", "sections": ["مدخل الدرس", "1. التدخلات الخارجية (ص 70–77)", "2. الوحدة الثالثة: بعد الحرب ع1", "3. الوحدة الرابعة: الدور الهاشمي", "4. الوحدة الخامسة: السياسة الدولية", "تمرين مراجعة وختام"], "keyPoints": ["فتحت القدس أبوابها للقنصليات عام 1838م (بريطانيا 1839، فرنسا 1843، أمريكا 1857، روسيا 1862)، وبلغ سكان قضاء القدس عام 1914م: 120,921 نسمة.", "تصريح بلفور (1917م) والانتداب البريطاني مهّدا لاحتلال 1948م و1967م وتهويد القدس (قانون 1980م، الحفريات، الاستيطان، الجدار، صفقة القرن).", "الموقف الأردني الثابت: السيادة للفلسطينيين، والوصاية هاشمية، والحماية دولية؛ وتجسّد في ستة إعمارات هاشمية متواصلة واتفاق الوصاية (2013م).", "تتقاطع في الوحدة الخامسة القمم العربية، والتعاون الإسلامي، وقرارات الأمم المتحدة واليونسكو، ومواجهة المشروع الصهيوني، وتصورات مستقبل القدس."], "reading": "كتاب مادة القدس (3400104) — الجامعة الأردنية، من الصفحة 70 إلى الصفحة 165."};
+var S=[{"s": 0, "hero": true, "t": "درس تفاعلي شريحةً فشريحة · ص 70–165", "h": "القدس من التدخلات الخارجية إلى السياسة الدولية", "idea": "<p>يغطي هذا الدرس التفاعلي النصف الثاني الكامل من مقرر <strong>مادة القدس (3400104)</strong> بدءًا من التدخلات الأجنبية أواخر العهد العثماني (ص 70) ومرورًا بالاحتلالين البريطاني والصهيوني والدور الأردني الهاشمي، وصولًا إلى السياسة الدولية ومستقبل القدس (ص 165).</p>", "b": "<div class=\"grid2\"><div class=\"card\"><span class=\"lbl\">خريطة الدرس (4 محاور)</span><ul><li><strong>المحور 1:</strong> التدخلات الخارجية والنفوذ الأجنبي واليهودي (ص 70–77).</li><li><strong>المحور 2:</strong> الوحدة الثالثة — القدس بعد الحرب العالمية الأولى (ص 78–112).</li><li><strong>المحور 3:</strong> الوحدة الرابعة — القدس والنظام الأردني الهاشمي (ص 113–131).</li><li><strong>المحور 4:</strong> الوحدة الخامسة — القدس والسياسة الدولية (ص 132–165).</li></ul></div><div class=\"card\"><span class=\"lbl\">أدوات التعلم في الدرس</span><ul><li><strong>3 مخططات زمنية تفاعلية</strong> لتتبّع المسار خطوةً بخطوة.</li><li><strong>10 أسئلة تحقق سريع</strong> موزّعة بعد كل محور مع تعليل فوري.</li><li><strong>تمرين مراجعة تطبيقي</strong> مع شريحة حلّ نموذجي مستقلة.</li></ul></div></div>"}, {"s": 1, "t": "التدخلات الخارجية · ص 70–74", "h": "الامتيازات الأجنبية وتنافس القنصليات في القدس", "idea": "<p>بدأت الامتيازات الأجنبية تسهيلات تجارية ودينية، ثم تحوّلت مع ضعف الدولة العثمانية منذ القرن 17م إلى صلاحيات سياسية فتحت أبواب القدس للقنصليات الرسمية بدءًا من عام <strong>1838م</strong> تحت غطاء «حماية الأقليات».</p>", "b": "<div class=\"card\"><span class=\"lbl\">مقارنة النفوذ الأجنبي في القدس</span><table><thead><tr><th>الدولة</th><th>الطائفة المحمية</th><th>أبرز التواريخ والمعالم</th></tr></thead><tbody><tr><td><strong>فرنسا</strong></td><td>الكاثوليك</td><td>معاهدة 1535م؛ قنصلية 1843م؛ حرب القرم (1853–1856م) وفرمان 1856م؛ كنيسة القديسة حنا (1856م)؛ عقار أبو غوش (1871م)؛ سكة حديد يافا–القدس (1892م).</td></tr><tr><td><strong>روسيا</strong></td><td>الأرثوذكس</td><td>معاهدة كوجوك قينارجة 1774م؛ شركة الملاحة البخارية 1856م؛ قنصلية 1862م؛ الحي الروسي (المسكوبية) وكنيسة الثالوث الأقدس؛ بعثات تنقيب 1880م.</td></tr><tr><td><strong>بريطانيا</strong></td><td>البروتستانت (وحماية اليهود)</td><td>معاهدة 1580م؛ شركة الليفانت 1581م؛ اتفاقية 1838م؛ أول قنصلية داخل البلدة القديمة 1839م؛ الأسقفية 1841م؛ كنيسة المسيح 1849م؛ الاعتراف بالملة البروتستانتية 1850م.</td></tr><tr><td><strong>أمريكا</strong></td><td>إرساليات ودعم اليهود</td><td>معاهدة 1830م؛ أول قنصل جون تايلر 1844م؛ قنصلية دائمة 1857م؛ عضو بمجلس سنجق القدس 1874م؛ الإرسالية العربية 1889م.</td></tr></tbody></table></div>", "ex": "انتبه إلى التمييز: أهدى السلطان عبد المجيد الأول كنيسة القديسة حنا لنابليون الثالث (1856م)، بينما أهدى السلطان عبد العزيز أرض كنيسة المخلص لبروسيا (دشّنها غليوم الثاني 1898م)."}, {"s": 1, "t": "النفوذ اليهودي والإحصاءات · ص 74–77", "h": "النفوذ اليهودي أواخر العهد العثماني والديموغرافيا", "idea": "<p>تمتع اليهود بالأمان وفق العهدة العمرية ونظام الملة العثماني (القراؤون، الأشكناز، السفارديم، ولقب <strong>ريشون لتسيون</strong>)، ثم استغلت القوى الاستعمارية الهجرات لزرع الاستيطان منذ نداء نابليون (1799م) وسياسة بالمرستون (1840–1841م).</p>", "b": "<div class=\"grid2\"><div class=\"card\"><span class=\"lbl\">محطات النفوذ اليهودي</span><ul><li><strong>1840–1841م:</strong> سياسة بالمرستون (كان عدد اليهود 3,200 نسمة) لزرع حاجز بشري بين مصر والشام.</li><li><strong>1863م:</strong> أول مجلس بلدي للقدس من <strong>5 أعضاء</strong> (3 مسلمين، مسيحي، يهودي).</li><li><strong>1872م:</strong> أول مستوطنة زراعية <strong>بيتاح تكفاه</strong>، ثم حي مونتيفيوري.</li><li><strong>1881–1882م:</strong> اغتيال ألكسندر الثاني وتأسيس «أحباء صهيون» واحتلال مصر، ومنع عبد الحميد الثاني الاستيطان.</li></ul></div><div class=\"card\"><span class=\"lbl\">الإحصاءات العثمانية (1871–1914م)</span><table><thead><tr><th>النطاق والسنة</th><th>مسلمون</th><th>مسيحيون</th><th>يهود</th><th>الإجمالي</th></tr></thead><tbody><tr><td>مدينة القدس (1871–1872)</td><td>6,150</td><td>4,428</td><td>3,780</td><td>14,358</td></tr><tr><td>قضاء القدس (1881–1893)</td><td>54,364</td><td>19,950</td><td>7,105</td><td>81,059</td></tr><tr><td>قضاء القدس (1914)</td><td>70,270</td><td>32,461</td><td>18,190</td><td>120,921</td></tr></tbody></table></div></div>"}, {"s": 1, "t": "تحقق سريع 1", "q": "أيّ القوى الأجنبية افتتحت أول قنصلية داخل البلدة القديمة بالقدس عام 1839م وتبنّت حماية الملة البروتستانتية عام 1850م؟", "o": ["بريطانيا", "فرنسا", "روسيا القيصرية", "الولايات المتحدة"], "a": 0, "why": "افتتحت بريطانيا أول قنصلية داخل البلدة القديمة عام 1839م، ونالت الاعتراف بالملة البروتستانتية عام 1850م.", "whyNot": {"1": "افتتحت فرنسا قنصليتها عام 1843م لحماية الكاثوليك.", "2": "افتتحت روسيا قنصليتها عام 1862م لحماية الأرثوذكس.", "3": "افتتحت أمريكا قنصليتها الدائمة عام 1857م."}, "hint": "سبق افتتاح قنصليتها اتفاقية تجارية عام 1838م."}, {"s": 1, "t": "تحقق سريع 2", "q": "كم بلغ عدد المسلمين وإجمالي السكان في قضاء القدس وفق الإحصاء العثماني لعام 1914م؟", "o": ["70,270 مسلمًا من أصل 120,921 نسمة", "54,364 مسلمًا من أصل 81,059 نسمة", "6,150 مسلمًا من أصل 14,358 نسمة", "32,461 مسلمًا من أصل 70,270 نسمة"], "a": 0, "why": "أثبت إحصاء 1914م أغلبية عربية ساحقة في قضاء القدس بواقع 70,270 مسلمًا و32,461 مسيحيًا مقابل 18,190 يهوديًا (المجموع 120,921).", "whyNot": {"1": "هذا إحصاء الفترة 1881–1893م.", "2": "هذا إحصاء مدينة القدس للفترة 1871–1872م.", "3": "32,461 هو عدد المسيحيين لا المسلمين في عام 1914م."}, "hint": "السطر الأخير في الجدول العثماني قبل الحرب العالمية الأولى."}, {"s": 2, "t": "الوحدة الثالثة · ص 78–92", "h": "الاحتلال البريطاني ومقدمات النكبة (1917–1948م)", "idea": "<p>شكّل <strong>تصريح بلفور (2 تشرين الثاني 1917م)</strong> ودخول الجنرال أللنبي للقدس (كانون الأول 1917م) نقطة التحول نحو تهويد فلسطين عبر الإدارة البريطانية وصك الانتداب (1922م) وتعيين هربرت صموئيل أول مندوب سامٍ.</p>", "b": "<div class=\"grid2\"><div class=\"card\"><span class=\"lbl\">أبرز سياسات الانتداب البريطاني</span><ul><li>فتح باب الهجرة اليهودية وتسهيل انتقال الأراضي للوكالة اليهودية.</li><li>إقرار العبرية لغة رسمية إلى جانب العربية والإنجليزية.</li><li>إقصاء القيادات المقدسية ومصادرة القرار البلدي (تعيين رئيس بلدية يهودي).</li><li>قمع الثورات الشعبية: انتفاضة البراق (1929م) والثورة الكبرى (1936–1939م).</li></ul></div><div class=\"card\"><span class=\"lbl\">قرار التقسيم ومعارك 1948م</span><ul><li><strong>قرار 181 (29 تشرين الثاني 1947م):</strong> تقسيم فلسطين وتدويل القدس (كيان منفصل).</li><li><strong>معركة القسطل (نيسان 1948م):</strong> استشهاد القائد عبد القادر الحسيني، تلتها مجزرة دير ياسين.</li><li><strong>الدور الأردني 1948م:</strong> صمود الجيش العربي في البلدة القديمة وباب الواد واللطرون، والحفاظ على القدس الشرقية.</li></ul></div></div>"}, {"s": 2, "t": "الوحدة الثالثة · ص 93–112", "h": "الاحتلال الصهيوني وسياسات التهويد الشامل (1967م–اليوم)", "idea": "<p>بعد احتلال القدس الشرقية في حزيران 1967م، شرعت إسرائيل في سياسة تهويد شاملة تستهدف <strong>الأرض والسكان والمقدسات</strong> لفرض أمر واقع يصعب تفكيكه، متجاهلةً قرارات الشرعية الدولية.</p>", "b": "<div class=\"card\"><span class=\"lbl\">محاور التهويد الصهيوني في القدس</span><table><thead><tr><th>المحور</th><th>أبرز الأدوات والإجراءات</th></tr></thead><tbody><tr><td><strong>التهويد القانوني والإداري</strong></td><td>هدم حي المغاربة (1967م)، ضم 72 كم² للبلدية، إصدار «قانون القدس الموحدة» (1980م) ورفضه بالقرار 478، ونقل السفارة الأمريكية (أيار 2018م).</td></tr><tr><td><strong>التهويد الديموغرافي</strong></td><td>سحب الهويات المقدسية، ضريبة الأرنونا الباهظة، هدم المنازل بحجة عدم الترخيص، وقانون أملاك الغائبين.</td></tr><tr><td><strong>التهويد الجغرافي</strong></td><td>أحزمة الاستيطان الكبرى (معاليه أدوميم، جيلو، بسغات زئيف، جفعات زئيف)، وجدار الفصل العنصري لعزل الأحياء العربية.</td></tr><tr><td><strong>التهويد الديني والثقافي</strong></td><td>حريق الأقصى (21 آب 1969م)، الحفريات والأنفاق أسفل الحرم، الاقتحامات اليومية، ومحاولات التقسيم الزماني والمكاني، وأسرلة المناهج.</td></tr></tbody></table></div>"}, {"s": 2, "t": "مخطط تفاعلي · خطوة بخطوة", "h": "تدرّج مسار الاحتلال والتهويد (1917–2018م)", "idea": "<p>تتبّع المراحل الخمس الفاصلة التي نقلت القدس من الحكم العثماني إلى محاولات التهويد الشامل:</p>", "b": "<div id=\"tl_u3\"></div>", "after": "tl_u3"}, {"s": 2, "t": "تحقق سريع 3", "q": "ما المساحة التي ضمّتها بلدية الاحتلال إلى حدود القدس الإدارية عقب احتلال الشطر الشرقي عام 1967م؟", "o": ["72 كم²", "6 كم²", "1 كم²", "38 كم²"], "a": 0, "why": "وسّع الاحتلال حدود بلدية القدس بعد حزيران 1967م لتضم نحو 72 كم² على حساب أراضي القرى والبلدات الفلسطينية المحيطة.", "whyNot": {"1": "6 كم² كانت مساحة بلدية القدس الشرقية أواخر العهد الأردني.", "2": "1 كم² مساحة البلدة القديمة داخل الأسوار.", "3": "38 كم² كانت مساحة القدس الغربية المحتلة عام 1948م."}, "hint": "أكبر من مساحة البلدية الأردنية باثني عشر ضعفًا."}, {"s": 2, "t": "تحقق سريع 4", "q": "ما الحي المقدسي التاريخي الذي هدمه الاحتلال فور احتلال القدس في حزيران 1967م لتوسيع ساحة البراق؟", "o": ["حي المغاربة", "حي الشرف", "حي الشيخ جراح", "حي سلوان"], "a": 0, "why": "جرّفت قوات الاحتلال حي المغاربة الوقفي التاريخي بالكامل بعد أيام من احتلال المدينة عام 1967م لإقامة ساحة «المبكى».", "whyNot": {"1": "حي الشرف صودر لاحقًا لتوسيع الحي اليهودي.", "2": "الشيخ جراح يتعرض لعمليات إخلاء واستيطان متواصلة لكنه لم يُهدم بالكامل عام 1967م.", "3": "سلوان تتعرض للحفريات والهدم الجزئي جنوب الأقصى."}, "hint": "حي وقفي ملاصق تمامًا لحائط البراق أسسه الأفضل بن صلاح الدين."}, {"s": 2, "t": "تحقق سريع 5", "q": "ما القرار الدولي الذي رفض «القانون الأساسي» الإسرائيلي الصادر عام 1980م بضم القدس عاصمة موحدة؟", "o": ["قرار مجلس الأمن 478", "قرار الجمعية العامة 181", "قرار مجلس الأمن 338", "قرار الجمعية العامة 3379"], "a": 0, "why": "صدر قرار مجلس الأمن 478 عام 1980م ليؤكد بطلان القانون الأساسي الإسرائيلي ويدعو الدول لسحب بعثاتها الدبلوماسية من القدس.", "whyNot": {"1": "القرار 181 خاص بتقسيم فلسطين عام 1947م.", "2": "القرار 338 خاص بوقف إطلاق النار في حرب تشرين 1973م.", "3": "القرار 3379 صدر عام 1975م بشأن الصهيونية والعنصرية."}, "hint": "قرار مجلس أمن صدر عام 1980م ودعا لسحب السفارات."}, {"s": 3, "t": "الوحدة الرابعة · ص 113–120", "h": "النظام الأردني الهاشمي: الموقف الثابت والمحطات التاريخية", "idea": "<p>يقوم الموقف الأردني الثابت من القدس على ثلاث ركائز لا تتجزأ: <strong>السيادة للفلسطينيين، والوصاية هاشمية، والحماية دولية</strong> (استنادًا إلى القرار 478 واتفاقيتي جنيف الرابعة 1949م ولاهاي 1954م).</p>", "b": "<div class=\"grid2\"><div class=\"card\"><span class=\"lbl\">المملكة العربية المتحدة (15 آذار 1972م)</span><ul><li>قطر فلسطين (الضفة الغربية وعاصمته القدس) + قطر الأردن (الضفة الشرقية وعاصمته عمّان المركزية).</li><li>مجلس أمة متساوي الأعضاء، ولكل قطر حاكم عام ومجلس شعب.</li><li>رفضته منظمة التحرير والفصائل الفلسطينية آنذاك.</li></ul></div><div class=\"card\"><span class=\"lbl\">حرب تشرين (6 تشرين الأول 1973م) وفك الارتباط (1988م)</span><ul><li>شارك <strong>اللواء المدرع/40</strong> الأردني على الجبهة السورية، واستُخدم سلاح النفط أول مرة، وانتهت بالقرار <strong>338</strong> (22 تشرين الأول 1973م).</li><li>في 7 و28 تموز 1988م صدر قرار فك الارتباط الإداري والقانوني مع <strong>استثناء أوقاف القدس والقضاء الشرعي</strong>.</li></ul></div></div>"}, {"s": 3, "t": "مخطط تفاعلي · خطوة بخطوة", "h": "مسار الإعمارات الهاشمية الستة للمسجد الأقصى (1924–2018م)", "idea": "<p>استعرض تفاصيل كل إعمار هاشمي وتاريخه ومصدر تمويله وأبرز منجزاته:</p>", "b": "<div id=\"tl_u4\"></div>", "after": "tl_u4"}, {"s": 3, "t": "الوحدة الرابعة · ص 121–131", "h": "الأوقاف والوصاية التاريخية والدبلوماسية الهاشمية", "idea": "<p>تجاوز الإنفاق الأردني على القدس <strong>نصف مليار دينار</strong> (منها 1.5 مليون تبرعات ملكية سنوية وأكثر من 6 ملايين رواتب سنوية)، وتُرسّخ الوصاية الهاشمية شبكة من الاتفاقيات والقرارات الدولية والخطاب الملكي المتواصل.</p>", "b": "<div class=\"grid2\"><div class=\"card\"><span class=\"lbl\">مديرية أوقاف القدس بالأرقام</span><ul><li>أكثر من <strong>800 موظف</strong> وحارس وموظف إداري.</li><li>إشراف على أكثر من <strong>102 مسجد</strong> وأكثر من <strong>50%</strong> من عقارات البلدة القديمة الوقفية.</li><li>أكثر من <strong>43 مدرسة وكلية</strong> تضم ما يزيد على <strong>13 ألف طالب</strong>.</li></ul></div><div class=\"card\"><span class=\"lbl\">المحطات القانونية والدبلوماسية</span><ul><li><strong>اليونسكو:</strong> إدراج البلدة القديمة بالتراث العالمي (1981م) والمهدد بالخطر (1982م).</li><li><strong>المادة 9</strong> في وادي عربة (1994م) + <strong>اتفاق الوصاية</strong> (31 آذار 2013م).</li><li><strong>الدبلوماسية:</strong> انسحاب سفارتي كوستاريكا والسلفادور (2007م)، بيان مجلس الأمن (18 أيلول 2015م)، وقرار 2334 (2016م).</li><li><strong>الخطاب الملكي:</strong> «القدس خط أحمر» (الحياة اللندنية 9 تشرين الثاني 2009م)، ولقاء أوباما (17 أيار 2011م).</li></ul></div></div>"}, {"s": 3, "t": "تحقق سريع 6", "q": "أيّ الإعمارات الهاشمية شمل إعادة صنع منبر صلاح الدين الأيوبي في جامعة البلقاء التطبيقية وتركيبه عام 2007م؟", "o": ["الإعمار الهاشمي الرابع", "الإعمار الهاشمي الأول", "الإعمار الهاشمي الثالث", "الإعمار الهاشمي الخامس"], "a": 0, "why": "أمر الملك الحسين بإعادة صنع المنبر في 28 آب 1993م (الإعمار الرابع)، وأُنجز في جامعة البلقاء التطبيقية ورُكّب في 23 كانون الثاني 2007م.", "whyNot": {"1": "الإعمار الأول (1924م) قاده الشريف الحسين بن علي والملك عبد الله الأول.", "2": "الإعمار الثالث (1992–1994م) خُصّص لتذهيب قبة الصخرة ونال جائزة الآغا خان.", "3": "الإعمار الخامس (منذ 1999م) شمل الصندوق الهاشمي وترميم الحوائط وكنيسة القيامة."}, "hint": "الترتيب الرابع في سلسلة الإعمارات الهاشمية."}, {"s": 3, "t": "تحقق سريع 7", "q": "ما الجهة أو الجائزة التي تبرّع منها الملك عبد الله الثاني بمبلغ 1.4 مليون دولار لترميم القبر المقدس في كنيسة القيامة عام 2018م؟", "o": ["جائزة تمبلتون", "جائزة الآغا خان للفنون", "صندوق الأقصى في قمة القاهرة", "قرض من منظمة اليونسكو"], "a": 0, "why": "تبرّع الملك عبد الله الثاني عام 2018م بمبلغ 1.4 مليون دولار من قيمة جائزة تمبلتون لترميم القبر المقدس في كنيسة القيامة.", "whyNot": {"1": "جائزة الآغا خان نالها الإعمار الثالث لقبة الصخرة.", "2": "صندوق الأقصى خاص بالقمة العربية الطارئة عام 2000م.", "3": "لم يكن التمويل قرضًا من اليونسكو."}, "hint": "جائزة دولية في الوئام الديني نالها الملك عام 2018م."}, {"s": 4, "t": "الوحدة الخامسة · ص 132–145", "h": "القمم العربية، والتعاون الإسلامي، والأمم المتحدة واليونسكو", "idea": "<p>توزّع التحرك الإقليمي والدولي بشأن القدس بين أربع مظلات: <strong>القمم العربية</strong> (أربع مراحل)، و<strong>منظمة التعاون الإسلامي</strong> (57 دولة)، و<strong>الأمم المتحدة</strong> (الجمعية العامة ومجلس الأمن)، و<strong>اليونسكو</strong>.</p>", "b": "<div class=\"grid2\"><div class=\"card\"><span class=\"lbl\">العربي والإسلامي</span><ul><li><strong>القمم العربية:</strong> التحرير (1948–1967) ← إزالة آثار العدوان (الخرطوم 1967، الرباط 1974) ← الاتفاقيات المنفردة (بغداد 1978، تونس 1979) ← المفاوضات المباشرة (القاهرة 2000: 200+800 مليون؛ بيروت 2002: المبادرة العربية [تحفظ العراق]؛ الدوحة 2013: مليار دولار؛ الظهران 2018).</li><li><strong>التعاون الإسلامي:</strong> تأسست بالرباط (أيلول 1969م)، 57 دولة في 4 قارات، أمينها حسين إبراهيم طه؛ لجنة القدس (جدة 1975م، مقرها الرباط) ووكالة بيت مال القدس (1995م)؛ الإيسيسكو بالمنامة (2018م): القدس عاصمة دائمة للثقافة الإسلامية.</li></ul></div><div class=\"card\"><span class=\"lbl\">الأمم المتحدة واليونسكو</span><ul><li><strong>الجمعية العامة:</strong> 181 (1947)، 303 و356 (1949)، 2253 (1967)، 3379 (1975 أُلغي 1991)، 35/169 (1980)، 51/27 (1996).</li><li><strong>مجلس الأمن (الفصل السادس غير الملزم):</strong> 50 (1948)، 252 (1968)، 271 (1969)، 298 (1971)، 478 (1980)، 2334 (2016).</li><li><strong>اليونسكو (باريس 1945م):</strong> 7م/91 (1956)، 15م/3342 و3343 (1968)، 17م/3422 (1972)، 18م/3427 (1974)، وقرار تشرين الأول 2016م بنفي أي ارتباط ديني لليهود بالأقصى والبراق.</li></ul></div></div>"}, {"s": 4, "t": "الوحدة الخامسة · ص 146–157", "h": "الحركة الصهيونية وموقف السلطان عبد الحميد الثاني", "idea": "<p>ميّز الكتاب بستة فروق واضحة بين <strong>اليهودية كديانة</strong> و<strong>الصهيونية كحركة سياسية استعمارية حديثة</strong> نحت مصطلحها ناثان برنباوم (1880م) وبلورها هرتزل في كتاب «الدولة اليهودية» (1895م) ومؤتمر بازل (1897م).</p>", "b": "<div class=\"grid2\"><div class=\"card\"><span class=\"lbl\">أبرز محطات الحركة الصهيونية</span><ul><li><strong>المبشّرون الأوائل:</strong> كاليشر (السعي لصهيون)، موسى هس (روما والقدس)، ليو بنسكر (التحرر الذاتي 1882م)، وأحباء صهيون.</li><li><strong>مؤتمر بازل (29–31 آب 1897م):</strong> 204 أعضاء من 15 دولة؛ أسّس المنظمة الصهيونية ولجنتيها (15 و5) والوكالة اليهودية والمنظمات المسلحة (الهاشومير، الهاجاناه، البالماخ، الأرجون، شتيرن).</li><li><strong>برنامج بلتمور (1942م):</strong> نقل الرعاية من بريطانيا إلى أمريكا (دعم هاري ترومان).</li></ul></div><div class=\"card\"><span class=\"lbl\">رفض السلطان عبد الحميد الثاني</span><ul><li>زاره هرتزل 4 مرات (1896، 1898، 1901، 1902م) وعرض <strong>6 إغراءات</strong> (5 ملايين جنيه، سداد الديون، الميزانية، قرض 50 مليونًا، أسطول 120 مليون ليرة، وجامعة بالقدس).</li><li>ردّ السلطان برفض حاسم وأصدر <strong>فرمان تشرين الأول 1900م</strong> لمنع الاستيطان.</li><li>تآمرت جمعية الاتحاد والترقي ويهود الدونمة لعزله عام <strong>1909م</strong>.</li></ul></div></div>"}, {"s": 4, "t": "الوحدة الخامسة · ص 158–165", "h": "تصورات مستقبل القدس وصفقة القرن (2020م)", "idea": "<p>صنّف الكتاب مستقبل القدس بين أربعة <strong>تصورات نظرية</strong> وأربعة <strong>تصورات مادية</strong>، وختم بتحليل <strong>صفقة القرن (كانون الثاني 2020م)</strong> بوصفها محاولة لتصفية القضية وشرعنة تهويد القدس.</p>", "b": "<div class=\"grid2\"><div class=\"card\"><span class=\"lbl\">التصورات النظرية والمادية</span><ul><li><strong>النظرية (4):</strong> التصور المتشائم، سلطة عربية معتدلة، التدويل، والرؤية القومية الثورية.</li><li><strong>المادية (4):</strong> الوضع السابق (فرمان 1852م ومعاهدة برلين 1878م)، التقسيم العمودي (كلنتون 2000م)، المبدأ الروماني (نموذج الفاتيكان وإيطاليا)، والحوض المقدس.</li></ul></div><div class=\"card\"><span class=\"lbl\">بنود صفقة القرن (181 صفحة)</span><ul><li>مهّدت لها خطة <strong>جيورا إيلاند (2009م)</strong> (600–700 كم² من سيناء والنقب) ومؤتمر البحرين (2019م).</li><li>القدس كاملة لإسرائيل، وعاصمة فلسطين المزعومة في <strong>كفر عقب ومخيم شعفاط</strong>.</li><li>دولة بلا جيش؛ الأسرى خلال 3 سنوات؛ ميناء ومطار خلال 5 سنوات؛ دعم 25 مليارًا لفلسطين + 25 مليارًا لمصر والأردن ولبنان + 5 مليارات لممر رابط.</li></ul></div></div>"}, {"s": 4, "t": "مخطط تفاعلي · خطوة بخطوة", "h": "من مؤتمر بازل (1897م) إلى صفقة القرن (2020م)", "idea": "<p>راجع الخط الزمني الجامع لأبرز التحولات الدولية والصهيونية في الوحدة الخامسة:</p>", "b": "<div id=\"tl_u5\"></div>", "after": "tl_u5"}, {"s": 4, "t": "تحقق سريع 8", "q": "في أي عام صدر قرار اليونسكو التاريخي الذي نفى أي ارتباط ديني لليهود بالمسجد الأقصى وحائط البراق؟", "o": ["تشرين الأول 2016م", "أيلول 1969م", "تشرين الثاني 1975م", "كانون الثاني 2020م"], "a": 0, "why": "صدر قرار المجلس التنفيذي لليونسكو في تشرين الأول 2016م مؤكدًا التسمية والهوية الإسلامية الخالصة للأقصى وحائط البراق.", "whyNot": {"1": "أيلول 1969م تاريخ تأسيس منظمة التعاون الإسلامي في الرباط.", "2": "تشرين الثاني 1975م تاريخ صدور القرار 3379 عن الجمعية العامة.", "3": "كانون الثاني 2020م تاريخ إعلان صفقة القرن."}, "hint": "صدر في العام نفسه الذي صدر فيه قرار مجلس الأمن 2334."}, {"s": 4, "t": "تحقق سريع 9", "q": "أيّ التصورات المادية لمستقبل القدس يقوم على منح السطح (الحرم) للفلسطينيين وما تحت الأرض لإسرائيل؟", "o": ["التقسيم العمودي (مقترح كلنتون 2000م)", "الوضع السابق (فرمان 1852م)", "المبدأ الروماني (نموذج الفاتيكان)", "التدويل الإداري"], "a": 0, "why": "التقسيم العمودي (مقترح كلنتون عام 2000م) يفصل السيادة طبقيًا بين ما فوق الأرض وما تحتها.", "whyNot": {"1": "الوضع السابق يضبط حقوق الطوائف التاريخية استنادًا لفرمان 1852م وبرلين 1878م.", "2": "المبدأ الروماني يستعير نموذج الفاتيكان داخل إيطاليا.", "3": "التدويل من التصورات النظرية لا التقسيم الطبقي."}, "hint": "يعتمد على الفارق الطبقي بين السطح والعمق."}, {"s": 4, "t": "تحقق سريع 10", "q": "ما التحوّل الاستراتيجي الذي أحدثه «مشروع بلتمور» عام 1942م في مسار الحركة الصهيونية؟", "o": ["نقل مركز الثقل الصهيوني من بريطانيا إلى الولايات المتحدة والمطالبة العلنية بدولة يهودية", "تأسيس المنظمة الصهيونية العالمية في سويسرا", "التوقيع على اتفاقية أوسلو للسلام", "إلغاء قرار الأمم المتحدة 3379"], "a": 0, "why": "نقل مؤتمر بلتمور في نيويورك (1942م) الرعاية الصهيونية من بريطانيا إلى الولايات المتحدة ورفع السقف علنًا للمطالبة بدولة يهودية.", "whyNot": {"1": "هذا تمّ في مؤتمر بازل عام 1897م.", "2": "أوسلو وُقّعت عام 1993م.", "3": "أُلغي القرار 3379 عام 1991م."}, "hint": "عُقد في نيويورك خلال الحرب العالمية الثانية ومهّد لدعم ترومان."}, {"s": 5, "t": "تمرين مراجعة تطبيقي", "h": "اربط بين المحطة التاريخية ووثيقتها أو رقمها الدقيق", "idea": "<p>اختبر جاهزيتك للامتحان بمحاولة الإجابة الذهنية عن النقاط الخمس الآتية قبل الانتقال إلى شريحة الحلّ النموذجي:</p>", "b": "<div class=\"card\"><span class=\"lbl\">أسئلة التمرين</span><ol><li>ما الفرق بين <strong>1981م</strong> و<strong>1982م</strong> في جهود الأردن لدى اليونسكو؟</li><li>قارن بين <strong>القرار 478 (1980م)</strong> و<strong>القرار 2334 (2016م)</strong> و<strong>القرار 3379 (1975م)</strong> من حيث الجهة المصدرة والمضمون.</li><li>ما الفرق في التكسية والميزانية بين <strong>الإعمار الهاشمي الثاني</strong> و<strong>الإعمار الهاشمي الثالث</strong>؟</li><li>اذكر الرقم الدقيق لكلٍّ من: عدد أعضاء أول مجلس بلدي للقدس (1863م)، وسكان قضاء القدس (1914م)، وحجم الدعم المالي لصفقة القرن.</li><li>ما الفارق بين <strong>التقسيم العمودي</strong> و<strong>المبدأ الروماني</strong> في تصورات مستقبل القدس؟</li></ol></div>"}, {"s": 5, "t": "الحلّ النموذجي للتمرين", "h": "إجابات تمرين المراجعة التطبيقي", "idea": "<p>قارن إجاباتك بالملخص المركّز الآتي لتثبيت الأرقام والوثائق الحاسمة:</p>", "b": "<div class=\"card\"><span class=\"lbl\">الإجابات النموذجية</span><ol><li><strong>1981م:</strong> إدراج البلدة القديمة وأسوارها على قائمة التراث العالمي؛ <strong>1982م:</strong> إدراجها على قائمة التراث العالمي المهدد بالخطر.</li><li><strong>478 (مجلس الأمن، 1980م):</strong> رفض قانون ضم القدس وسحب السفارات؛ <strong>2334 (مجلس الأمن، 2016م):</strong> إدانة الاستيطان واعتباره غير شرعي؛ <strong>3379 (الجمعية العامة، 1975م):</strong> اعتبار الصهيونية عنصرية (أُلغي 1991م).</li><li><strong>الثاني (قانون 32/1954م):</strong> قبة الألمنيوم الذهبي والقيشاني بسورتي يس والإسراء؛ <strong>الثالث (1992–1994م):</strong> صفائح النحاس المذهب والرصاص بتبرع 8.25 مليون دولار ونال جائزة الآغا خان.</li><li><strong>المجلس البلدي (1863م):</strong> 5 أعضاء (3 مسلمين، مسيحي، يهودي)؛ <strong>قضاء القدس (1914م):</strong> 120,921 نسمة (70,270 مسلمًا)؛ <strong>صفقة القرن:</strong> 25 مليارًا لفلسطين + 25 مليارًا لمصر والأردن ولبنان + 5 مليارات للممر.</li><li><strong>التقسيم العمودي (كلنتون 2000م):</strong> السطح للفلسطينيين وما تحت الأرض لإسرائيل؛ <strong>المبدأ الروماني:</strong> استعارة نموذج العلاقة بين الفاتيكان وإيطاليا.</li></ol></div>"}, {"s": 5, "finish": true, "t": "النتيجة والملخص"}];
+var AFTER={
+  tl_u3: function(){
+    stepPlayer('tl_u3', [
+      {title:'1. تصريح بلفور والاحتلال البريطاني (1917م)', badge:'ص 78–82', body:'صدر تصريح بلفور في 2 تشرين الثاني 1917م، ودخل الجنرال أللنبي القدس في كانون الأول 1917م، ثم أُقرّ صك الانتداب عام 1922م بتعيين هربرت صموئيل أول مندوب سامٍ.'},
+      {title:'2. التقسيم ومعارك النكبة (1947–1948م)', badge:'ص 85–92', body:'صدر قرار التقسيم 181 (تشرين الثاني 1947م) بتدويل القدس، واستشهد عبد القادر الحسيني في القسطل (نيسان 1948م)، واحتُلت القدس الغربية (38 كم²) بينما حافظ الجيش العربي الأردني على القدس الشرقية.'},
+      {title:'3. احتلال القدس الشرقية وهدم حي المغاربة (1967م)', badge:'ص 93–98', body:'احتلت إسرائيل الشطر الشرقي في حزيران 1967م، ودمّرت حي المغاربة بالكامل، ووسّعت حدود البلدية إلى 72 كم²، وأعقبت ذلك جريمة إحراق الأقصى في 21 آب 1969م.'},
+      {title:'4. القانون الأساسي والاستيطان والجدار (1980–2002م)', badge:'ص 99–108', body:'أصدر الكنيست قانون ضم القدس عام 1980م (رفضه مجلس الأمن بالقرار 478)، وتسارعت أحزمة الاستيطان الكبرى وسحب الهويات وبناء جدار الفصل العنصري لعزل الأحياء العربية.'},
+      {title:'5. نقل السفارة الأمريكية وتصعيد الاقتحامات (2018م)', badge:'ص 109–112', body:'نقلت واشنطن سفارتها للقدس في أيار 2018م، بالتوازي مع تصاعد الحفريات والأنفاق ومحاولات فرض التقسيم الزماني والمكاني في المسجد الأقصى.'}
+    ]);
+  },
+  tl_u4: function(){
+    stepPlayer('tl_u4', [
+      {title:'الإعمار الأول (1924م و1948–1949م)', badge:'الشريف الحسين وعبد الله الأول', body:'تبرّع الشريف الحسين بن علي بـ 50 ألف ليرة ذهبية عام 1924م فأنقذ الأقصى من زلزال 1927م، وأكمل الملك عبد الله الأول ترميم محراب زكريا وإطفاء حريق كنيسة القيامة (1948–1949م).'},
+      {title:'الإعمار الثاني (قانون 32 لعام 1954م)', badge:'الملك الحسين بن طلال', body:'شمل استبدال قبة الصخرة بألواح الألمنيوم الذهبي وترميم القيشاني المنقوش بسورتي يس والإسراء، وإنشاء مدرسة ثانوية الأقصى في الخليل عام 1958م.'},
+      {title:'الإعمار الطارئ (بعد حريق 21 آب 1969م)', badge:'تكلفة 19 مليون دينار', body:'أُنشئت اللجنة الملكية لشؤون القدس وأُنجز الإعمار على مرحلتين: معالجة آثار الحريق وإعادة تكسية القبة بالرصاص، وتأسيس كليتي العلوم الإسلامية والدعوة وأصول الدين.'},
+      {title:'الإعمار الثالث (11 أيار 1992 – 19 نيسان 1994م)', badge:'جائزة الآغا خان', body:'تبرّع الملك الحسين من ماله الخاص بمبلغ 8.25 مليون دولار لاستبدال قبة الصخرة بصفائح النحاس المذهب والرصاص، ونال الإعمار جائزة الآغا خان للفنون.'},
+      {title:'الإعمار الرابع (أمر 1993م – تركيب 2007م)', badge:'منبر صلاح الدين', body:'أمر الملك الحسين (28 آب 1993م) بإعادة صنع منبر صلاح الدين الأيوبي، وأُنجز في جامعة البلقاء التطبيقية دون مسمار أو غراء، ورُكّب في 23 كانون الثاني 2007م.'},
+      {title:'الإعمار الخامس (منذ 1999م – مستمر)', badge:'الملك عبد الله الثاني', body:'تأسس الصندوق الهاشمي (قانون 15 لعام 2007م)، ورُمّم الحائطان الشرقي والجنوبي والفسيفساء والساحات (80% تالفة)، ورُمّم القبر المقدس بكنيسة القيامة (2018م) بـ 1.4 مليون دولار من جائزة تمبلتون.'}
+    ]);
+  },
+  tl_u5: function(){
+    stepPlayer('tl_u5', [
+      {title:'1. مؤتمر بازل ورفض السلطان عبد الحميد (1897–1909م)', badge:'ص 148–156', body:'عُقد مؤتمر بازل (29–31 آب 1897م) بـ 204 أعضاء من 15 دولة. زار هرتزل إسطنبول 4 مرات وعرض 6 إغراءات، فرفضها السلطان عبد الحميد وأصدر فرمان 1900م حتى عُزل عام 1909م.'},
+      {title:'2. بلتمور والتقسيم والقمم المبكرة (1942–1967م)', badge:'ص 133–157', body:'نقل مشروع بلتمور (1942م) الثقل الصهيوني لأمريكا، وصدر قرار 181 (1947م)، ثم انطلقت مرحلة التحرير في القمم العربية (القاهرة والإسكندرية 1964م، والدار البيضاء 1965م).'},
+      {title:'3. التعاون الإسلامي ولجنة القدس والقرار 3379 (1969–1975م)', badge:'ص 137–149', body:'تأسست منظمة التعاون الإسلامي في الرباط (أيلول 1969م)، ثم لجنة القدس (حزيران 1975م)، وصدر قرار الجمعية العامة 3379 (تشرين الثاني 1975م) باعتبار الصهيونية عنصرية (أُلغي 1991م).'},
+      {title:'4. القرارات الأممية واليونسكو (1980–2016م)', badge:'ص 142–145', body:'رفض مجلس الأمن ضم القدس بالقرار 478 (1980م) وأدان الاستيطان بالقرار 2334 (2016م)، وأصدرت اليونسكو في تشرين الأول 2016م قرارها بنفي أي ارتباط ديني لليهود بالأقصى والبراق.'},
+      {title:'5. مستقبل القدس وصفقة القرن (2020م)', badge:'ص 158–165', body:'أُعلنت صفقة القرن (كانون الثاني 2020م، 181 صفحة) استنادًا لجذور خطة جيورا إيلاند (2009م) ومؤتمر البحرين (2019م) لإبقاء القدس لإسرائيل وعاصمة فلسطين في كفر عقب ومخيم شعفاط.'}
+    ]);
+  }
+};
+
+var LETTERS=['أ','ب','ج','د','هـ','و'];
+function stepPlayer(host,steps){
+  var k=0;host.innerHTML='<div class="box" data-body></div><p class="note" data-why></p><div class="ctl"><button data-a="back">الخطوة السابقة</button><button data-a="step">الخطوة التالية</button><button data-a="reset">إعادة</button><span class="muted" data-n></span></div>';
+  var body=host.querySelector('[data-body]'),why=host.querySelector('[data-why]'),n=host.querySelector('[data-n]');
+  function draw(){var h='';for(var j=0;j<=k;j++){var st=steps[j];h+='<div>'+(typeof st.show==='function'?st.show(j):st.show)+'</div>'}
+    body.innerHTML=h;why.innerHTML=steps[k].why||'';n.textContent='خطوة '+(k+1)+' من '+steps.length;
+    host.querySelector('[data-a=back]').disabled=k===0;host.querySelector('[data-a=step]').disabled=k===steps.length-1}
+  host.querySelector('[data-a=back]').onclick=function(){if(k>0){k--;draw()}};
+  host.querySelector('[data-a=step]').onclick=function(){if(k<steps.length-1){k++;draw()}};
+  host.querySelector('[data-a=reset]').onclick=function(){k=0;draw()};draw();
+}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plain(h){return String(h||'').replace(/<[^>]*>/g,' ')}
+var store={get:function(k,d){try{var v=localStorage.getItem(LESSON.key+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(LESSON.key+':'+k,JSON.stringify(v))}catch(e){}}};
+
+var $=function(id){return document.getElementById(id)};
+var slideEl=$('slide'),side=$('side'),sheet=$('sheet'),sheetBody=$('sheetBody');
+var answers=store.get('ans',{}),seen=store.get('seen',{}),marked=store.get('marked',{}),i=store.get('pos',0);
+if(!(i>=0&&i<S.length))i=0;
+var query='',filter='all';
+var checks=S.map(function(s,k){return s.q?k:-1}).filter(function(k){return k>=0});
+$('crumb').textContent=LESSON.crumb;$('lname').textContent=LESSON.name;
+function title(s){return s.q?(s.t||'سؤال'):s.finish?'النهاية':(s.h||s.t)}
+
+function outline(withChips){
+  var q=query.toLowerCase(),cur=S[i].s,h='';
+  h+='<label class="lbl" for="find'+(withChips?'2':'')+'">ابحث في المحتوى</label><div class="search"><input id="find'+(withChips?'2':'')+'" placeholder="ابحث عن مصطلح أو سؤال..." value="'+esc(query)+'"></div>';
+  if(withChips){var nUnseen=S.filter(function(s,k){return !seen[k]}).length,nM=Object.keys(marked).length;
+    h+='<div class="chips">'+[['all','الكل'],['unseen','غير مقروء · '+nUnseen],['checks','الأسئلة · '+checks.length],['marked','للمراجعة · '+nM]].map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(filter===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>'}
+  var any=false;
+  LESSON.sections.forEach(function(name,si){
+    var idx=S.map(function(s,k){return s.s===si?k:-1}).filter(function(k){return k>=0});
+    var vis=idx.filter(function(k){var s=S[k];
+      if(filter==='unseen'&&seen[k])return false;if(filter==='checks'&&!s.q)return false;if(filter==='marked'&&!marked[k])return false;
+      return !q||(title(s)+' '+plain(s.idea)+' '+plain(s.b)+' '+plain(s.ex)+' '+(s.q||'')+' '+(s.o||[]).join(' ')).toLowerCase().indexOf(q)>=0});
+    if(!vis.length)return;any=true;
+    var done=idx.filter(function(k){return seen[k]}).length,open=si===cur||q||filter!=='all';
+    h+='<div class="sec'+(si===cur?' cur':'')+'"><button class="sec-h" data-go="'+idx[0]+'"><span>'+esc(name)+'</span><span class="c">'+done+'/'+idx.length+'</span></button>';
+    if(open)vis.forEach(function(k){var s=S[k];h+='<button class="item" data-go="'+k+'" aria-current="'+(k===i)+'">'+(seen[k]&&k!==i?'<span class="seen" aria-hidden="true"></span>':'')+'<span>'+esc(plain(title(s)))+'</span>'+(s.q?'<span class="t">سؤال</span>':marked[k]?'<span class="t">مراجعة</span>':'')+'</button>'});
+    h+='</div>';
+  });
+  if(!any)h+='<p class="empty">لا توجد نتائج مطابقة.</p>';
+  var mk=Object.keys(marked).map(Number).sort(function(a,b){return a-b});
+  if(mk.length&&!withChips)h+='<div class="marked"><span class="lbl">مُعلَّم للمراجعة</span>'+mk.map(function(k){return '<button data-go="'+k+'">'+esc(plain(title(S[k])))+'</button>'}).join('')+'</div>';
+  return h;
+}
+function bindOutline(host,isSheet){
+  host.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(isSheet)closeSheet();go(+b.dataset.go)})});
+  host.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.f;drawSheet()})});
+  var inp=host.querySelector('input');inp.addEventListener('input',function(){query=inp.value;var pos=inp.selectionStart;isSheet?drawSheet():drawSide();var n=host.querySelector('input');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+}
+function drawSide(){side.innerHTML=outline(false);bindOutline(side,false)}
+function drawSheet(){sheetBody.innerHTML=outline(true);bindOutline(sheetBody,true)}
+function openSheet(){filter='all';drawSheet();sheet.hidden=false;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
+$('openContents').onclick=openSheet;$('closeContents').onclick=closeSheet;
+
+function markBtn(){return '<button class="pill" id="markBtn" aria-pressed="'+!!marked[i]+'">'+(marked[i]?'مُعلَّم للمراجعة':'علِّم للمراجعة')+'</button>'}
+function bindMark(){var m=$('markBtn');if(m)m.onclick=function(){if(marked[i])delete marked[i];else marked[i]=1;store.set('marked',marked);render()}}
+
+function renderCheck(s){
+  var n=checks.indexOf(i)+1,ans=i in answers?answers[i]:null;
+  var h='<div class="slide-top"><span class="eyebrow amber">سؤال '+n+' من '+checks.length+' · '+esc(LESSON.sections[s.s])+'</span></div><div class="qwrap"><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><h1>'+s.q+'</h1><div class="opts" role="group" aria-label="الخيارات">';
+  s.o.forEach(function(o,j){var cls=ans===null?'':j===s.a?' right':j===ans?' wrong':'';var tg=ans===null?'':j===s.a?'الإجابة الصحيحة':j===ans?'اختيارك':'';
+    h+='<button class="opt'+cls+'" data-j="'+j+'"'+(ans!==null?' disabled':'')+'><span class="let">'+(LETTERS[j]||j+1)+'</span><span>'+o+'</span><span class="tg">'+tg+'</span></button>'});
+  h+='</div>'+(ans===null?'<p class="muted" style="font-size:14px">اختر إجابة لعرض التعليل.</p>':'')+'</div><aside aria-live="polite" style="display:flex;flex-direction:column;gap:12px;min-width:0">';
+  if(ans===null)h+=s.hint?'<div class="hint"><span class="lbl">تلميح</span><p>'+s.hint+'</p></div>':'';
+  else{var ok=ans===s.a,wn=s.whyNot||{};
+    h+='<div class="fb '+(ok?'ok':'no')+'"><span class="h">'+(ok?'إجابة صحيحة.':'إجابة غير صحيحة. الصواب هو ('+(LETTERS[s.a]||s.a+1)+').')+'</span><p>'+s.why+'</p>';
+    var others=Object.keys(wn).filter(function(k){return +k!==s.a});
+    if(others.length)h+='<div class="others"><span class="lbl">لماذا بقية الخيارات خاطئة؟</span>'+others.map(function(k){return '<span style="font-size:14px"><b>'+(LETTERS[+k]||+k+1)+'</b>: '+wn[k]+'</span>'}).join('')+'</div>';
+    h+='</div><div class="ctl"><button id="retry">أعد المحاولة</button>'+markBtn()+'<button id="cont" style="margin-right:auto;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">التالي ←</button></div>'}
+  h+='</aside></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answers[i]=+b.dataset.j;store.set('ans',answers);render()}});
+  if($('retry'))$('retry').onclick=function(){delete answers[i];store.set('ans',answers);render()};
+  if($('cont'))$('cont').onclick=function(){go(i+1)};
+  bindMark();
+}
+function renderFinish(s){
+  var got=checks.filter(function(k){return answers[k]===S[k].a}).length,tot=checks.length,C=2*Math.PI*56;
+  var missed=checks.filter(function(k){return k in answers&&answers[k]!==S[k].a}),mk=Object.keys(marked).map(Number).filter(function(k){return missed.indexOf(k)<0}),items=missed.concat(mk).sort(function(a,b){return a-b});
+  var h='<div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">اكتمل العرض</span><h1 class="hero">'+(tot&&got===tot?'أحسنت! أجبت عن جميع الأسئلة بدقة.':'عمل ممتاز، إليك ملخص ما يحتاج إلى مراجعة.')+'</h1></div><div class="fin"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  h+='<div class="card score"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--track)" stroke-width="12"/><circle cx="66" cy="66" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="'+(got?'round':'butt')+'" stroke-dasharray="'+(tot?C*got/tot:0).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 66 66)"/><text x="66" y="75" text-anchor="middle">'+got+'/'+tot+'</text></svg><div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:200px"><span style="font-size:19px;font-weight:700">أجبت عن '+got+' من '+tot+' إجابة صحيحة</span><span class="muted">'+(items.length?'لديك '+items.length+' عنصر للمراجعة.':'لا يوجد ما يحتاج إلى مراجعة.')+'</span><div class="ctl">'+(items.length?'<button id="revAll" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">راجع ('+items.length+')</button>':'')+'<button id="restart">ابدأ من جديد</button></div></div></div>';
+  var rows='';LESSON.sections.forEach(function(name,si){var c=checks.filter(function(k){return S[k].s===si});if(!c.length)return;var g=c.filter(function(k){return answers[k]===S[k].a}).length;
+    rows+='<span>'+esc(name)+'</span><div class="b"><i class="'+(g<c.length?'mid':'')+'" style="width:'+(100*g/c.length)+'%"></i></div><span class="mono muted" style="font-size:13px">'+g+'/'+c.length+'</span>'});
+  if(rows)h+='<div class="card"><span class="lbl">الأداء حسب القسم</span><div class="mast">'+rows+'</div></div>';
+  h+='</div><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  if(items.length)h+='<div class="card rev"><span class="lbl">للمراجعة قبل الامتحان</span>'+items.map(function(k){var s=S[k];return '<button data-go="'+k+'"><span style="font-weight:600">'+(s.q||plain(title(s)))+'</span>'+(s.q&&k in answers&&answers[k]!==s.a?'<span class="muted" style="font-size:14px">اختيارك: '+s.o[answers[k]]+' | الصواب: <b style="color:var(--accent)">'+s.o[s.a]+'</b></span>':'<span style="font-size:13px;color:var(--amber-ink)">مُعلَّم للمراجعة</span>')+'</button>'}).join('')+'</div>';
+  h+='<div class="card"><span class="lbl">أبرز النقاط</span><ul>'+LESSON.keyPoints.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>'+(LESSON.reading?'<span class="muted" style="font-size:14px">المرجع: '+LESSON.reading+'</span>':'')+'</div></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+  if($('revAll'))$('revAll').onclick=function(){go(items[0])};
+  $('restart').onclick=function(){answers={};seen={};store.set('ans',{});store.set('seen',{});go(0)};
+}
+function renderSlide(s){
+  var h='<div class="slide-top"><span class="eyebrow">'+(s.t||'')+'</span>'+(s.hero?'':markBtn())+'</div><h1'+(s.hero?' class="hero"':'')+'>'+(s.h||'')+'</h1>';
+  if(s.idea)h+='<section class="card" aria-label="الفكرة">'+(s.hero?'':'<span class="lbl">الفكرة</span>')+'<div class="body">'+s.idea+'</div></section>';
+  if(s.b)h+=s.b;
+  if(s.ex)h+='<section class="card ex-card" aria-label="مثال"><span class="lbl">مثال وتطبيق</span><div class="body" style="font-size:16px">'+s.ex+'</div></section>';
+  slideEl.innerHTML=h;bindMark();
+  if(s.after&&AFTER[s.after])AFTER[s.after](s);
+}
+function render(){
+  var s=S[i];seen[i]=1;store.set('seen',seen);store.set('pos',i);
+  slideEl.className='slide anim';
+  if(s.q)renderCheck(s);else if(s.finish)renderFinish(s);else renderSlide(s);
+  $('pbar').style.width=(100*(i+1)/S.length)+'%';$('pnum').textContent=(i+1)+' / '+S.length;
+  $('prev').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=i===S.length-2?'النتيجة ←':'التالي ←';
+  $('nextName').textContent=i<S.length-1?'التالي: '+plain(title(S[i+1])):'';
+  drawSide();if(!sheet.hidden)drawSheet();
+  var cur=side.querySelector('[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest'});
+}
+function go(k){if(k<0||k>=S.length)return;i=k;render();window.scrollTo({top:0})}
+$('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='Escape'&&!sheet.hidden)closeSheet();if(e.key==='ArrowLeft')go(i+1);if(e.key==='ArrowRight')go(i-1)});
+render();
+})();
+</script>
+</body>
+</html>

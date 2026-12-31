@@ -21,6 +21,8 @@ lab/
 ├── amrad-alasr/        ← أمراض العصر — درس تفاعلي شامل في الثقافة الصحية
 ├── linear-regression-lab/ ← مختبر الانحدار الخطي — Linear Regression Lab (4 مهمات)
 ├── hrm-ch11-lab/       ← مختبر إدارة الموارد البشرية — HRM Ch.11 Lab (4 مهمات)
+├── al-quds-p70/        ← الدرس التفاعلي: مادة القدس (ص 70 إلى النهاية)
+├── al-quds-p70-quiz/   ← اختبار مادة القدس التفاعلي (100 سؤال)
 └── شروح الألفية/       ← شروح تفاعلية على ألفية ابن مالك
     ├── ibn-aqil-af-al-muqaraba/    ← شرح ابن عقيل · باب أفعال المقاربة
     └── ibn-aqil-inna-wa-akhawatuha/ ← شرح ابن عقيل · باب (إنّ) وأخواتها
@@ -31,7 +33,7 @@ lab/
 - `مسائل في الفقه المقارن — الدرس التفاعلي.html` — درس تفاعلي في الفقه المقارن.
 - `اختبار الفقه المقارن الشامل (100 سؤال).html` — اختبار تفاعلي من 100 سؤال في الفقه المقارن.
 
-مشروع مرتبط: `soft-skills/` + `soft-skills-quiz/`، و`seerah-rajee-qada/` + `seerah-rajee-qada-quiz/`.
+مشروع مرتبط: `soft-skills/` + `soft-skills-quiz/`، و`seerah-rajee-qada/` + `seerah-rajee-qada-quiz/`، و`al-quds-p70/` + `al-quds-p70-quiz/`.
 
 ## 🌐 GitHub Pages
 
