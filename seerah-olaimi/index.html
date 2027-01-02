@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدرس التفاعلي: فقه السيرة (العليمي)</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface-soft: #faf9f6;
+    --ink: #1c1917;
+    --ink-muted: #57534e;
+    --border: #e5e0d5;
+    --accent: #1e3a5f;
+    --accent-light: #eaf1f8;
+    --ok: #166534;
+    --ok-bg: #dcfce7;
+    --err: #991b1b;
+    --err-bg: #fee2e2;
+    --warn-bg: #fef9c3;
+    --warn-border: #ca8a04;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .btn-icon {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-icon:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .book-title {
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .counter {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .progress-wrap {
+    height: 4px;
+    background: var(--border);
+    width: 100%;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .layout {
+    flex: 1;
+    display: flex;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 88px;
+    gap: 20px;
+  }
+  .sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    position: sticky;
+    top: 72px;
+    box-shadow: var(--shadow);
+  }
+  .sidebar.hidden {
+    display: none;
+  }
+  .sidebar h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    text-align: right;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .toc-item:hover {
+    background: var(--surface-soft);
+  }
+  .toc-item.active {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .toc-num {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    min-width: 22px;
+  }
+  .stage-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+  .slide-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    box-shadow: var(--shadow);
+    min-height: 460px;
+  }
+  .slide-kicker {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .slide-title {
+    margin: 0 0 10px;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .slide-lead {
+    margin: 0 0 18px;
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+  }
+  .cover-box {
+    text-align: center;
+    padding: 24px 10px;
+  }
+  .cover-box h1 {
+    font-size: 1.95rem;
+    margin: 10px 0 8px;
+    line-height: 1.4;
+  }
+  .cover-meta {
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+    margin: 4px 0;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0 24px;
+  }
+  .pill {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 0.9rem;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    opacity: 0.93;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .mini-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .mini-card h4 {
+    margin: 0 0 6px;
+    font-size: 1.02rem;
+    color: var(--accent);
+  }
+  .mini-card p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .points-list {
+    margin: 10px 0 14px;
+    padding-right: 22px;
+  }
+  .points-list li {
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+  .timeline {
+    border-right: 2px solid var(--accent);
+    margin: 14px 6px 14px 0;
+    padding-right: 16px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    right: -22px;
+    top: 9px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .tl-head {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.98rem;
+  }
+  .tl-body {
+    font-size: 0.96rem;
+    margin-top: 2px;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: right;
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .callout {
+    margin-top: 16px;
+    padding: 12px 15px;
+    background: var(--warn-bg);
+    border-right: 4px solid var(--warn-border);
+    border-radius: 8px;
+    font-size: 0.96rem;
+  }
+  .callout strong {
+    color: #854d0e;
+  }
+  .check-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .check-q {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0 0 12px;
+  }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: right;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 8px;
+    font-family: inherit;
+    font-size: 0.97rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: var(--ok);
+    font-weight: 700;
+  }
+  .opt-btn.wrong {
+    background: var(--err-bg);
+    border-color: var(--err);
+    color: var(--err);
+  }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    display: none;
+  }
+  .feedback.show {
+    display: block;
+  }
+  .feedback.ok {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .feedback.err {
+    background: var(--err-bg);
+    color: var(--err);
+  }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .bottom-inner {
+    max-width: 1120px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nav-btn {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 8px 18px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .score-badge {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 40;
+  }
+  .drawer-backdrop.open {
+    display: block;
+  }
+  @media (max-width: 860px) {
+    .layout {
+      padding: 14px 12px 84px;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(300px, 86vw);
+      max-height: 100vh;
+      border-radius: 0;
+      z-index: 50;
+      display: none;
+    }
+    .sidebar.mobile-open {
+      display: block;
+    }
+    .slide-card {
+      padding: 18px 16px 20px;
+      min-height: 380px;
+    }
+    .slide-title {
+      font-size: 1.32rem;
+    }
+    .cover-box h1 {
+      font-size: 1.48rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-right">
+      <button class="btn-icon" id="tocToggle" type="button" aria-label="فهرس الشرائح">الفهرس</button>
+      <div class="book-title">الدرس التفاعلي: فقه السيرة (العليمي)</div>
+    </div>
+    <div class="topbar-meta">
+      <span class="counter" id="slideCounter">1 / 17</span>
+    </div>
+  </header>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="فهرس الشرائح">
+      <h3>فهرس الدرس</h3>
+      <div id="tocList"></div>
+    </aside>
+    <section class="stage-wrap">
+      <article class="slide-card" id="slideStage"></article>
+    </section>
+  </main>
+
+  <footer class="bottom-nav">
+    <div class="bottom-inner">
+      <button class="nav-btn" id="prevBtn" type="button">السابق</button>
+      <span class="score-badge" id="scoreBadge">التحقق السريع: 0 / 0</span>
+      <button class="nav-btn primary" id="nextBtn" type="button">التالي</button>
+    </div>
+  </footer>
+
+<script src="slides.js"></script>
+<script>
+const SLIDES = window.SLIDES_DATA;
+const META = {
+  title: "الدرس التفاعلي: فقه السيرة (العليمي)",
+  subtitle: "مراجعة شاملة بالشرائح لنطاق الامتحان النهائي",
+  author: "الدكتور أحمد محمد العليمي (من عمرة القضاء إلى نهاية الوفاة ص 240–324)",
+  scope: "الجامعة الأردنية — كلية الشريعة — مساق السيرة النبوية"
+};
+
+let current = 0;
+const answered = {};
+
+const stage = document.getElementById("slideStage");
+const tocList = document.getElementById("tocList");
+const counterEl = document.getElementById("slideCounter");
+const progressBar = document.getElementById("progressBar");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const scoreBadge = document.getElementById("scoreBadge");
+const sidebar = document.getElementById("sidebar");
+const tocToggle = document.getElementById("tocToggle");
+const backdrop = document.getElementById("backdrop");
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function countChecks() {
+  let total = 0, correct = 0;
+  SLIDES.forEach((s, si) => {
+    if (s.type === "check" && Array.isArray(s.questions)) {
+      s.questions.forEach((q, qi) => {
+        total++;
+        const key = si + "-" + qi;
+        if (answered[key] === q.answer) correct++;
+      });
+    }
+  });
+  return { total, correct, done: Object.keys(answered).length };
+}
+
+function updateScore() {
+  const c = countChecks();
+  scoreBadge.textContent = "التحقق السريع: " + c.correct + " / " + c.total;
+}
+
+function renderToc() {
+  tocList.innerHTML = SLIDES.map((s, idx) => {
+    const active = idx === current ? "active" : "";
+    const label = s.toc || s.title;
+    return `<button type="button" class="toc-item ${active}" data-idx="${idx}">
+      <span class="toc-num">${idx + 1}.</span>
+      <span>${esc(label)}</span>
+    </button>`;
+  }).join("");
+  tocList.querySelectorAll(".toc-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      goTo(Number(btn.dataset.idx));
+      closeMobileDrawer();
+    });
+  });
+}
+
+function renderSlide() {
+  const s = SLIDES[current];
+  counterEl.textContent = (current + 1) + " / " + SLIDES.length;
+  progressBar.style.width = (((current + 1) / SLIDES.length) * 100).toFixed(1) + "%";
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === SLIDES.length - 1;
+
+  let htmlParts = [];
+
+  if (s.type === "cover") {
+    const pills = (s.chapters || []).map(c => `<span class="pill">${esc(c)}</span>`).join("");
+    htmlParts.push(`
+      <div class="cover-box">
+        <span class="slide-kicker">${esc(s.kicker || "درس تفاعلي")}</span>
+        <h1>${esc(META.title)}</h1>
+        <p class="cover-meta">${esc(META.author)}</p>
+        <p class="cover-meta">${esc(META.scope)}</p>
+        <div class="pill-row">${pills}</div>
+        <button type="button" class="btn-primary" id="startLessonBtn">ابدأ الدرس</button>
+      </div>
+    `);
+  } else if (s.type === "summary") {
+    const c = countChecks();
+    const pts = (s.points || []).map(p => `<li>${esc(p)}</li>`).join("");
+    htmlParts.push(`
+      <span class="slide-kicker">${esc(s.kicker || "خاتمة المراجعة")}</span>
+      <h2 class="slide-title">${esc(s.title)}</h2>
+      <p class="slide-lead">${esc(s.lead || "")}</p>
+      <div class="mini-card" style="margin-bottom:16px;">
+        <h4>نتيجة أسئلة التحقق السريع</h4>
+        <p>أجبت إجابة صحيحة عن <strong>${c.correct}</strong> من أصل <strong>${c.total}</strong> سؤالًا في هذا الدرس.</p>
+      </div>
+      <ul class="points-list">${pts}</ul>
+      <div style="margin-top:18px;">
+        <button type="button" class="btn-primary" id="restartBtn">العودة إلى الشريحة الأولى</button>
+      </div>
+    `);
+  } else if (s.type === "check") {
+    htmlParts.push(`<span class="slide-kicker">${esc(s.kicker || "تحقق سريع")}</span>`);
+    htmlParts.push(`<h2 class="slide-title">${esc(s.title)}</h2>`);
+    if (s.lead) htmlParts.push(`<p class="slide-lead">${esc(s.lead)}</p>`);
+    (s.questions || []).forEach((q, qi) => {
+      const key = current + "-" + qi;
+      const picked = answered[key];
+      const isDone = picked !== undefined;
+      const optsHtml = q.options.map((opt, oi) => {
+        let cls = "opt-btn";
+        if (isDone) {
+          if (oi === q.answer) cls += " correct";
+          else if (oi === picked) cls += " wrong";
+        }
+        return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}" ${isDone ? "disabled" : ""}>${esc(opt)}</button>`;
+      }).join("");
+      const fbClass = isDone ? ("feedback show " + (picked === q.answer ? "ok" : "err")) : "feedback";
+      const fbPrefix = isDone ? (picked === q.answer ? "إجابة صحيحة: " : "الإجابة الصحيحة: " + q.options[q.answer] + " — ") : "";
+      htmlParts.push(`
+        <div class="check-box">
+          <p class="check-q">${qi + 1}. ${esc(q.q)}</p>
+          ${optsHtml}
+          <div class="${fbClass}">${esc(fbPrefix + (q.explain || ""))}</div>
+        </div>
+      `);
+    });
+  } else {
+    if (s.kicker) htmlParts.push(`<span class="slide-kicker">${esc(s.kicker)}</span>`);
+    htmlParts.push(`<h2 class="slide-title">${esc(s.title)}</h2>`);
+    if (s.lead) htmlParts.push(`<p class="slide-lead">${esc(s.lead)}</p>`);
+
+    if (Array.isArray(s.cards) && s.cards.length) {
+      htmlParts.push(`<div class="cards-grid">` + s.cards.map(c => `
+        <div class="mini-card">
+          <h4>${esc(c.h)}</h4>
+          <p>${esc(c.p)}</p>
+        </div>
+      `).join("") + `</div>`);
+    }
+
+    if (Array.isArray(s.timeline) && s.timeline.length) {
+      htmlParts.push(`<div class="timeline">` + s.timeline.map(t => `
+        <div class="tl-item">
+          <div class="tl-head">${esc(t.h)}</div>
+          <div class="tl-body">${esc(t.p)}</div>
+        </div>
+      `).join("") + `</div>`);
+    }
+
+    if (s.table && Array.isArray(s.table.headers) && Array.isArray(s.table.rows)) {
+      const ths = s.table.headers.map(h => `<th>${esc(h)}</th>`).join("");
+      const trs = s.table.rows.map(r => `<tr>` + r.map(cell => `<td>${esc(cell)}</td>`).join("") + `</tr>`).join("");
+      htmlParts.push(`<div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`);
+    }
+
+    if (Array.isArray(s.points) && s.points.length) {
+      htmlParts.push(`<ul class="points-list">` + s.points.map(p => `<li>${esc(p)}</li>`).join("") + `</ul>`);
+    }
+
+    if (s.callout) {
+      htmlParts.push(`<div class="callout"><strong>${esc(s.callout.h || "موضع امتحان وعبرة")}:</strong> ${esc(s.callout.p)}</div>`);
+    }
+  }
+
+  stage.innerHTML = htmlParts.join("");
+
+  const startBtn = document.getElementById("startLessonBtn");
+  if (startBtn) startBtn.addEventListener("click", () => goTo(1));
+
+  const restartBtn = document.getElementById("restartBtn");
+  if (restartBtn) restartBtn.addEventListener("click", () => goTo(0));
+
+  stage.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qi = Number(btn.dataset.qi);
+      const oi = Number(btn.dataset.oi);
+      answered[current + "-" + qi] = oi;
+      updateScore();
+      renderSlide();
+    });
+  });
+
+  renderToc();
+  updateScore();
+}
+
+function goTo(idx) {
+  if (idx < 0 || idx >= SLIDES.length) return;
+  current = idx;
+  renderSlide();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeMobileDrawer() {
+  sidebar.classList.remove("mobile-open");
+  backdrop.classList.remove("open");
+}
+
+tocToggle.addEventListener("click", () => {
+  if (window.innerWidth <= 860) {
+    sidebar.classList.toggle("mobile-open");
+    backdrop.classList.toggle("open");
+  } else {
+    sidebar.classList.toggle("hidden");
+  }
+});
+
+backdrop.addEventListener("click", closeMobileDrawer);
+prevBtn.addEventListener("click", () => goTo(current - 1));
+nextBtn.addEventListener("click", () => goTo(current + 1));
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") goTo(current + 1);
+  if (e.key === "ArrowRight") goTo(current - 1);
+});
+
+renderSlide();
+</script>
+</body>
+</html>
